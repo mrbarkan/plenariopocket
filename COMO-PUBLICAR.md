@@ -21,8 +21,7 @@ Tudo no plano grátis (Spark). Nenhum passo pede cartão. Se algum pedir, pare.
 ```
 cd plenariopocket        # a pasta do clone
 npm install
-npx firebase login
-npx firebase use --add          # escolha plenariopocket, apelido: default
+npx firebase login              # o .firebaserc já aponta para o projeto plenariopocket
 npm run test:rules              # 16 testes das regras, todos devem passar
 npx firebase deploy --only firestore:rules
 npx firebase hosting:channel:deploy previa --expires 7d

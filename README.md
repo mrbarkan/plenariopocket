@@ -11,6 +11,7 @@ Retrato de 02/12/2026 (presença da sessão de 25/11/2026). Ainda não é ao viv
 
 - `public/` o site publicado no Firebase Hosting (HTML, JS, fontes e SDK do Firebase servidos pelo próprio site).
 - `public/reacoes.js` reações; `public/firebase-config.js` onde vai o ID da chave do reCAPTCHA.
+- `.firebaserc` liga a pasta ao projeto `plenariopocket` (não precisa de `firebase use`).
 - `firestore.rules` regras anti-spam: uma reação por id anônimo por item, contagem só muda de 1 em 1, uma ação a cada 3 s, todo o resto fechado.
 - `tests/rules.test.mjs` 16 testes das regras, rodando no emulador.
 - `fonte-v2/` fonte da v2: `template.html`, `scene.js` (a cena do plenário) e `scripts/` (montagem e retratos).
@@ -47,7 +48,6 @@ Passo a passo completo em [COMO-PUBLICAR.md](COMO-PUBLICAR.md). Resumo:
 
 ```
 npx firebase login
-npx firebase use --add                      # escolha o projeto plenariopocket
 npx firebase deploy --only firestore:rules
 npx firebase hosting:channel:deploy previa --expires 7d   # prévia que some em 7 dias
 npx firebase deploy --only hosting          # publicar de verdade
