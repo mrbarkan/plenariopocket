@@ -3,16 +3,19 @@
 Tudo no plano grátis (Spark). Nenhum passo pede cartão. Se algum pedir, pare.
 
 ## 1. No console do Firebase (navegador), uns 10 minutos
-1. Projeto `plenariopocket` (já criado). Confira o **ID do projeto** em Configurações do projeto;
-   se não for exatamente `plenariopocket`, use o ID que aparecer nos domínios abaixo.
+1. Projeto `plenariopocket` (já criado; o `.firebaserc` já aponta para ele).
    Se o Google Analytics estiver ligado, pode desligar em Integrações (o site não usa).
 2. **Firestore Database** → Criar banco → modo **produção** → local `southamerica-east1` (São Paulo).
 3. **Authentication** → Começar → **Anônimo** → Ativar. Nenhum outro provedor.
 4. Engrenagem → **Configurações do projeto** → Seus apps → ícone **</>** (Web) → apelido `site`.
    Só registrar. Não precisa copiar nada: o Hosting entrega essa configuração sozinho.
-5. Chave do reCAPTCHA: Google Cloud Console do mesmo projeto → **Segurança → reCAPTCHA** →
-   Criar chave → tipo **Site** → domínios `plenariopocket.web.app`, `plenariopocket.firebaseapp.com`
-   e `localhost`. Sem "desafio de caixa de seleção". Copie o ID da chave para `appCheckSiteKey`
+5. Chave do reCAPTCHA (agora faz parte do **Google Cloud Fraud Defense**): Google Cloud Console
+   do mesmo projeto → **Segurança → Fraud Defense** (console.cloud.google.com/security/recaptcha).
+   Se pedir para **ativar o Fraud Defense**, ative: isso só liga a API do reCAPTCHA e não pede
+   cartão (plano grátis Essentials, 10 mil checagens por mês). Depois: aba **Chaves** → Criar chave →
+   tipo de aplicativo **Web** → domínios `plenariopocket.web.app`, `plenariopocket.firebaseapp.com`
+   e `localhost` (deixe a verificação de domínio ligada) → tipo **baseada em pontuação** (o padrão),
+   sem caixa de seleção e sem desafios → Criar chave. Copie o ID da chave para `appCheckSiteKey`
    em `public/firebase-config.js`.
 6. Firebase → **App Check** → Apps → seu app web → **reCAPTCHA Enterprise** → cole o mesmo ID → Salvar.
    Ainda **não** clique em "Aplicar" (enforce); isso é o passo 4 abaixo.
