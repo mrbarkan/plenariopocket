@@ -1,0 +1,712 @@
+[
+ {
+  "id": 221328,
+  "nome": "Adilson Barroso",
+  "discursos": [],
+  "proposicoes": [],
+  "despesasNov": {
+   "total": 15189.98,
+   "n": 10,
+   "maior": {
+    "tipoDespesa": "LOCAÇÃO OU FRETAMENTO DE VEÍCULOS AUTOMOTORES",
+    "nomeFornecedor": "HANBELLSEG SERVICOS E LOCACOES LTDA",
+    "valorLiquido": 9000.0,
+    "dataDocumento": "2026-11-14",
+    "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/3712/2026/8179754.pdf"
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Despesas: a API retorna valorLiquido com sinal negativo (valorDocumento positivo); total e maior usam o valor absoluto. mes=11 é o mês de competência da cota; algumas notas têm dataDocumento de outubro. Sessões: eventos de Sessão Deliberativa ligados ao deputado no endpoint /eventos; a API não confirma presença registrada. Discursos: API sem discursos registrados entre 01/11 e 02/12/2026. Proposições: nenhuma apresentada de 15/10 a 02/12/2026 segundo a API. Notícias: busca só trouxe matérias de dez/2025 (posse na vaga de Zambelli), fora da janela."
+ },
+ {
+  "id": 220638,
+  "nome": "Antonio Carlos Rodrigues",
+  "discursos": [],
+  "proposicoes": [],
+  "despesasNov": {
+   "total": 4096.07,
+   "n": 7,
+   "maior": {
+    "tipoDespesa": "MANUTENÇÃO DE ESCRITÓRIO DE APOIO À ATIVIDADE PARLAMENTAR",
+    "nomeFornecedor": "WMS COMERCIO DE ARTIGOS DE PAPELARIA LTDA",
+    "valorLiquido": 3015.7,
+    "dataDocumento": "2026-11-26",
+    "urlDocumento": "http://www.camara.leg.br/cota-parlamentar/nota-fiscal-eletronica?ideDocumentoFiscal=8185044"
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Despesas: a API retorna valorLiquido com sinal negativo (valorDocumento positivo); total e maior usam o valor absoluto. mes=11 é o mês de competência da cota; algumas notas têm dataDocumento de outubro. Sessões: eventos de Sessão Deliberativa ligados ao deputado no endpoint /eventos; a API não confirma presença registrada. Discursos: API sem discursos registrados entre 01/11 e 02/12/2026. Proposições: nenhuma apresentada de 15/10 a 02/12/2026 segundo a API. Notícias: resultados da busca eram de 2025, fora da janela."
+ },
+ {
+  "id": 74262,
+  "nome": "Carlos Sampaio",
+  "discursos": [],
+  "proposicoes": [
+   {
+    "sigla": "RPD 20",
+    "ementa": "Requerimento de Retirada de Matéria da Pauta - PL 3190/2021",
+    "data": "2026-11-25",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2659612"
+   },
+   {
+    "sigla": "RPD 19",
+    "ementa": "Requerimento de Retirada de Matéria da Pauta - PL 3190/2021",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2659607"
+   },
+   {
+    "sigla": "RPD 18",
+    "ementa": "Requerimento de Retirada de Matéria da Pauta - PL 3190/2021",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2659602"
+   }
+  ],
+  "despesasNov": {
+   "total": 288.5,
+   "n": 1,
+   "maior": {
+    "tipoDespesa": "MANUTENÇÃO DE ESCRITÓRIO DE APOIO À ATIVIDADE PARLAMENTAR",
+    "nomeFornecedor": "KALUNGA SA",
+    "valorLiquido": 288.5,
+    "dataDocumento": "2026-11-05",
+    "urlDocumento": "http://www.camara.leg.br/cota-parlamentar/nota-fiscal-eletronica?ideDocumentoFiscal=8174310"
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Despesas: a API retorna valorLiquido com sinal negativo (valorDocumento positivo); total e maior usam o valor absoluto. mes=11 é o mês de competência da cota; algumas notas têm dataDocumento de outubro. Sessões: eventos de Sessão Deliberativa ligados ao deputado no endpoint /eventos; a API não confirma presença registrada. Discursos: API sem discursos registrados entre 01/11 e 02/12/2026. Proposições: são os 3 itens mais recentes (por id) que a API lista como de autoria do deputado, incluindo requerimentos e pareceres; data só da mais recente. Ementas transcritas por trechos e cortadas em 220 caracteres. Notícias: busca sem matérias datadas na janela."
+ },
+ {
+  "id": 220649,
+  "nome": "Delegado da Cunha",
+  "discursos": [],
+  "proposicoes": [],
+  "despesasNov": {
+   "total": 17758.87,
+   "n": 3,
+   "maior": {
+    "tipoDespesa": "LOCAÇÃO OU FRETAMENTO DE VEÍCULOS AUTOMOTORES",
+    "nomeFornecedor": "LDS LOCADORA DE VEICULOS LTDA",
+    "valorLiquido": 13000.0,
+    "dataDocumento": "2026-10-20",
+    "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/3594/2026/8171959.pdf"
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Despesas: a API retorna valorLiquido com sinal negativo (valorDocumento positivo); total e maior usam o valor absoluto. mes=11 é o mês de competência da cota; algumas notas têm dataDocumento de outubro. Sessões: eventos de Sessão Deliberativa ligados ao deputado no endpoint /eventos; a API não confirma presença registrada. Discursos: API sem discursos registrados entre 01/11 e 02/12/2026. Proposições: nenhuma apresentada de 15/10 a 02/12/2026 segundo a API. Notícias: matérias encontradas (demissão da Polícia Civil) são de set/2026, fora da janela."
+ },
+ {
+  "id": 220646,
+  "nome": "Felipe Becari",
+  "discursos": [
+   {
+    "data": "2026-11-24",
+    "tipo": "BREVES COMUNICAÇÕES",
+    "sumario": "O Deputado informou que a Comissão de Meio Ambiente do Senado Federal havia aprovado o Projeto de Lei nº 5.809, de 2025, que tipifica o tráfico de animais silvestres e aumenta a pena prevista para até oito anos, além de…",
+    "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=25%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+   },
+   {
+    "data": "2026-11-18",
+    "tipo": "BREVES COMUNICAÇÕES",
+    "sumario": "O Deputado celebrou a aprovação do Projeto de Lei nº 2.475, de 2025, que altera a Lei nº 8.072, de 1990 (Lei dos Crimes Hediondos), para tornar hediondo o crime de maus-tratos aos animais, quando do evento criminoso resu…",
+    "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=19%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+   }
+  ],
+  "proposicoes": [
+   {
+    "sigla": "INC 1747/2026",
+    "ementa": "Sugere ao Ministério de Portos e Aeroportos a revisão da localização do complexo logístico e pátio regulador de caminhões previsto para a Ilha do Tatu, no Município de Cubatão, Estado de São Paulo, priorizando sua implan…",
+    "data": "2026-11-30",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660787"
+   },
+   {
+    "sigla": "RIC 3095/2026",
+    "ementa": "Requer informações ao Senhor Tomé Monteiro de Franca, Ministro de Estado de Portos e Aeroportos, acerca da implantação de complexo logístico e pátio regulador de caminhões na Ilha do Tatu, no Município de Cubatão, Estado…",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660786"
+   },
+   {
+    "sigla": "REQ 4573/2026",
+    "ementa": "Requer a concessão de Moção de Aplausos à Sociedade Esportiva Palmeiras, na pessoa de sua presidente, Sra. Leila Pereira, do treinador Abel Ferreira, dos atletas, da comissão técnica e demais profissionais envolvidos na…",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660723"
+   }
+  ],
+  "despesasNov": {
+   "total": 24904.62,
+   "n": 18,
+   "maior": {
+    "tipoDespesa": "DIVULGAÇÃO DA ATIVIDADE PARLAMENTAR.",
+    "nomeFornecedor": "AGENCIA LIBERO DIGITAL MARKETING E TREINAMENTO LTDA",
+    "valorLiquido": 12000.0,
+    "dataDocumento": "2026-11-11",
+    "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/3568/2026/8176107.pdf"
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Despesas: a API retorna valorLiquido com sinal negativo (valorDocumento positivo); total e maior usam o valor absoluto. mes=11 é o mês de competência da cota; algumas notas têm dataDocumento de outubro. Sessões: eventos de Sessão Deliberativa ligados ao deputado no endpoint /eventos; a API não confirma presença registrada. Proposições: são os 3 itens mais recentes (por id) que a API lista como de autoria do deputado, incluindo requerimentos e pareceres; data só da mais recente. Ementas transcritas por trechos e cortadas em 220 caracteres. Notícias: busca sem matéria sobre o deputado na janela (aprovação do PL de maus-tratos saiu em 11-12/11, antes da janela)."
+ },
+ {
+  "id": 160548,
+  "nome": "Jonas Donizette",
+  "discursos": [
+   {
+    "data": "2026-11-23",
+    "tipo": "PELA ORDEM",
+    "sumario": "O Deputado orientou a bancada na votação da Emenda de Plenário nº 38 apresentada ao Projeto de Lei Complementar nº 299, de 2026, que confere ao Poder Executivo federal novos instrumentos de gestão, com vistas a garantir…",
+    "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=24%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+   }
+  ],
+  "proposicoes": [
+   {
+    "sigla": "PRL 1",
+    "ementa": "Parecer do Relator, Dep. Jonas Donizette (PSB-SP), pela rejeição.",
+    "data": "2026-11-25",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2659961"
+   },
+   {
+    "sigla": "DOC 1009/2026",
+    "ementa": "",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2656728"
+   },
+   {
+    "sigla": "PRL 1",
+    "ementa": "Parecer do Relator, Dep. Jonas Donizette (PSB-SP), pela rejeição.",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2656719"
+   }
+  ],
+  "despesasNov": {
+   "total": 1591.97,
+   "n": 8,
+   "maior": {
+    "tipoDespesa": "COMBUSTÍVEIS E LUBRIFICANTES.",
+    "nomeFornecedor": "SETOR SUL COMERCIO DE COMBUSTIVEIS LTDA",
+    "valorLiquido": 250.0,
+    "dataDocumento": "2026-11-03",
+    "urlDocumento": "http://www.camara.leg.br/cota-parlamentar/nota-fiscal-eletronica?ideDocumentoFiscal=8173742"
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Despesas: a API retorna valorLiquido com sinal negativo (valorDocumento positivo); total e maior usam o valor absoluto. mes=11 é o mês de competência da cota; algumas notas têm dataDocumento de outubro. Sessões: eventos de Sessão Deliberativa ligados ao deputado no endpoint /eventos; a API não confirma presença registrada. Proposições: são os 3 itens mais recentes (por id) que a API lista como de autoria do deputado, incluindo requerimentos e pareceres; data só da mais recente. Ementas transcritas por trechos e cortadas em 220 caracteres. Um DOC veio sem ementa na API. Maior despesa: há três notas empatadas em R$ 250,00 (combustível); registrada a primeira listada. Notícias: matérias encontradas são de dez/2025, fora da janela."
+ },
+ {
+  "id": 74784,
+  "nome": "Luiza Erundina",
+  "discursos": [],
+  "proposicoes": [
+   {
+    "sigla": "REC 20/2026",
+    "ementa": "Recurso contra a Apreciação Terminativa de Comissão do Projeto de Lei nº 4.256 de 2019, que \"Altera a Lei n.º 10.826, de 22 de dezembro de 2003 (Estatuto do Desarmamento), para autorizar o porte de arma aos agentes de se…",
+    "data": "2026-12-01",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660962"
+   },
+   {
+    "sigla": "PLP 316/2026",
+    "ementa": "Altera a Lei Complementar nº 200, de 30 de agosto de 2023, e a Lei Complementar nº 101, de 4 de maio de 2000, para excluir as despesas das Universidades Públicas Federais e dos Institutos Federais de Educação, Ciência e…",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2657784"
+   },
+   {
+    "sigla": "PL 5889/2026",
+    "ementa": "Dispõe sobre a incidência do Imposto sobre a Renda das Pessoas Físicas sobre lucros e dividendos distribuídos por pessoas jurídicas, altera as Leis nº 9.249, de 26 de dezembro de 1995, e nº 9.250, de 26 de dezembro de 19…",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2654838"
+   }
+  ],
+  "despesasNov": {
+   "total": 51522.17,
+   "n": 16,
+   "maior": {
+    "tipoDespesa": "DIVULGAÇÃO DA ATIVIDADE PARLAMENTAR.",
+    "nomeFornecedor": "30.437.447 REJANE SOARES DE LIMA",
+    "valorLiquido": 33936.0,
+    "dataDocumento": "2026-11-05",
+    "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/1402/2026/8174364.pdf"
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Despesas: a API retorna valorLiquido com sinal negativo (valorDocumento positivo); total e maior usam o valor absoluto. mes=11 é o mês de competência da cota; algumas notas têm dataDocumento de outubro. Sessões: eventos de Sessão Deliberativa ligados ao deputado no endpoint /eventos; a API não confirma presença registrada. Discursos: API sem discursos registrados entre 01/11 e 02/12/2026. Proposições: são os 3 itens mais recentes (por id) que a API lista como de autoria do deputado, incluindo requerimentos e pareceres; data só da mais recente. Ementas transcritas por trechos e cortadas em 220 caracteres. Notícias: matérias encontradas (eleita deputada estadual) são de out/2026, fora da janela."
+ },
+ {
+  "id": 220655,
+  "nome": "Mario Frias",
+  "discursos": [],
+  "proposicoes": [],
+  "despesasNov": {
+   "total": 2235.67,
+   "n": 10,
+   "maior": {
+    "tipoDespesa": "COMBUSTÍVEIS E LUBRIFICANTES.",
+    "nomeFornecedor": "POSTO DE COMBUSTIVEL CEASA LTDA",
+    "valorLiquido": 334.38,
+    "dataDocumento": "2026-11-15",
+    "urlDocumento": "http://www.camara.leg.br/cota-parlamentar/nota-fiscal-eletronica?ideDocumentoFiscal=8184442"
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Despesas: a API retorna valorLiquido com sinal negativo (valorDocumento positivo); total e maior usam o valor absoluto. mes=11 é o mês de competência da cota; algumas notas têm dataDocumento de outubro. Sessões: eventos de Sessão Deliberativa ligados ao deputado no endpoint /eventos; a API não confirma presença registrada. Discursos: API sem discursos registrados entre 01/11 e 02/12/2026. Proposições: nenhuma apresentada de 15/10 a 02/12/2026 segundo a API. Notícias: matérias encontradas são de abr-set/2026, fora da janela."
+ },
+ {
+  "id": 178987,
+  "nome": "Orlando Silva",
+  "discursos": [
+   {
+    "data": "2026-11-24",
+    "tipo": "PELA ORDEM",
+    "sumario": "O Deputado agradeceu o apoio à aprovação do Projeto de Lei nº 1.969, de 2022, sobre a chacina de Acari (RJ) e respondeu ao Deputado Hildo Rocha, esclarecendo que o custo da matéria, próximo de 200 mil reais, é insignific…",
+    "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=25%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+   },
+   {
+    "data": "2026-11-24",
+    "tipo": "QUESTÃO DE ORDEM",
+    "sumario": "O Deputado apresentou questão de ordem para questionar se o Deputado que apresentou a orientação de voto estava qualificado pelo bloco para fazê-la, tendo em vista que os Líderes do MDB e do Progressistas teriam informad…",
+    "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=25%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+   },
+   {
+    "data": "2026-11-24",
+    "tipo": "PARECER",
+    "sumario": "O Deputado proferiu parecer favorável ao Projeto de Lei nº 1.969, de 2022, que reconhece a responsabilidade do Estado pelo desaparecimento forçado das 11 vítimas de Acari (RJ) e estabelece Medidas de Reparação e Não-Repe…",
+    "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=25%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+   }
+  ],
+  "proposicoes": [
+   {
+    "sigla": "REC 20/2026",
+    "ementa": "Recurso contra a Apreciação Terminativa de Comissão do Projeto de Lei nº 4.256 de 2019, que \"Altera a Lei n.º 10.826, de 22 de dezembro de 2003 (Estatuto do Desarmamento), para autorizar o porte de arma aos agentes de se…",
+    "data": "2026-12-01",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660962"
+   },
+   {
+    "sigla": "RDF 1",
+    "ementa": "Redação Final ao PL 1969/2022",
+    "data": "2026-11-24",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660461"
+   },
+   {
+    "sigla": "PPP 1",
+    "ementa": "Parecer proferido em Plenário pelo Relator Dep. Orlando Silva (PCdoB/SP) pela: • Comissão de Finanças e Tributação, que conclui pela compatibilidade e adequação orçamentária e financeira do Projeto de Lei n° 1.969, de 20…",
+    "data": "2026-11-24",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2659321"
+   }
+  ],
+  "despesasNov": {
+   "total": 2607.54,
+   "n": 2,
+   "maior": {
+    "tipoDespesa": "MANUTENÇÃO DE ESCRITÓRIO DE APOIO À ATIVIDADE PARLAMENTAR",
+    "nomeFornecedor": "59.300.348 FERNANDO SANTIAGO DO PRADO",
+    "valorLiquido": 2341.44,
+    "dataDocumento": "2026-11-04",
+    "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/2957/2026/8173535.pdf"
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Despesas: a API retorna valorLiquido com sinal negativo (valorDocumento positivo); total e maior usam o valor absoluto. mes=11 é o mês de competência da cota; algumas notas têm dataDocumento de outubro. Sessões: eventos de Sessão Deliberativa ligados ao deputado no endpoint /eventos; a API não confirma presença registrada. Proposições: são os 3 itens mais recentes (por id) que a API lista como de autoria do deputado, incluindo requerimentos e pareceres; data só da mais recente. Ementas transcritas por trechos e cortadas em 220 caracteres. Notícias: busca não trouxe matéria na janela (aprovação do PL 1969/2022 sobre Acari não apareceu em veículo com data confirmada)."
+ },
+ {
+  "id": 221338,
+  "nome": "Professora Luciene Cavalcante",
+  "discursos": [
+   {
+    "data": "2026-11-17",
+    "tipo": "BREVES COMUNICAÇÕES",
+    "sumario": "A Deputada convocou mobilização em defesa da Lei do Piso Salarial Nacional do Magistério, alertando que o Tema 1218, que trata da repercussão dessa lei na carreira docente, estava pautado para julgamento no Supremo Tribu…",
+    "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=18%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+   },
+   {
+    "data": "2026-11-11",
+    "tipo": "PELA ORDEM",
+    "sumario": "A Deputada celebrou a aprovação do Projeto de Lei nº 2.475, de 2025, que torna crime hediondo os maus-tratos a animais, parabenizando o autor e o relator da proposta. Destacou que infratores que cometem crimes contra ani…",
+    "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=12%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+   },
+   {
+    "data": "2026-11-11",
+    "tipo": "PELA ORDEM",
+    "sumario": "A Deputada celebrou a aprovação pela Câmara dos Deputados do Projeto de Lei nº 2.812, de 2022, que revoga a Lei de Alienação Parental, e destacou sua importância para impedir que crianças sejam entregues à guarda de agre…",
+    "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=12%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+   }
+  ],
+  "proposicoes": [
+   {
+    "sigla": "PLP 307/2026",
+    "ementa": "Institui o Imposto sobre Grandes Fortunas, previsto no art. 153, inciso VII, da Constituição Federal.",
+    "data": "2026-11-17",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2654382"
+   },
+   {
+    "sigla": "PL 5855/2026",
+    "ementa": "Altera a Lei nº 9.249, de 26 de dezembro de 1995, para elevar a alíquota do Imposto de Renda Retido na Fonte incidente sobre os juros sobre o capital próprio.",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2653947"
+   },
+   {
+    "sigla": "PL 5854/2026",
+    "ementa": "Dispõe sobre a incidência do Imposto sobre a Renda das Pessoas Físicas sobre lucros e dividendos distribuídos por pessoas jurídicas, altera as Leis nº 9.249, de 26 de dezembro de 1995, e nº 9.250, de 26 de dezembro de 19…",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2653946"
+   }
+  ],
+  "despesasNov": {
+   "total": 1850.54,
+   "n": 6,
+   "maior": {
+    "tipoDespesa": "LOCAÇÃO OU FRETAMENTO DE VEÍCULOS AUTOMOTORES",
+    "nomeFornecedor": "LOCALIZA RENT A CAR SA",
+    "valorLiquido": 1369.74,
+    "dataDocumento": "2026-11-18",
+    "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/3715/2026/8183653.pdf"
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Despesas: a API retorna valorLiquido com sinal negativo (valorDocumento positivo); total e maior usam o valor absoluto. mes=11 é o mês de competência da cota; algumas notas têm dataDocumento de outubro. Sessões: eventos de Sessão Deliberativa ligados ao deputado no endpoint /eventos; a API não confirma presença registrada. Proposições: são os 3 itens mais recentes (por id) que a API lista como de autoria do deputado, incluindo requerimentos e pareceres; data só da mais recente. Ementas transcritas por trechos e cortadas em 220 caracteres. Notícias: busca sem matérias na janela."
+ },
+ {
+  "id": 220644,
+  "nome": "Rosangela Moro",
+  "discursos": [],
+  "proposicoes": [
+   {
+    "sigla": "RPD 2",
+    "ementa": "Requerimento de Inclusão de Matéria na Ordem do Dia para Apreciação Imediata - PL 563/2024",
+    "data": "2026-11-18",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2655394"
+   },
+   {
+    "sigla": "RPD 1",
+    "ementa": "Requerimento de Inclusão de Matéria na Ordem do Dia para Apreciação Imediata - PL 563/2024",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2654698"
+   },
+   {
+    "sigla": "RIC 2860/2026",
+    "ementa": "Solicita ao Ministro de Estado da Saúde informações a serem obtidas junto à Agência Nacional de Vigilância Sanitária (Anvisa) acerca do medicamento Elevidys® (delandistrogeno moxeparvoveque), destinado a pacientes com Di…",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2649716"
+   }
+  ],
+  "despesasNov": {
+   "total": 315.89,
+   "n": 1,
+   "maior": {
+    "tipoDespesa": "TELEFONIA",
+    "nomeFornecedor": "TIM S A",
+    "valorLiquido": 315.89,
+    "dataDocumento": "2026-11-02",
+    "urlDocumento": null
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Despesas: a API retorna valorLiquido com sinal negativo (valorDocumento positivo); total e maior usam o valor absoluto. mes=11 é o mês de competência da cota; algumas notas têm dataDocumento de outubro. Sessões: eventos de Sessão Deliberativa ligados ao deputado no endpoint /eventos; a API não confirma presença registrada. Discursos: API sem discursos registrados entre 01/11 e 02/12/2026. Proposições: são os 3 itens mais recentes (por id) que a API lista como de autoria do deputado, incluindo requerimentos e pareceres; data só da mais recente. Ementas transcritas por trechos e cortadas em 220 caracteres. Notícias: busca sem matérias datadas na janela."
+ },
+ {
+  "id": 204534,
+  "nome": "Tabata Amaral",
+  "discursos": [],
+  "proposicoes": [
+   {
+    "sigla": "PL 6034/2026",
+    "ementa": "Altera a Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, para prorrogar em 40 (quarenta) dias a duração da licença-maternidade quando o recém-nascido, a criança ou o adolesce…",
+    "data": "2026-12-01",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660892"
+   },
+   {
+    "sigla": "PL 6033/2026",
+    "ementa": "Institui o Programa Nacional de Atendimento Integrado às Crianças e aos Adolescentes Vítimas ou Testemunhas de Violência, estabelece os Centros de Atendimento Integrado como instrumentos de sua implementação e dispõe sob…",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660889"
+   },
+   {
+    "sigla": "SBT 1",
+    "ementa": "Dispõe sobre a prevenção, controle, fiscalização e penalização de incêndios florestais, matas, pastagens e outras áreas de vegetação, visando à proteção do meio ambiente e da saúde pública, promovendo o uso de tecnologia…",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660516"
+   }
+  ],
+  "despesasNov": {
+   "total": 19850.21,
+   "n": 19,
+   "maior": {
+    "tipoDespesa": "DIVULGAÇÃO DA ATIVIDADE PARLAMENTAR.",
+    "nomeFornecedor": "62.362.400 PEDRO HENRIQUE DO NASCIMENTO",
+    "valorLiquido": 9000.0,
+    "dataDocumento": "2026-11-06",
+    "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/3208/2026/8174159.pdf"
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [
+   {
+    "data": "2026-11-18",
+    "veiculo": "Estado de Minas",
+    "titulo": "Tabata Amaral é criticada por defender ajuste fiscal de Lula",
+    "resumo": "Segundo o Estado de Minas, a deputada recebeu críticas nas redes sociais depois de defender publicamente a proposta de ajuste fiscal do governo federal, enquanto parte dos seguidores elogiou suas propostas de cortar emendas parlamentares e supersalários.",
+    "url": "https://www.em.com.br/politica/2026/11/7540505-tabata-amaral-e-criticada-por-defender-ajuste-fiscal-de-lula.html"
+   }
+  ],
+  "obs": "Despesas: a API retorna valorLiquido com sinal negativo (valorDocumento positivo); total e maior usam o valor absoluto. mes=11 é o mês de competência da cota; algumas notas têm dataDocumento de outubro. Sessões: eventos de Sessão Deliberativa ligados ao deputado no endpoint /eventos; a API não confirma presença registrada. Discursos: API sem discursos registrados entre 01/11 e 02/12/2026. Proposições: são os 3 itens mais recentes (por id) que a API lista como de autoria do deputado, incluindo requerimentos e pareceres; data só da mais recente. Ementas transcritas por trechos e cortadas em 220 caracteres. Notícias: uma segunda matéria (SBT News, cortes de supersalários/emendas) não pôde ser aberta para confirmar data; descartada."
+ }
+]

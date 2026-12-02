@@ -1,0 +1,639 @@
+[
+ {
+  "id": 221148,
+  "nome": "Alfredinho",
+  "discursos": [],
+  "proposicoes": [
+   {
+    "sigla": "REC 20/2026",
+    "ementa": "Recurso contra a Apreciação Terminativa de Comissão do Projeto de Lei nº 4.256 de 2019, que \"Altera a Lei n.º 10.826…",
+    "data": "2026-12-01",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660962"
+   },
+   {
+    "sigla": "PL 5995/2026",
+    "ementa": "Institui a Política Nacional de Combate à Discriminação e à Estigmatização de Povos e Comunidades…",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660404"
+   },
+   {
+    "sigla": "REQ 4496/2026",
+    "ementa": "Dispõe sobre a incidência do Imposto sobre a Renda das Pessoas Físicas sobre lucros e dividendos distribuídos por…",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2655554"
+   }
+  ],
+  "despesasNov": {
+   "total": -394.43,
+   "n": 2,
+   "maior": {
+    "tipoDespesa": "COMBUSTÍVEIS E LUBRIFICANTES.",
+    "nomeFornecedor": "076 - MELHOR 10 - CASCOL COMBUSTIVEIS PARA VEICULOS LTDA",
+    "valorLiquido": -287.44,
+    "dataDocumento": "2026-11-10",
+    "urlDocumento": "http://www.camara.leg.br/cota-parlamentar/nota-fiscal-eletronica?ideDocumentoFiscal=8177846"
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Sem discursos registrados na API entre 01/11 e 02/12/2026. REC 20/2026 é coautoria (aparece também para Nilto Tatto e Sônia Guajajara). Perfil hubpolitico.com.br indica que não foi reeleito em 2026 (82.334 votos) — não usado como notícia. Despesas: a API devolve valorLiquido com sinal negativo em todas as linhas de nov/2026 (valorDocumento positivo); o total é a soma literal de valorLiquido, logo o gasto real é o valor absoluto. Sessões: /deputados/{id}/eventos devolveu as mesmas 4 sessões deliberativas para todos os deputados do grupo (inclusive quem não tem despesas), então indica vínculo do evento, não presença confirmada. Notícias: buscas (padrão e estendida) não acharam matéria sobre o deputado com data entre 15/11 e 02/12/2026; itens encontrados eram de fora da janela e foram descartados. Ementas/sumários: a ferramenta de leitura limita citações a ~125 caracteres, então vários textos são trechos verbatim do início terminados em '…'."
+ },
+ {
+  "id": 178829,
+  "nome": "Capitão Augusto",
+  "discursos": [],
+  "proposicoes": [
+   {
+    "sigla": "PL 5945/2026",
+    "ementa": "Altera a Lei nº 9.503, de 23 de setembro de 1997 (Código de Trânsito Brasileiro), para tratar sobre o dever da Polícia Rodoviária Federal registrar e comunicar os defeitos e as condições de risco das rodovias e…",
+    "data": "2026-11-23",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2659020"
+   },
+   {
+    "sigla": "REQ 360/2026",
+    "ementa": "Requer a convocação do Ministro de Estado da Justiça e Segurança Pública para prestar esclarecimentos sobre a Portaria…",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2649719"
+   },
+   {
+    "sigla": "PDL 1015/2026",
+    "ementa": "Susta os efeitos da Portaria CGPCIND/DSPRAD/SEDIGI nº 2.272, de 28 de outubro de 2026, da Coordenação-Geral de Políticas de…",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2649676"
+   }
+  ],
+  "despesasNov": {
+   "total": -5177.6,
+   "n": 9,
+   "maior": {
+    "tipoDespesa": "LOCAÇÃO OU FRETAMENTO DE VEÍCULOS AUTOMOTORES",
+    "nomeFornecedor": "PANTANAL-VEICULOS LTDA",
+    "valorLiquido": -3750.0,
+    "dataDocumento": "2026-11-18",
+    "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/2950/2026/8179139.pdf"
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Sem discursos na API no período (últimos registrados são de 15/04/2026). Correio da Manhã (03/11/2026, fora da janela) noticiou que ele apresentou projeto para sustar a reclassificação indicativa de desenhos bíblicos — descartado por data. Despesas: a API devolve valorLiquido com sinal negativo em todas as linhas de nov/2026 (valorDocumento positivo); o total é a soma literal de valorLiquido, logo o gasto real é o valor absoluto. Sessões: /deputados/{id}/eventos devolveu as mesmas 4 sessões deliberativas para todos os deputados do grupo (inclusive quem não tem despesas), então indica vínculo do evento, não presença confirmada. Notícias: buscas (padrão e estendida) não acharam matéria sobre o deputado com data entre 15/11 e 02/12/2026; itens encontrados eram de fora da janela e foram descartados. Ementas/sumários: a ferramenta de leitura limita citações a ~125 caracteres, então vários textos são trechos verbatim do início terminados em '…'."
+ },
+ {
+  "id": 220642,
+  "nome": "Delegado Bruno Lima",
+  "discursos": [],
+  "proposicoes": [
+   {
+    "sigla": "REQ 4476/2026",
+    "ementa": "Requer, nos termos regimentais, com anuência do autor, a coautoria do Projeto de Lei nº 2562/2026.",
+    "data": "2026-11-17",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2654540"
+   },
+   {
+    "sigla": "RPD",
+    "ementa": "Requerimento de Inclusão de Matéria na Ordem do Dia para Apreciação Imediata - REQ 368/2026 CSPCCO",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2652045"
+   },
+   {
+    "sigla": "PL 5641/2026",
+    "ementa": "Institui a Política Nacional de Transparência, Controle da Qualidade e Combate à Adulteração de Suplementos Alimentares;…",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2648697"
+   }
+  ],
+  "despesasNov": {
+   "total": 0.0,
+   "n": 0,
+   "maior": null
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Sem discursos na API no período. Nenhuma despesa de nov/2026 publicada na API até 02/12. RPD sem número/ano próprio na API (numero=1, ano=0). Sessões: /deputados/{id}/eventos devolveu as mesmas 4 sessões deliberativas para todos os deputados do grupo (inclusive quem não tem despesas), então indica vínculo do evento, não presença confirmada. Notícias: buscas (padrão e estendida) não acharam matéria sobre o deputado com data entre 15/11 e 02/12/2026; itens encontrados eram de fora da janela e foram descartados. Ementas/sumários: a ferramenta de leitura limita citações a ~125 caracteres, então vários textos são trechos verbatim do início terminados em '…'."
+ },
+ {
+  "id": 66828,
+  "nome": "Fausto Pinato",
+  "discursos": [],
+  "proposicoes": [
+   {
+    "sigla": "REQ 4572/2026",
+    "ementa": "Requer a urgência na Mensagem Nº 878 de 2026",
+    "data": "2026-11-30",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660722"
+   },
+   {
+    "sigla": "SBT",
+    "ementa": "Altera a Lei nº 14.063, de 23 de setembro de 2020, a Lei nº 13.787, de 27 de dezembro de 2018, e o art. 35 da Lei nº 5.991,…",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660697"
+   },
+   {
+    "sigla": "PRL",
+    "ementa": "Parecer do Relator, Dep. Fausto Pinato (UNIÃO-SP), pela aprovação, com substitutivo.",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660660"
+   }
+  ],
+  "despesasNov": {
+   "total": 0.0,
+   "n": 0,
+   "maior": null
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Sem discursos na API no período. Nenhuma despesa de nov/2026 publicada na API até 02/12. SBT e PRL são substitutivo/parecer de relator (numero=1, ano=0 na API). Sessões: /deputados/{id}/eventos devolveu as mesmas 4 sessões deliberativas para todos os deputados do grupo (inclusive quem não tem despesas), então indica vínculo do evento, não presença confirmada. Notícias: buscas (padrão e estendida) não acharam matéria sobre o deputado com data entre 15/11 e 02/12/2026; itens encontrados eram de fora da janela e foram descartados. Ementas/sumários: a ferramenta de leitura limita citações a ~125 caracteres, então vários textos são trechos verbatim do início terminados em '…'."
+ },
+ {
+  "id": 230957,
+  "nome": "João Cury",
+  "discursos": [],
+  "proposicoes": [
+   {
+    "sigla": "SLD 23/2026",
+    "ementa": "SLD nº 16 - João Cury - requer adicionar ao Corpo da Lei, Cap IV, Seção X, Subseção II, após Art. 77 (ART. 77-A)",
+    "data": "2026-11-17",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2654938"
+   },
+   {
+    "sigla": "SLD 20/2026",
+    "ementa": "SLD nº 14 - João Cury - requer adicionar ao Corpo da Lei, Cap V, Seção III, após Art 103 (ART. 103-A)",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2654931"
+   },
+   {
+    "sigla": "SLD 19/2026",
+    "ementa": "SLD nº 18 - João Cury - requer adicionar o §13 ao Corpo da Lei, Cap V, Seção I, Subseção IV, Art 88, § 12",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2654882"
+   }
+  ],
+  "despesasNov": {
+   "total": -18480.55,
+   "n": 27,
+   "maior": {
+    "tipoDespesa": "MANUTENÇÃO DE ESCRITÓRIO DE APOIO À ATIVIDADE PARLAMENTAR",
+    "nomeFornecedor": "TORNITEC MAQUINAS OPERATRIZES LTDA",
+    "valorLiquido": -9000.0,
+    "dataDocumento": "2026-11-01",
+    "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/3790/2026/8172303.pdf"
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Sem discursos na API no período. Uma linha (DM DISTRIBUIDORA DE DOCES) tem glosa: valorDocumento 142,83, glosa 123,85, valorLiquido -18,98. Despesas: a API devolve valorLiquido com sinal negativo em todas as linhas de nov/2026 (valorDocumento positivo); o total é a soma literal de valorLiquido, logo o gasto real é o valor absoluto. Sessões: /deputados/{id}/eventos devolveu as mesmas 4 sessões deliberativas para todos os deputados do grupo (inclusive quem não tem despesas), então indica vínculo do evento, não presença confirmada. Notícias: buscas (padrão e estendida) não acharam matéria sobre o deputado com data entre 15/11 e 02/12/2026; itens encontrados eram de fora da janela e foram descartados."
+ },
+ {
+  "id": 204526,
+  "nome": "Luiz Philippe de Orleans e Bragança",
+  "discursos": [],
+  "proposicoes": [
+   {
+    "sigla": "REQ 136/2026",
+    "ementa": "Requer o envio de ofício à Comissão Interamericana de Direitos Humanos (CIDH) para denúncia e acompanhamento de violação da…",
+    "data": "2026-11-30",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660652"
+   },
+   {
+    "sigla": "RIC 3074/2026",
+    "ementa": "Requer do Ministro de Estado da Fazenda, informações, por intermédio do Banco Central do Brasil, acerca de declaração…",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660363"
+   },
+   {
+    "sigla": "RPD",
+    "ementa": "Requerimento de Inversão da Pauta",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2659430"
+   }
+  ],
+  "despesasNov": {
+   "total": -1216.97,
+   "n": 23,
+   "maior": {
+    "tipoDespesa": "MANUTENÇÃO DE ESCRITÓRIO DE APOIO À ATIVIDADE PARLAMENTAR",
+    "nomeFornecedor": "Anthropic",
+    "valorLiquido": -110.0,
+    "dataDocumento": "2026-10-19",
+    "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/3220/2026/8173996.pdf"
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Sem discursos na API no período. A maior despesa lançada em nov/2026 tem documento datado de 19/10/2026. Segundo a API, a REQ 136/2026 trata de processo contra o dep. Marcel van Hattem. Despesas: a API devolve valorLiquido com sinal negativo em todas as linhas de nov/2026 (valorDocumento positivo); o total é a soma literal de valorLiquido, logo o gasto real é o valor absoluto. Sessões: /deputados/{id}/eventos devolveu as mesmas 4 sessões deliberativas para todos os deputados do grupo (inclusive quem não tem despesas), então indica vínculo do evento, não presença confirmada. Notícias: buscas (padrão e estendida) não acharam matéria sobre o deputado com data entre 15/11 e 02/12/2026; itens encontrados eram de fora da janela e foram descartados. Ementas/sumários: a ferramenta de leitura limita citações a ~125 caracteres, então vários textos são trechos verbatim do início terminados em '…'."
+ },
+ {
+  "id": 220637,
+  "nome": "Marina Silva",
+  "discursos": [
+   {
+    "data": "2026-11-04",
+    "tipo": "BREVES COMUNICAÇÕES",
+    "sumario": "A Deputada celebrou a reeleição do Presidente Lula, com mais de 64 milhões de votos, e destacou a mobilização popular…",
+    "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=5%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+   }
+  ],
+  "proposicoes": [],
+  "despesasNov": {
+   "total": 0.0,
+   "n": 0,
+   "maior": null
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Nenhuma proposição de autoria apresentada entre 15/10 e 02/12/2026 na API. Nenhuma despesa de nov/2026 publicada. O sumário do discurso também cita críticas a Flávio Bolsonaro e os quase 8 milhões de votos dela na disputa ao Senado por SP (trecho verbatim limitado ao início). Sessões: /deputados/{id}/eventos devolveu as mesmas 4 sessões deliberativas para todos os deputados do grupo (inclusive quem não tem despesas), então indica vínculo do evento, não presença confirmada. Notícias: buscas (padrão e estendida) não acharam matéria sobre o deputado com data entre 15/11 e 02/12/2026; itens encontrados eram de fora da janela e foram descartados."
+ },
+ {
+  "id": 178986,
+  "nome": "Nilto Tatto",
+  "discursos": [],
+  "proposicoes": [
+   {
+    "sigla": "REC 20/2026",
+    "ementa": "Recurso contra a Apreciação Terminativa de Comissão do Projeto de Lei nº 4.256 de 2019…",
+    "data": "2026-12-01",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660962"
+   },
+   {
+    "sigla": "RDF",
+    "ementa": "Redação Final ao PDL 450/2026",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660941"
+   },
+   {
+    "sigla": "RDF",
+    "ementa": "Redação Final ao PDL 435/2026",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660940"
+   }
+  ],
+  "despesasNov": {
+   "total": -42434.65,
+   "n": 25,
+   "maior": {
+    "tipoDespesa": "DIVULGAÇÃO DA ATIVIDADE PARLAMENTAR.",
+    "nomeFornecedor": "R & B PRINT GRAFICA E EDITORA LTDA",
+    "valorLiquido": -36000.0,
+    "dataDocumento": "2026-11-04",
+    "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/3072/2026/8172526.pdf"
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Sem discursos na API no período. REC 20/2026 é coautoria. RDF = redação final (numero=1, ano=0 na API). Despesas: a API devolve valorLiquido com sinal negativo em todas as linhas de nov/2026 (valorDocumento positivo); o total é a soma literal de valorLiquido, logo o gasto real é o valor absoluto. Sessões: /deputados/{id}/eventos devolveu as mesmas 4 sessões deliberativas para todos os deputados do grupo (inclusive quem não tem despesas), então indica vínculo do evento, não presença confirmada. Notícias: buscas (padrão e estendida) não acharam matéria sobre o deputado com data entre 15/11 e 02/12/2026; itens encontrados eram de fora da janela e foram descartados. Ementas/sumários: a ferramenta de leitura limita citações a ~125 caracteres, então vários textos são trechos verbatim do início terminados em '…'."
+ },
+ {
+  "id": 160601,
+  "nome": "Pr. Marco Feliciano",
+  "discursos": [
+   {
+    "data": "2026-11-03",
+    "tipo": "BREVES COMUNICAÇÕES",
+    "sumario": "O Deputado criticou a classificação indicativa para maiores de 12 anos atribuída pelo Ministério da Justiça a desenhos bíblicos exibidos pela Rede Record e destacou a notícia de que o órgão havia recuado da decisão,…",
+    "url": null
+   }
+  ],
+  "proposicoes": [
+   {
+    "sigla": "RPD",
+    "ementa": "Requerimento de Inclusão de Matéria na Ordem do Dia para Apreciação Imediata - PL 3422/2025",
+    "data": "2026-11-25",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2659897"
+   },
+   {
+    "sigla": "PRL",
+    "ementa": "Parecer do Relator, Dep. Pr. Marco Feliciano (PL-SP), pela aprovação.",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2659896"
+   },
+   {
+    "sigla": "RPD",
+    "ementa": "Requerimento de Inclusão de Matéria na Ordem do Dia para Apreciação Imediata - REQ 403/2026 CSPCCO",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2659192"
+   }
+  ],
+  "despesasNov": {
+   "total": -760.0,
+   "n": 1,
+   "maior": {
+    "tipoDespesa": "MANUTENÇÃO DE ESCRITÓRIO DE APOIO À ATIVIDADE PARLAMENTAR",
+    "nomeFornecedor": "AMORETTO CAFES EXPRESSO LTDA",
+    "valorLiquido": -760.0,
+    "dataDocumento": "2026-11-03",
+    "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/2248/2026/8183500.pdf"
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Discurso sem urlTexto/urlAudio na API. Proposições recentes são RPD/PRL (numero=1, ano=0 na API). Despesas: a API devolve valorLiquido com sinal negativo em todas as linhas de nov/2026 (valorDocumento positivo); o total é a soma literal de valorLiquido, logo o gasto real é o valor absoluto. Sessões: /deputados/{id}/eventos devolveu as mesmas 4 sessões deliberativas para todos os deputados do grupo (inclusive quem não tem despesas), então indica vínculo do evento, não presença confirmada. Notícias: buscas (padrão e estendida) não acharam matéria sobre o deputado com data entre 15/11 e 02/12/2026; itens encontrados eram de fora da janela e foram descartados."
+ },
+ {
+  "id": 204525,
+  "nome": "Rosana Valle",
+  "discursos": [],
+  "proposicoes": [
+   {
+    "sigla": "REQ 77/2026",
+    "ementa": "Requer o aditamento ao REQ nº 75/2026 da Comissão de Viação e Transportes – CVT.",
+    "data": "2026-11-23",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2657822"
+   },
+   {
+    "sigla": "RIC 2952/2026",
+    "ementa": "Requer informações ao Ministro de Estado de Portos e Aeroportos, Sr. Tomé Monteiro da Franca, sobre o ataque cibernético aos…",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2652536"
+   },
+   {
+    "sigla": "REQ 73/2026",
+    "ementa": "Requer o envio de Requerimento de Informação ao Ministro de Estado de Portos e Aeroportos, Sr. Tomé Monteiro da Franca,…",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2652501"
+   }
+  ],
+  "despesasNov": {
+   "total": -15382.36,
+   "n": 15,
+   "maior": {
+    "tipoDespesa": "MANUTENÇÃO DE ESCRITÓRIO DE APOIO À ATIVIDADE PARLAMENTAR",
+    "nomeFornecedor": "ENGEPLUS CONSTRUTORA E INCORPORADORA LTDA.",
+    "valorLiquido": -8179.7,
+    "dataDocumento": "2026-11-12",
+    "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/3281/2026/8177561.pdf"
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Sem discursos na API no período. Portal ABC do ABC noticiou em 13/11/2026 (fora da janela) o pedido de informação dela sobre o ataque hacker ao Porto de Santos — descartado por data. Uma despesa lançada em nov/2026 tem documento de 27/10/2026. Despesas: a API devolve valorLiquido com sinal negativo em todas as linhas de nov/2026 (valorDocumento positivo); o total é a soma literal de valorLiquido, logo o gasto real é o valor absoluto. Sessões: /deputados/{id}/eventos devolveu as mesmas 4 sessões deliberativas para todos os deputados do grupo (inclusive quem não tem despesas), então indica vínculo do evento, não presença confirmada. Notícias: buscas (padrão e estendida) não acharam matéria sobre o deputado com data entre 15/11 e 02/12/2026; itens encontrados eram de fora da janela e foram descartados. Ementas/sumários: a ferramenta de leitura limita citações a ~125 caracteres, então vários textos são trechos verbatim do início terminados em '…'."
+ },
+ {
+  "id": 220643,
+  "nome": "Sônia Guajajara",
+  "discursos": [],
+  "proposicoes": [
+   {
+    "sigla": "REC 20/2026",
+    "ementa": "Recurso contra a Apreciação Terminativa de Comissão do Projeto de Lei nº 4.256 de 2019, que…",
+    "data": "2026-12-01",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660962"
+   },
+   {
+    "sigla": "SBT",
+    "ementa": "Estabelece diretrizes para a promoção da justiça climática com enfoque na equidade racial, social e territorial…",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2655479"
+   },
+   {
+    "sigla": "PRL",
+    "ementa": "Parecer da Relatora, Dep. Sônia Guajajara (PSOL-SP), pela aprovação do PL 5251/25 e dos PLs 5286/25…",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2655478"
+   }
+  ],
+  "despesasNov": {
+   "total": -358.5,
+   "n": 1,
+   "maior": {
+    "tipoDespesa": "COMBUSTÍVEIS E LUBRIFICANTES.",
+    "nomeFornecedor": "DRA4 DERIVADOS DE PETROLEO LTDA",
+    "valorLiquido": -358.5,
+    "dataDocumento": "2026-11-04",
+    "urlDocumento": "http://www.camara.leg.br/cota-parlamentar/nota-fiscal-eletronica?ideDocumentoFiscal=8173886"
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Sem discursos na API no período. REC 20/2026 é coautoria. Atlas Público (03/11/2026) e Folha PE/Agência Brasil (09/09/2026) tinham matérias sobre ela, ambas fora da janela. Despesas: a API devolve valorLiquido com sinal negativo em todas as linhas de nov/2026 (valorDocumento positivo); o total é a soma literal de valorLiquido, logo o gasto real é o valor absoluto. Sessões: /deputados/{id}/eventos devolveu as mesmas 4 sessões deliberativas para todos os deputados do grupo (inclusive quem não tem despesas), então indica vínculo do evento, não presença confirmada. Notícias: buscas (padrão e estendida) não acharam matéria sobre o deputado com data entre 15/11 e 02/12/2026; itens encontrados eram de fora da janela e foram descartados. Ementas/sumários: a ferramenta de leitura limita citações a ~125 caracteres, então vários textos são trechos verbatim do início terminados em '…'."
+ }
+]

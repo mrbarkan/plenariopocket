@@ -1,0 +1,643 @@
+[
+  {
+    "id": 178972,
+    "nome": "Alex Manente",
+    "discursos": [],
+    "proposicoes": [
+      {
+        "sigla": "REQ 4533/2026",
+        "ementa": "Requer regime de urgência para a apreciação do Projeto de Lei Complementar nº 100, de 2026, que “Estabelece normas…",
+        "data": "2026-11-25",
+        "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2659912"
+      },
+      {
+        "sigla": "EMP 66",
+        "ementa": "Altera a Lei Complementar nº 200, de 30 de agosto de 2023, a Lei Complementar nº 176, de 29 de dezembro de 2020, a Lei…",
+        "data": null,
+        "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2658964"
+      },
+      {
+        "sigla": "EMP 65",
+        "ementa": "Altera a Lei Complementar nº 200, de 30 de agosto de 2023, a Lei Complementar nº 176, de 29 de dezembro de 2020, a Lei…",
+        "data": null,
+        "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2658963"
+      }
+    ],
+    "despesasNov": null,
+    "sessoes": [
+      {
+        "data": "2026-11-23",
+        "evento": 83419,
+        "tipo": "Sessão Deliberativa"
+      },
+      {
+        "data": "2026-11-24",
+        "evento": 85464,
+        "tipo": "Sessão Deliberativa"
+      },
+      {
+        "data": "2026-11-25",
+        "evento": 85492,
+        "tipo": "Sessão Deliberativa"
+      },
+      {
+        "data": "2026-11-26",
+        "evento": 85534,
+        "tipo": "Sessão Deliberativa"
+      }
+    ],
+    "noticias": [],
+    "obs": "Nenhum discurso registrado na API entre 01/11 e 02/12/2026. Nenhuma despesa de nov/2026 publicada na API até 02/12/2026 (despesasNov=null). EMP = emendas (ano 0 na API). Sessões = eventos 'Sessão Deliberativa' vinculados ao deputado no endpoint /eventos (não é o painel de presença). Notícias: só achei matéria do DGABC de 10/10/2026 (fora da janela) sobre não reeleição; descartada. Sumários/ementas são trechos iniciais literais (cortados em ~120 caracteres pela ferramenta de leitura), terminando em '…'."
+  },
+  {
+    "id": 178975,
+    "nome": "Baleia Rossi",
+    "discursos": [],
+    "proposicoes": [
+      {
+        "sigla": "PL 5913/2026",
+        "ementa": "Altera a Lei nº 8.742, de 7 de dezembro de 1993 (Lei Orgânica da Assistência Social), para dispor sobre a dedução dos…",
+        "data": "2026-11-19",
+        "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2655598"
+      },
+      {
+        "sigla": "PLP 281/2026",
+        "ementa": "Institui o Regime Especial de Regularização Fiscal e de Transação de Créditos Públicos para Santas Casas de…",
+        "data": null,
+        "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2649733"
+      }
+    ],
+    "despesasNov": null,
+    "sessoes": [
+      {
+        "data": "2026-11-23",
+        "evento": 83419,
+        "tipo": "Sessão Deliberativa"
+      },
+      {
+        "data": "2026-11-24",
+        "evento": 85464,
+        "tipo": "Sessão Deliberativa"
+      },
+      {
+        "data": "2026-11-25",
+        "evento": 85492,
+        "tipo": "Sessão Deliberativa"
+      },
+      {
+        "data": "2026-11-26",
+        "evento": 85534,
+        "tipo": "Sessão Deliberativa"
+      }
+    ],
+    "noticias": [],
+    "obs": "Nenhum discurso registrado na API entre 01/11 e 02/12/2026. Nenhuma despesa de nov/2026 publicada na API até 02/12/2026 (despesasNov=null). Só 2 proposições no período. Sessões = eventos 'Sessão Deliberativa' vinculados ao deputado no endpoint /eventos (não é o painel de presença). Notícias: busca feita, nenhum item sobre o deputado com data confirmada entre 15/11 e 02/12/2026. Sumários/ementas são trechos iniciais literais (cortados em ~120 caracteres pela ferramenta de leitura), terminando em '…'."
+  },
+  {
+    "id": 204504,
+    "nome": "Cezinha de Madureira",
+    "discursos": [],
+    "proposicoes": [
+      {
+        "sigla": "SBT 3",
+        "ementa": "Altera a Lei n° 15.117, de 2 de abril de 2025, para dispor sobre a veiculação de campanhas de saúde pública pelas…",
+        "data": "2026-12-01",
+        "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660952"
+      },
+      {
+        "sigla": "PRL 3",
+        "ementa": "Parecer do Relator, Dep. Cezinha de Madureira (PL-SP), pela aprovação, e pela aprovação do Substitutivo Adotado…",
+        "data": null,
+        "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660950"
+      },
+      {
+        "sigla": "PL 6022/2026",
+        "ementa": "Altera a Lei nº 12.007, de 29 de julho de 2009, para assegurar aos consumidores de serviços públicos ou privados…",
+        "data": null,
+        "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660725"
+      }
+    ],
+    "despesasNov": {
+      "total": 5028.7,
+      "n": 15,
+      "maior": {
+        "tipoDespesa": "TELEFONIA",
+        "nomeFornecedor": "TELEFONICA BRASIL S.A.",
+        "valorLiquido": 1200.0,
+        "dataDocumento": "2026-11-04",
+        "urlDocumento": null
+      }
+    },
+    "sessoes": [
+      {
+        "data": "2026-11-23",
+        "evento": 83419,
+        "tipo": "Sessão Deliberativa"
+      },
+      {
+        "data": "2026-11-24",
+        "evento": 85464,
+        "tipo": "Sessão Deliberativa"
+      },
+      {
+        "data": "2026-11-25",
+        "evento": 85492,
+        "tipo": "Sessão Deliberativa"
+      },
+      {
+        "data": "2026-11-26",
+        "evento": 85534,
+        "tipo": "Sessão Deliberativa"
+      }
+    ],
+    "noticias": [],
+    "obs": "Nenhum discurso registrado na API entre 01/11 e 02/12/2026. SBT/PRL = substitutivo e parecer de relator (ano 0 na API). Despesas: a API devolve valorLiquido com sinal negativo (espelho de valorDocumento positivo); total = soma dos valores absolutos de valorLiquido de nov/2026. Sessões = eventos 'Sessão Deliberativa' vinculados ao deputado no endpoint /eventos (não é o painel de presença). Notícias: só achei matérias de set/2026 (operação da PF), fora da janela; descartadas. Sumários/ementas são trechos iniciais literais (cortados em ~120 caracteres pela ferramenta de leitura), terminando em '…'."
+  },
+  {
+    "id": 220645,
+    "nome": "Erika Hilton",
+    "discursos": [
+      {
+        "data": "2026-11-25",
+        "tipo": "PELA ORDEM",
+        "sumario": "A Deputada manifestou solidariedade às populações de Alter do Chão (PA) e da Ilha do Marajó (PA), afetadas por…",
+        "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=26%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+      },
+      {
+        "data": "2026-11-11",
+        "tipo": "PELA ORDEM",
+        "sumario": "A Deputada saudou o Projeto de Lei nº 2.475, de 2025, que torna hediondo o crime de maus-tratos aos animais quando do…",
+        "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=12%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+      }
+    ],
+    "proposicoes": [
+      {
+        "sigla": "SBT 1",
+        "ementa": "Altera a Lei nº 9.615, de 24 de março de 1998 (Lei Pelé), para instituir capítulo permanente de garantias ao futebol…",
+        "data": "2026-12-01",
+        "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660971"
+      },
+      {
+        "sigla": "PRL 1",
+        "ementa": "Parecer da Relatora, Dep. Erika Hilton (PSOL-SP), pela aprovação do PL 657/26, do Substitutivo da Comissão do Esporte…",
+        "data": null,
+        "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660970"
+      },
+      {
+        "sigla": "SBT 1",
+        "ementa": "Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 - Código Penal, para inserir, nos crimes de homicídio e…",
+        "data": null,
+        "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660902"
+      }
+    ],
+    "despesasNov": {
+      "total": 10408.88,
+      "n": 8,
+      "maior": {
+        "tipoDespesa": "SERVIÇO DE SEGURANÇA PRESTADO POR EMPRESA ESPECIALIZADA.",
+        "nomeFornecedor": "IMPACTO SEGURANCA LTDA",
+        "valorLiquido": 8700.0,
+        "dataDocumento": "2026-11-04",
+        "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/3563/2026/8178861.pdf"
+      }
+    },
+    "sessoes": [
+      {
+        "data": "2026-11-23",
+        "evento": 83419,
+        "tipo": "Sessão Deliberativa"
+      },
+      {
+        "data": "2026-11-24",
+        "evento": 85464,
+        "tipo": "Sessão Deliberativa"
+      },
+      {
+        "data": "2026-11-25",
+        "evento": 85492,
+        "tipo": "Sessão Deliberativa"
+      },
+      {
+        "data": "2026-11-26",
+        "evento": 85534,
+        "tipo": "Sessão Deliberativa"
+      }
+    ],
+    "noticias": [],
+    "obs": "Só 2 discursos no período. SBT/PRL = substitutivos e parecer de relatora (ano 0 na API). Despesas: a API devolve valorLiquido com sinal negativo (espelho de valorDocumento positivo); total = soma dos valores absolutos de valorLiquido de nov/2026. Sessões = eventos 'Sessão Deliberativa' vinculados ao deputado no endpoint /eventos (não é o painel de presença). Notícias: matérias encontradas (bate-boca na Comissão da Mulher) são de 11-13/11/2026, fora da janela; descartadas. Sumários/ementas são trechos iniciais literais (cortados em ~120 caracteres pela ferramenta de leitura), terminando em '…'."
+  },
+  {
+    "id": 74273,
+    "nome": "Jefferson Campos",
+    "discursos": [
+      {
+        "data": "2026-11-10",
+        "tipo": "BREVES COMUNICAÇÕES",
+        "sumario": "O Deputado homenageou os 75 anos da Igreja do Evangelho Quadrangular e ressaltou a atuação da instituição em todo o…",
+        "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=11%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+      }
+    ],
+    "proposicoes": [
+      {
+        "sigla": "EMP 23",
+        "ementa": "Altera a Lei Complementar nº 200, de 30 de agosto de 2023, para conferir ao Poder Executivo federal novos instrumentos…",
+        "data": "2026-11-23",
+        "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2658827"
+      },
+      {
+        "sigla": "EMP 22",
+        "ementa": "Altera a Lei Complementar nº 200, de 30 de agosto de 2023, para conferir ao Poder Executivo federal novos instrumentos…",
+        "data": null,
+        "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2658826"
+      },
+      {
+        "sigla": "EMP 21",
+        "ementa": "Altera a Lei Complementar nº 200, de 30 de agosto de 2023, para conferir ao Poder Executivo federal novos instrumentos…",
+        "data": null,
+        "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2658825"
+      }
+    ],
+    "despesasNov": null,
+    "sessoes": [
+      {
+        "data": "2026-11-23",
+        "evento": 83419,
+        "tipo": "Sessão Deliberativa"
+      },
+      {
+        "data": "2026-11-24",
+        "evento": 85464,
+        "tipo": "Sessão Deliberativa"
+      },
+      {
+        "data": "2026-11-25",
+        "evento": 85492,
+        "tipo": "Sessão Deliberativa"
+      },
+      {
+        "data": "2026-11-26",
+        "evento": 85534,
+        "tipo": "Sessão Deliberativa"
+      }
+    ],
+    "noticias": [],
+    "obs": "Só 1 discurso no período. EMP = emendas (ano 0 na API). Nenhuma despesa de nov/2026 publicada na API até 02/12/2026 (despesasNov=null). Sessões = eventos 'Sessão Deliberativa' vinculados ao deputado no endpoint /eventos (não é o painel de presença). Notícias: busca feita, nenhum item sobre o deputado com data confirmada entre 15/11 e 02/12/2026. Sumários/ementas são trechos iniciais literais (cortados em ~120 caracteres pela ferramenta de leitura), terminando em '…'."
+  },
+  {
+    "id": 204536,
+    "nome": "Kim Kataguiri",
+    "discursos": [
+      {
+        "data": "2026-11-25",
+        "tipo": "PELA ORDEM",
+        "sumario": "O Deputado deu as boas-vindas à Vice-Prefeita de Meridiano (SP), Juliana Lima de Miranda, e destacou sua atuação…",
+        "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=26%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+      },
+      {
+        "data": "2026-11-24",
+        "tipo": "REPRESENTANTE DO PARTIDO",
+        "sumario": "O Deputado criticou o projeto de ajuste fiscal aprovado pelo Governo Lula, afirmando que não houve corte de despesa…",
+        "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=25%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+      },
+      {
+        "data": "2026-11-17",
+        "tipo": "ENCAMINHAMENTO DE VOTAÇÃO",
+        "sumario": "O Deputado encaminhou favoravelmente a votação do Requerimento de Urgência ao Projeto de Lei nº 4.734, de 2024, que…",
+        "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=18%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+      }
+    ],
+    "proposicoes": [
+      {
+        "sigla": "REQ 75/2026",
+        "ementa": "Requer o aditamento ao Requerimento nº 65/2026, para incluir representante da Associação Brasileira das Companhias…",
+        "data": "2026-12-01",
+        "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660944"
+      },
+      {
+        "sigla": "REQ 74/2026",
+        "ementa": "Requer o aditamento ao Requerimento nº 50/2026, para incluir representante da Associação Brasileira das Companhias…",
+        "data": null,
+        "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660943"
+      },
+      {
+        "sigla": "PL 6036/2026",
+        "ementa": "Revoga a Lei nº 3.373, de 12 de março de 1958, que dispõe sobre o Plano de Assistência ao Funcionário e sua Família.",
+        "data": null,
+        "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660930"
+      }
+    ],
+    "despesasNov": null,
+    "sessoes": [
+      {
+        "data": "2026-11-23",
+        "evento": 83419,
+        "tipo": "Sessão Deliberativa"
+      },
+      {
+        "data": "2026-11-24",
+        "evento": 85464,
+        "tipo": "Sessão Deliberativa"
+      },
+      {
+        "data": "2026-11-25",
+        "evento": 85492,
+        "tipo": "Sessão Deliberativa"
+      },
+      {
+        "data": "2026-11-26",
+        "evento": 85534,
+        "tipo": "Sessão Deliberativa"
+      }
+    ],
+    "noticias": [],
+    "obs": "Nenhuma despesa de nov/2026 publicada na API até 02/12/2026 (despesasNov=null). Sessões = eventos 'Sessão Deliberativa' vinculados ao deputado no endpoint /eventos (não é o painel de presença). Notícias: busca feita, nenhum item sobre o deputado com data confirmada entre 15/11 e 02/12/2026. Sumários/ementas são trechos iniciais literais (cortados em ~120 caracteres pela ferramenta de leitura), terminando em '…'."
+  },
+  {
+    "id": 204506,
+    "nome": "Marcos Pereira",
+    "discursos": [],
+    "proposicoes": [],
+    "despesasNov": {
+      "total": 21982.52,
+      "n": 4,
+      "maior": {
+        "tipoDespesa": "DIVULGAÇÃO DA ATIVIDADE PARLAMENTAR.",
+        "nomeFornecedor": "MIND COMUNICACAO LTDA",
+        "valorLiquido": 20000.0,
+        "dataDocumento": "2026-11-12",
+        "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/3277/2026/8176879.pdf"
+      }
+    },
+    "sessoes": [
+      {
+        "data": "2026-11-23",
+        "evento": 83419,
+        "tipo": "Sessão Deliberativa"
+      },
+      {
+        "data": "2026-11-24",
+        "evento": 85464,
+        "tipo": "Sessão Deliberativa"
+      },
+      {
+        "data": "2026-11-25",
+        "evento": 85492,
+        "tipo": "Sessão Deliberativa"
+      },
+      {
+        "data": "2026-11-26",
+        "evento": 85534,
+        "tipo": "Sessão Deliberativa"
+      }
+    ],
+    "noticias": [],
+    "obs": "Nenhum discurso registrado na API entre 01/11 e 02/12/2026. Nenhuma proposição de autoria apresentada entre 15/10 e 02/12/2026 na API. Despesas: a API devolve valorLiquido com sinal negativo (espelho de valorDocumento positivo); total = soma dos valores absolutos de valorLiquido de nov/2026. Sessões = eventos 'Sessão Deliberativa' vinculados ao deputado no endpoint /eventos (não é o painel de presença). Notícias: Congresso em Foco de 12/11/2026 (vídeo na academia) fora da janela; descartada."
+  },
+  {
+    "id": 154178,
+    "nome": "Milton Vieira",
+    "discursos": [],
+    "proposicoes": [],
+    "despesasNov": {
+      "total": 37745.42,
+      "n": 10,
+      "maior": {
+        "tipoDespesa": "DIVULGAÇÃO DA ATIVIDADE PARLAMENTAR.",
+        "nomeFornecedor": "66.112.469 RAFAEL PEREIRA RAMOS",
+        "valorLiquido": 10000.0,
+        "dataDocumento": "2026-11-17",
+        "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/2004/2026/8178670.pdf"
+      }
+    },
+    "sessoes": [
+      {
+        "data": "2026-11-23",
+        "evento": 83419,
+        "tipo": "Sessão Deliberativa"
+      },
+      {
+        "data": "2026-11-24",
+        "evento": 85464,
+        "tipo": "Sessão Deliberativa"
+      },
+      {
+        "data": "2026-11-25",
+        "evento": 85492,
+        "tipo": "Sessão Deliberativa"
+      },
+      {
+        "data": "2026-11-26",
+        "evento": 85534,
+        "tipo": "Sessão Deliberativa"
+      }
+    ],
+    "noticias": [],
+    "obs": "Nenhum discurso registrado na API entre 01/11 e 02/12/2026. Nenhuma proposição de autoria apresentada entre 15/10 e 02/12/2026 na API. Despesas: a API devolve valorLiquido com sinal negativo (espelho de valorDocumento positivo); total = soma dos valores absolutos de valorLiquido de nov/2026. Sessões = eventos 'Sessão Deliberativa' vinculados ao deputado no endpoint /eventos (não é o painel de presença). Notícias: busca feita, nenhum item sobre o deputado com data confirmada entre 15/11 e 02/12/2026."
+  },
+  {
+    "id": 160558,
+    "nome": "Paulo Freire Costa",
+    "discursos": [],
+    "proposicoes": [],
+    "despesasNov": {
+      "total": 28174.5,
+      "n": 2,
+      "maior": {
+        "tipoDespesa": "DIVULGAÇÃO DA ATIVIDADE PARLAMENTAR.",
+        "nomeFornecedor": "P&G PRINT LTDA",
+        "valorLiquido": 27750.0,
+        "dataDocumento": "2026-11-12",
+        "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/2301/2026/8176643.pdf"
+      }
+    },
+    "sessoes": [
+      {
+        "data": "2026-11-23",
+        "evento": 83419,
+        "tipo": "Sessão Deliberativa"
+      },
+      {
+        "data": "2026-11-24",
+        "evento": 85464,
+        "tipo": "Sessão Deliberativa"
+      },
+      {
+        "data": "2026-11-25",
+        "evento": 85492,
+        "tipo": "Sessão Deliberativa"
+      },
+      {
+        "data": "2026-11-26",
+        "evento": 85534,
+        "tipo": "Sessão Deliberativa"
+      }
+    ],
+    "noticias": [],
+    "obs": "Nenhum discurso registrado na API entre 01/11 e 02/12/2026. Nenhuma proposição de autoria apresentada entre 15/10 e 02/12/2026 na API. Despesas: a API devolve valorLiquido com sinal negativo (espelho de valorDocumento positivo); total = soma dos valores absolutos de valorLiquido de nov/2026. Sessões = eventos 'Sessão Deliberativa' vinculados ao deputado no endpoint /eventos (não é o painel de presença). Notícias: busca feita, nenhum item sobre o deputado com data confirmada entre 15/11 e 02/12/2026."
+  },
+  {
+    "id": 220633,
+    "nome": "Ricardo Salles",
+    "discursos": [],
+    "proposicoes": [
+      {
+        "sigla": "RIC 3048/2026",
+        "ementa": "Requer informações ao Ministro de Estado da Fazenda, Sr. Dario Durigan, sobre a queda de 66,5% no lucro do Banco do…",
+        "data": "2026-11-23",
+        "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2659029"
+      },
+      {
+        "sigla": "RPD 1",
+        "ementa": "Requer a inclusão extrapauta do PL 1248/2026, que altera a Lei nº 10.883 e a Lei nº 10.826 para reconhecer como…",
+        "data": null,
+        "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2655144"
+      },
+      {
+        "sigla": "REC 19/2026",
+        "ementa": "Recurso contra a apreciação conclusiva do Projeto de Lei nº 3757/2020, que dispõe sobre a atividade de operação…",
+        "data": null,
+        "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2649030"
+      }
+    ],
+    "despesasNov": {
+      "total": 3953.51,
+      "n": 13,
+      "maior": {
+        "tipoDespesa": "COMBUSTÍVEIS E LUBRIFICANTES.",
+        "nomeFornecedor": "MAXICAR AUTO SERVICOS LIMITADA",
+        "valorLiquido": 583.32,
+        "dataDocumento": "2026-11-12",
+        "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/3572/2026/8178257.pdf"
+      }
+    },
+    "sessoes": [
+      {
+        "data": "2026-11-23",
+        "evento": 83419,
+        "tipo": "Sessão Deliberativa"
+      },
+      {
+        "data": "2026-11-24",
+        "evento": 85464,
+        "tipo": "Sessão Deliberativa"
+      },
+      {
+        "data": "2026-11-25",
+        "evento": 85492,
+        "tipo": "Sessão Deliberativa"
+      },
+      {
+        "data": "2026-11-26",
+        "evento": 85534,
+        "tipo": "Sessão Deliberativa"
+      }
+    ],
+    "noticias": [],
+    "obs": "Nenhum discurso registrado na API entre 01/11 e 02/12/2026. Despesas: a API devolve valorLiquido com sinal negativo (espelho de valorDocumento positivo); total = soma dos valores absolutos de valorLiquido de nov/2026. Sessões = eventos 'Sessão Deliberativa' vinculados ao deputado no endpoint /eventos (não é o painel de presença). Notícias: resultados eram da campanha ao Senado (antes de out/2026); uma coluna da Gazeta SP não abriu; nada confirmado na janela. Sumários/ementas são trechos iniciais literais (cortados em ~120 caracteres pela ferramenta de leitura), terminando em '…'."
+  },
+  {
+    "id": 226837,
+    "nome": "Saulo Pedroso",
+    "discursos": [],
+    "proposicoes": [
+      {
+        "sigla": "REQ 40/2026",
+        "ementa": "Requer autorização de despesa para produção do Relatório Anual da Comissão do Esporte referente aos trabalhos deste…",
+        "data": "2026-11-27",
+        "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660403"
+      },
+      {
+        "sigla": "SBT 6",
+        "ementa": "Altera a Lei 13.352, de 27 de outubro de 2016, para dispor sobre a forma de homologação dos contratos de parceria nas…",
+        "data": null,
+        "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2659264"
+      },
+      {
+        "sigla": "PRL 7",
+        "ementa": "Parecer do Relator, Dep. Saulo Pedroso (PSD-SP), pela aprovação deste, com substitutivo, e pela rejeição dos PLs…",
+        "data": null,
+        "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2659259"
+      }
+    ],
+    "despesasNov": {
+      "total": 1437.85,
+      "n": 5,
+      "maior": {
+        "tipoDespesa": "COMBUSTÍVEIS E LUBRIFICANTES.",
+        "nomeFornecedor": "021 - 204 SUL CASCOL COMBUSTIVEIS PARA VEICULOS LTDA",
+        "valorLiquido": 302.88,
+        "dataDocumento": "2026-11-23",
+        "urlDocumento": "http://www.camara.leg.br/cota-parlamentar/nota-fiscal-eletronica?ideDocumentoFiscal=8183423"
+      }
+    },
+    "sessoes": [
+      {
+        "data": "2026-11-23",
+        "evento": 83419,
+        "tipo": "Sessão Deliberativa"
+      }
+    ],
+    "noticias": [],
+    "obs": "Nenhum discurso registrado na API entre 01/11 e 02/12/2026. SBT/PRL = substitutivo e parecer de relator (ano 0 na API). Despesas: a API devolve valorLiquido com sinal negativo (espelho de valorDocumento positivo); total = soma dos valores absolutos de valorLiquido de nov/2026. Só 1 'Sessão Deliberativa' (23/11) vinculada no período. Sessões = eventos 'Sessão Deliberativa' vinculados ao deputado no endpoint /eventos (não é o painel de presença). Notícias: busca feita, nenhum item sobre o deputado com data confirmada entre 15/11 e 02/12/2026. Sumários/ementas são trechos iniciais literais (cortados em ~120 caracteres pela ferramenta de leitura), terminando em '…'."
+  },
+  {
+    "id": 178992,
+    "nome": "Vitor Lippi",
+    "discursos": [],
+    "proposicoes": [
+      {
+        "sigla": "ESB 1/2026",
+        "ementa": "Dispõe sobre os reajustes dos preços dos derivados básicos de petróleo e do gás natural nas unidades produtoras ou de…",
+        "data": "2026-12-01",
+        "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660955"
+      },
+      {
+        "sigla": "SBT 3",
+        "ementa": "Cria o Comitê de Triagem e Cooperação para Investimentos Estrangeiros Diretos no Brasil – CTIE e dá outras providências.",
+        "data": null,
+        "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2659544"
+      },
+      {
+        "sigla": "PRL 3",
+        "ementa": "Parecer do Relator, Dep. Vitor Lippi (PSD-SP), pela aprovação deste, com substitutivo, e do PL 2448/26, apensado.",
+        "data": null,
+        "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2659540"
+      }
+    ],
+    "despesasNov": {
+      "total": 26154.8,
+      "n": 21,
+      "maior": {
+        "tipoDespesa": "MANUTENÇÃO DE ESCRITÓRIO DE APOIO À ATIVIDADE PARLAMENTAR",
+        "nomeFornecedor": "Bruna Daipré Targa Fernandes",
+        "valorLiquido": 9542.72,
+        "dataDocumento": "2026-11-05",
+        "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/2954/2026/8177438.pdf"
+      }
+    },
+    "sessoes": [
+      {
+        "data": "2026-11-23",
+        "evento": 83419,
+        "tipo": "Sessão Deliberativa"
+      },
+      {
+        "data": "2026-11-24",
+        "evento": 85464,
+        "tipo": "Sessão Deliberativa"
+      },
+      {
+        "data": "2026-11-25",
+        "evento": 85492,
+        "tipo": "Sessão Deliberativa"
+      },
+      {
+        "data": "2026-11-26",
+        "evento": 85534,
+        "tipo": "Sessão Deliberativa"
+      }
+    ],
+    "noticias": [],
+    "obs": "Nenhum discurso registrado na API entre 01/11 e 02/12/2026. ESB/SBT/PRL = emenda substitutiva, substitutivo e parecer de relator. Despesas: a API devolve valorLiquido com sinal negativo (espelho de valorDocumento positivo); total = soma dos valores absolutos de valorLiquido de nov/2026. Sessões = eventos 'Sessão Deliberativa' vinculados ao deputado no endpoint /eventos (não é o painel de presença). Notícias: busca feita, nenhum item sobre o deputado com data confirmada entre 15/11 e 02/12/2026. Sumários/ementas são trechos iniciais literais (cortados em ~120 caracteres pela ferramenta de leitura), terminando em '…'."
+  }
+]

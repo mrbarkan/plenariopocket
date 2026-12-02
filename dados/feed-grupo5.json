@@ -1,0 +1,559 @@
+[
+ {
+  "id": 160545,
+  "nome": "Alexandre Leite",
+  "discursos": [],
+  "proposicoes": [],
+  "despesasNov": {
+   "total": 10299.9,
+   "n": 2,
+   "maior": {
+    "tipoDespesa": "MANUTENÇÃO DE ESCRITÓRIO DE APOIO À ATIVIDADE PARLAMENTAR",
+    "nomeFornecedor": "SOUZA & SOUZA MONTAGENS INDUSTRIAIS LTDA",
+    "valorLiquido": -10000.0,
+    "valorDocumento": 10000.0,
+    "dataDocumento": "2026-11-03",
+    "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/2373/2026/8171631.pdf",
+    "valor": 10000.0
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Nenhum discurso (01/11–02/12) nem proposição (15/10–02/12) na API. A API devolve valorLiquido com sinal negativo em todas as linhas de nov/2026; 'total' é a soma de valorLiquido com o sinal invertido. 'sessoes' lista eventos de Sessão Deliberativa aos quais o deputado está vinculado no endpoint /eventos (não é registro nominal de presença). Busca de notícias não achou matéria sobre ele datada de 15/11–02/12/2026."
+ },
+ {
+  "id": 220635,
+  "nome": "Bruno Ganem",
+  "discursos": [],
+  "proposicoes": [
+   {
+    "sigla": "PL 5983/2026",
+    "ementa": "Altera a Lei nº 13.146, de 6 de julho de 2015 (Lei Brasileira de Inclusão da Pessoa com Deficiência), para dispor sobre a garantia de permanência do trabalhador com deficiência na função, mediante adaptações razoáveis p…",
+    "data": "2026-11-25",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660068"
+   }
+  ],
+  "despesasNov": null,
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [
+   {
+    "data": "2026-11-30",
+    "veiculo": "Agência Câmara de Notícias (republicado por Agência Tocantins)",
+    "titulo": "Cancelado debate sobre riscos da portabilidade digital para aposentados e pensionistas",
+    "resumo": "Segundo a Agência Câmara, a audiência pública pedida por Bruno Ganem sobre os riscos da portabilidade digital para aposentados e pensionistas foi cancelada pela comissão, sem nova data.",
+    "url": "https://agenciatocantins.com.br/noticia/113458/cancelado-debate-sobre-riscos-da-portabilidade-digital-para-aposentados-e-pensionistas"
+   }
+  ],
+  "obs": "Nenhum discurso na API. Proposições: consulta sem filtro trouxe também SBT (id 2660636) e PRL/parecer de relator (id 2660635), omitidos por não serem projetos de autoria; lista refeita com siglaTipo=PL,PLP,PEC,PDL. Despesas nov/2026: API sem linhas. 'sessoes' lista eventos de Sessão Deliberativa aos quais o deputado está vinculado no endpoint /eventos (não é registro nominal de presença). "
+ },
+ {
+  "id": 204511,
+  "nome": "David Soares",
+  "discursos": [],
+  "proposicoes": [],
+  "despesasNov": {
+   "total": 15922.55,
+   "n": 7,
+   "maior": {
+    "tipoDespesa": "LOCAÇÃO OU FRETAMENTO DE VEÍCULOS AUTOMOTORES",
+    "nomeFornecedor": "AA ASSESSORIA E LOCACAO LTDA",
+    "valorLiquido": -10500.0,
+    "valorDocumento": 10500.0,
+    "dataDocumento": "2026-11-01",
+    "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/3227/2026/8178275.pdf",
+    "valor": 10500.0
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Nenhum discurso nem proposição no período na API. A API devolve valorLiquido com sinal negativo em todas as linhas de nov/2026; 'total' é a soma de valorLiquido com o sinal invertido. 'sessoes' lista eventos de Sessão Deliberativa aos quais o deputado está vinculado no endpoint /eventos (não é registro nominal de presença). Duas buscas de notícias sem matéria datada de 15/11–02/12/2026."
+ },
+ {
+  "id": 220653,
+  "nome": "Fábio Teruel",
+  "discursos": [],
+  "proposicoes": [
+   {
+    "sigla": "PL 5929/2026",
+    "ementa": "Altera a Lei nº 8.069, de 13 de julho de 1990, para assegurar atenção integral à saúde de crianças e adolescentes com prejuízos decorrentes do uso problemático de dispositivos digitais.",
+    "data": "2026-11-23",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2658850"
+   },
+   {
+    "sigla": "PLP 314/2026",
+    "ementa": "Estabelece normas de planejamento, rastreabilidade, integridade e comprovação de entregas na execução de recursos oriundos de emendas parlamentares e de programações discricionárias da União; e altera a Lei Com",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2656713"
+   },
+   {
+    "sigla": "PLP 311/2026",
+    "ementa": "Altera a Lei Complementar nº 101, de 4 de maio de 2000, para estabelecer limites e condições para despesas públicas municipais com eventos artísticos e festivos.",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2655019"
+   }
+  ],
+  "despesasNov": {
+   "total": 13609.91,
+   "n": 13,
+   "maior": {
+    "tipoDespesa": "LOCAÇÃO OU FRETAMENTO DE VEÍCULOS AUTOMOTORES",
+    "nomeFornecedor": "NOVACAR LOCADORA DE VEICULOS LTDA",
+    "valorLiquido": -10000.0,
+    "valorDocumento": 10000.0,
+    "dataDocumento": "2026-11-03",
+    "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/3612/2026/8175559.pdf",
+    "valor": 10000.0
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Nenhum discurso na API. Ementa do PLP 314/2026 cortada em ~210 caracteres. A API devolve valorLiquido com sinal negativo em todas as linhas de nov/2026; 'total' é a soma de valorLiquido com o sinal invertido. 'sessoes' lista eventos de Sessão Deliberativa aos quais o deputado está vinculado no endpoint /eventos (não é registro nominal de presença). Notícias: só achados comunicados pagos (PR Newswire) e matéria de 06/10 sobre a não reeleição, fora da janela; nada incluído."
+ },
+ {
+  "id": 141456,
+  "nome": "Jilmar Tatto",
+  "discursos": [
+   {
+    "data": "2026-11-12",
+    "tipo": "DISCUSSÃO",
+    "sumario": "O Deputado discutiu o Projeto de Lei do Congresso Nacional nº 25, de 2026, que abre ao Orçamento de Investimento da União, em favor da Eletronuclear S.A., crédito suplementar no valor de R$ 290.058.339,00, para…",
+    "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=J&Datain=13%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+   }
+  ],
+  "proposicoes": [
+   {
+    "sigla": "REQ 4495/2026",
+    "ementa": "Requeiro, nos termos do Artigo 104 do Regimento Interno, a retirada de tramitação do PL 5889/2026",
+    "data": "2026-11-19",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2655546"
+   },
+   {
+    "sigla": "PL 5889/2026",
+    "ementa": "Dispõe sobre a incidência do Imposto sobre a Renda das Pessoas Físicas sobre lucros e dividendos distribuídos por pessoas jurídicas, altera as Leis nº 9.249, de 26 de dezembro de 1995, e nº 9.250, de 26 de deze",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2654838"
+   },
+   {
+    "sigla": "PLP 307/2026",
+    "ementa": "Institui o Imposto sobre Grandes  Fortunas, previsto no art. 153, inciso VII, da Constituição Federal.",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2654382"
+   }
+  ],
+  "despesasNov": {
+   "total": 55179.15,
+   "n": 8,
+   "maior": {
+    "tipoDespesa": "DIVULGAÇÃO DA ATIVIDADE PARLAMENTAR.",
+    "nomeFornecedor": "LMMMO COMUNICACAO LTDA",
+    "valorLiquido": -50000.0,
+    "valorDocumento": 50000.0,
+    "dataDocumento": "2026-11-05",
+    "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/1853/2026/8175474.pdf",
+    "valor": 50000.0
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [
+   {
+    "data": "2026-11-17",
+    "veiculo": "SBT News",
+    "titulo": "Ajuste fiscal não trará corte na área social, diz Tatto",
+    "resumo": "Segundo o SBT News, Jilmar Tatto afirmou que o pacote fiscal do governo preserva saúde, educação e benefícios sociais e que espera o voto favorável do PT.",
+    "url": "https://sbtnews.sbt.com.br/noticia/politica/ajuste-fiscal-nao-trara-corte-na-area-social-diz-tatto"
+   }
+  ],
+  "obs": "Só 1 discurso no período. O REQ 4495/2026 pede a retirada do próprio PL 5889/2026. Ementa do PL 5889 cortada em ~210 caracteres; espaço duplo em 'Grandes  Fortunas' é do original. A API devolve valorLiquido com sinal negativo em todas as linhas de nov/2026; 'total' é a soma de valorLiquido com o sinal invertido. 'sessoes' lista eventos de Sessão Deliberativa aos quais o deputado está vinculado no endpoint /eventos (não é registro nominal de presença). Outras matérias achadas (16/10 e 27/10) ficaram fora da janela."
+ },
+ {
+  "id": 204485,
+  "nome": "Luiz Carlos Motta",
+  "discursos": [],
+  "proposicoes": [
+   {
+    "sigla": "PL 5895/2026",
+    "ementa": "INSTITUI O MARCO NACIONAL DE PROTEÇÃO, DEFESA E RECONHECIMENTO DOS TRABALHADORES DO COMÉRCIO E ESTABELECE DIRETRIZES PARA A POLÍTICA NACIONAL DE VALORIZAÇÃO E DESENVOLVIMENTO PROFISSIONAL DA CATEGORIA.",
+    "data": "2026-11-18",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2655184"
+   }
+  ],
+  "despesasNov": {
+   "total": 2731.38,
+   "n": 9,
+   "maior": {
+    "tipoDespesa": "MANUTENÇÃO DE ESCRITÓRIO DE APOIO À ATIVIDADE PARLAMENTAR",
+    "nomeFornecedor": "AMORETTO CAFES EXPRESSO LTDA",
+    "valorLiquido": -830.0,
+    "valorDocumento": 830.0,
+    "dataDocumento": "2026-11-06",
+    "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/3351/2026/8184216.pdf",
+    "valor": 830.0
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [
+   {
+    "data": "2026-11-24",
+    "veiculo": "Rádio Peão Brasil",
+    "titulo": "Luiz Carlos Motta apresenta PL pela valorização dos comerciários",
+    "resumo": "Segundo a Rádio Peão Brasil, Luiz Carlos Motta, presidente da Fecomerciários, apresentou na Câmara um projeto para reforçar a proteção e as condições de trabalho dos comerciários, que aguarda despacho do presidente da Casa.",
+    "url": "https://radiopeaobrasil.com.br/luiz-carlos-motta-apresenta-pl-pela-valorizacao-dos-comerciarios/"
+   }
+  ],
+  "obs": "Nenhum discurso na API. Proposições: a consulta trouxe também 2 Redações Finais (RDF, ids 2653753 e 2653752, aos PLs 4155/2024 e 2311/2025), omitidas por não serem projetos de autoria. A API devolve valorLiquido com sinal negativo em todas as linhas de nov/2026; 'total' é a soma de valorLiquido com o sinal invertido. 'sessoes' lista eventos de Sessão Deliberativa aos quais o deputado está vinculado no endpoint /eventos (não é registro nominal de presença). Rádio Peão Brasil é site ligado ao movimento sindical; matéria do Metrópoles (15/10) ficou fora da janela."
+ },
+ {
+  "id": 204540,
+  "nome": "Maria Rosas",
+  "discursos": [],
+  "proposicoes": [],
+  "despesasNov": {
+   "total": 32308.21,
+   "n": 19,
+   "maior": {
+    "tipoDespesa": "DIVULGAÇÃO DA ATIVIDADE PARLAMENTAR.",
+    "nomeFornecedor": "ZERO AGENCY LTDA",
+    "valorLiquido": -10500.0,
+    "valorDocumento": 10500.0,
+    "dataDocumento": "2026-11-04",
+    "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/3360/2026/8173493.pdf",
+    "valor": 10500.0
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Nenhum discurso na API. Proposições: só 3 pareceres de relatora (PRL, ids 2660743, 2660742, 2660713, 'Parecer da Relatora, Dep. Maria Rosas (REPUBLIC-SP), pela aprovação.'); nenhum PL/PLP/PEC/PDL no período. A API devolve valorLiquido com sinal negativo em todas as linhas de nov/2026; 'total' é a soma de valorLiquido com o sinal invertido. 'sessoes' lista eventos de Sessão Deliberativa aos quais o deputado está vinculado no endpoint /eventos (não é registro nominal de presença). Notícias: só sites do partido e matérias antigas; nada de veículo na janela."
+ },
+ {
+  "id": 160561,
+  "nome": "Missionário José Olimpio",
+  "discursos": [],
+  "proposicoes": [],
+  "despesasNov": {
+   "total": 4566.91,
+   "n": 14,
+   "maior": {
+    "tipoDespesa": "MANUTENÇÃO DE ESCRITÓRIO DE APOIO À ATIVIDADE PARLAMENTAR",
+    "nomeFornecedor": "FRANCIOSI CONSTRUTORA E IMOVEIS LTDA",
+    "valorLiquido": -2500.0,
+    "valorDocumento": 2564.54,
+    "dataDocumento": "2026-11-16",
+    "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/2388/2026/8184380.pdf",
+    "valor": 2500.0
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Nenhum discurso nem proposição no período na API. A API devolve valorLiquido com sinal negativo em todas as linhas de nov/2026; 'total' é a soma de valorLiquido com o sinal invertido. 'sessoes' lista eventos de Sessão Deliberativa aos quais o deputado está vinculado no endpoint /eventos (não é registro nominal de presença). Notícias achadas são de dez/2025 (posse na vaga de Eduardo Bolsonaro), fora da janela."
+ },
+ {
+  "id": 141488,
+  "nome": "Paulo Teixeira",
+  "discursos": [
+   {
+    "data": "2026-11-23",
+    "tipo": "PELA ORDEM",
+    "sumario": "O Deputado orientou a bancada na votação da proposição sobre o ajuste fiscal, o Projeto de Lei Complementar nº 299, de 2026, que altera legislação para conferir ao Poder Executivo federal novos instrumentos de ge…",
+    "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=24%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+   }
+  ],
+  "proposicoes": [
+   {
+    "sigla": "REC 20/2026",
+    "ementa": "Recurso contra a Apreciação Terminativa de Comissão do Projeto de Lei nº 4.256 de 2019, que \"Altera a Lei n.º 10.826, de 22 de dezembro de 2003 (Estatuto do Desarmamento), para autorizar o porte de arma aos age",
+    "data": "2026-12-01",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660962"
+   },
+   {
+    "sigla": "PL 5995/2026",
+    "ementa": "Institui a Política Nacional de Combate à Discriminação e à Estigmatização de Povos e Comunidades em Contextos Internacionais e dá outras providências.",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660404"
+   },
+   {
+    "sigla": "REQ 4496/2026",
+    "ementa": "Dispõe sobre a incidência do Imposto sobre a Renda das Pessoas Físicas sobre lucros e dividendos distribuídos por pessoas jurídicas, altera as Leis nº 9.249, de 26 de dezembro de 1995, e nº 9.250, de 26 de deze",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2655554"
+   }
+  ],
+  "despesasNov": {
+   "total": 2234.41,
+   "n": 13,
+   "maior": {
+    "tipoDespesa": "SERVIÇO DE TÁXI, PEDÁGIO E ESTACIONAMENTO",
+    "nomeFornecedor": "ASSOCIACAO NACIONAL DE TAXISTAS INFORMATIZADOS ANTAXI",
+    "valorLiquido": -314.0,
+    "valorDocumento": 314.0,
+    "dataDocumento": "2026-11-04",
+    "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/1910/2026/8174991.pdf",
+    "valor": 314.0
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Só 1 discurso no período. Ementas do REC 20 e do REQ 4496 cortadas em ~210 caracteres; a ementa do REQ 4496 é a que a API traz (texto de projeto de IR sobre dividendos). Despesas: inclui 1 linha com dataDocumento 2026-10-29 lançada em nov. A API devolve valorLiquido com sinal negativo em todas as linhas de nov/2026; 'total' é a soma de valorLiquido com o sinal invertido. 'sessoes' lista eventos de Sessão Deliberativa aos quais o deputado está vinculado no endpoint /eventos (não é registro nominal de presença). Sem Sessão Deliberativa de 26/11 no /eventos. Notícias: só matérias de 2022 ou perfis eleitorais; nada na janela."
+ },
+ {
+  "id": 220641,
+  "nome": "Rodrigo Gambale",
+  "discursos": [],
+  "proposicoes": [
+   {
+    "sigla": "REQ 4583/2026",
+    "ementa": "Requer regime de urgência na apreciação do Projeto de Lei nº 4099, de 2023.",
+    "data": "2026-12-01",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660942"
+   },
+   {
+    "sigla": "REQ 4582/2026",
+    "ementa": "Requer, nos termos do artigo 155 do Regimento Interno da Câmara dos Deputados, que seja incluído automaticamente na Ordem do Dia o PL 2367/2023, que “altera a Lei de Política Agrícola para estabelecer que a pro",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660925"
+   },
+   {
+    "sigla": "REQ 4577/2026",
+    "ementa": "Requer regime de urgência na apreciação do PL 1993/2021.",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660852"
+   }
+  ],
+  "despesasNov": null,
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Nenhum discurso na API; as 3 proposições mais recentes são requerimentos. Despesas nov/2026: API sem linhas. 'sessoes' lista eventos de Sessão Deliberativa aos quais o deputado está vinculado no endpoint /eventos (não é registro nominal de presença). Notícias: único item na janela foi nota de bastidores (coluna 'Lance Livre', Diário de Suzano, 18/11) sobre possível ministério, descartada por ser especulação."
+ },
+ {
+  "id": 220651,
+  "nome": "Simone Marquetto",
+  "discursos": [],
+  "proposicoes": [],
+  "despesasNov": {
+   "total": 673.84,
+   "n": 3,
+   "maior": {
+    "tipoDespesa": "COMBUSTÍVEIS E LUBRIFICANTES.",
+    "nomeFornecedor": "SIQUELERO E SIQUELERO AUTO POSTO LTDA.",
+    "valorLiquido": -333.21,
+    "valorDocumento": 333.21,
+    "dataDocumento": "2026-11-02",
+    "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/3596/2026/8174178.pdf",
+    "valor": 333.21
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Nenhum discurso nem proposição no período na API. A API devolve valorLiquido com sinal negativo em todas as linhas de nov/2026; 'total' é a soma de valorLiquido com o sinal invertido. 'sessoes' lista eventos de Sessão Deliberativa aos quais o deputado está vinculado no endpoint /eventos (não é registro nominal de presença). No /eventos só aparece a Sessão Deliberativa de 23/11. Notícias achadas são de abr–mai/2026 (cotada para vice); nada na janela."
+ }
+]

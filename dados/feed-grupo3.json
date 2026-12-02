@@ -1,0 +1,712 @@
+[
+ {
+  "id": 204501,
+  "nome": "Alencar Santana",
+  "discursos": [
+   {
+    "data": "2026-11-25",
+    "tipo": "PELA ORDEM",
+    "sumario": "O Deputado repudiou as tarifas norte-americanas sobre os setores brasileiros de aviação e açúcar. Na oportunid…",
+    "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=26%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+   },
+   {
+    "data": "2026-11-23",
+    "tipo": "DISCUSSÃO",
+    "sumario": "O Deputado discutiu o Projeto de Lei Complementar nº 299, de 2026, que altera a Lei Complementar nº 200, de 30…",
+    "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=24%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+   },
+   {
+    "data": "2026-11-23",
+    "tipo": "PELA ORDEM",
+    "sumario": "O Deputado orientou o voto contrário ao requerimento de adiamento da discussão do Projeto de Lei Complementar…",
+    "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=24%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+   }
+  ],
+  "proposicoes": [
+   {
+    "sigla": "REC 20/2026",
+    "ementa": "Recurso contra a Apreciação Terminativa de Comissão do Projeto de Lei nº 4.256 de 2019, que \"Altera a Lei n.º…",
+    "data": "2026-12-01",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660962"
+   },
+   {
+    "sigla": "PRL 1",
+    "ementa": "Parecer do Relator, Dep. Alencar Santana (PT-SP), pela constitucionalidade, juridicidade e técnica legislativa…",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660717"
+   },
+   {
+    "sigla": "RPD 31",
+    "ementa": "Requerimento de Retirada de Matéria da Pauta - PL 3674/2023",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2659231"
+   }
+  ],
+  "despesasNov": null,
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Sumários/ementas são trechos literais truncados em ~110 caracteres (limite da ferramenta de leitura), terminados em '…'. Sessões: o endpoint /eventos devolveu as mesmas 4 Sessões Deliberativas (23-26/11) para todos os deputados do grupo; indica pauta do plenário, não presença confirmada. Despesas: API sem lançamentos para nov/2026 (podem não ter sido publicados ainda). Notícias: nenhuma matéria sobre ele datada de 15/11 a 02/12 encontrada (resultados eram perfis, páginas do PT ou de meses anteriores). REC 20/2026 é coautoria com Kiko Celeguim."
+ },
+ {
+  "id": 141391,
+  "nome": "Arnaldo Jardim",
+  "discursos": [
+   {
+    "data": "2026-11-18",
+    "tipo": "FALA DO PRESIDENTE OU NO EXERCÍCIO DA PRESIDÊNCIA",
+    "sumario": "O Presidente declarou aberta a sessão solene do Congresso Nacional destinada a homenagear os 30 anos de criaçã…",
+    "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=J&Datain=19%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+   }
+  ],
+  "proposicoes": [
+   {
+    "sigla": "EMC 10/2026",
+    "ementa": "Altera a redação da Lei nº 12.334, de 20 de setembro de 2010, para dispor sobre a declaração de emergência em…",
+    "data": "2026-11-25",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660140"
+   },
+   {
+    "sigla": "EMC 9/2026",
+    "ementa": "Altera a redação da Lei nº 12.334, de 20 de setembro de 2010, para dispor sobre a declaração de emergência em…",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660042"
+   },
+   {
+    "sigla": "EMC 8/2026",
+    "ementa": "Altera a redação da Lei nº 12.334, de 20 de setembro de 2010, para dispor sobre a declaração de emergência em…",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660041"
+   }
+  ],
+  "despesasNov": {
+   "total": 1229.17,
+   "n": 6,
+   "maior": {
+    "tipoDespesa": "MANUTENÇÃO DE ESCRITÓRIO DE APOIO À ATIVIDADE PARLAMENTAR",
+    "nomeFornecedor": "WMS COMERCIO DE ARTIGOS DE PAPELARIA LTDA",
+    "valorLiquido": 471.8,
+    "dataDocumento": "2026-11-11",
+    "urlDocumento": "http://www.camara.leg.br/cota-parlamentar/nota-fiscal-eletronica?ideDocumentoFiscal=8177361"
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Sumários/ementas são trechos literais truncados em ~110 caracteres (limite da ferramenta de leitura), terminados em '…'. Sessões: o endpoint /eventos devolveu as mesmas 4 Sessões Deliberativas (23-26/11) para todos os deputados do grupo; indica pauta do plenário, não presença confirmada. valorLiquido vem com sinal negativo na API (valorDocumento positivo); totais usam o valor absoluto. Único discurso no período (presidindo sessão solene sobre os 30 anos da Aneel). Notícias: matérias encontradas (Congresso em Foco) são de set/2026, fora da janela."
+ },
+ {
+  "id": 73441,
+  "nome": "Celso Russomanno",
+  "discursos": [],
+  "proposicoes": [
+   {
+    "sigla": "PRLE 1",
+    "ementa": "PARECER ÀS EMENDAS DE PLENÁRIO",
+    "data": "2026-11-11",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2652994"
+   },
+   {
+    "sigla": "SBT 1",
+    "ementa": "Institui normas de proteção contra juros abusivos em operações de crédito ao consumidor, estabelece limites pa…",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2652724"
+   },
+   {
+    "sigla": "PRL 1",
+    "ementa": "Parecer do Relator, Dep. Celso Russomanno (REPUBLIC-SP), pela aprovação do PL 2748/26, e do PL 2749/26, apensa…",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2652723"
+   }
+  ],
+  "despesasNov": {
+   "total": 143.6,
+   "n": 1,
+   "maior": {
+    "tipoDespesa": "MANUTENÇÃO DE ESCRITÓRIO DE APOIO À ATIVIDADE PARLAMENTAR",
+    "nomeFornecedor": "WMS COMERCIO DE ARTIGOS DE PAPELARIA LTDA",
+    "valorLiquido": 143.6,
+    "dataDocumento": "2026-11-09",
+    "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/993/2026/8183046.pdf"
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Sumários/ementas são trechos literais truncados em ~110 caracteres (limite da ferramenta de leitura), terminados em '…'. Sessões: o endpoint /eventos devolveu as mesmas 4 Sessões Deliberativas (23-26/11) para todos os deputados do grupo; indica pauta do plenário, não presença confirmada. valorLiquido vem com sinal negativo na API (valorDocumento positivo); totais usam o valor absoluto. Discursos: API sem discursos de 01/11 a 02/12. Proposições são pareceres/substitutivo de relatoria (não PLs de autoria própria). Notícias: matérias do Diário do Grande ABC são de set/2026, fora da janela."
+ },
+ {
+  "id": 220654,
+  "nome": "Delegado Paulo Bilynskyj",
+  "discursos": [
+   {
+    "data": "2026-11-18",
+    "tipo": "BREVES COMUNICAÇÕES",
+    "sumario": "O Deputado manifestou apoio à candidatura do Deputado Federal Luiz Philippe de Orleans e Bragança à Presidênci…",
+    "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=19%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+   },
+   {
+    "data": "2026-11-03",
+    "tipo": "BREVES COMUNICAÇÕES",
+    "sumario": "O Deputado afirmou que Lula descumprirá promessas de campanha como a simplificação tributária, além disso apont…",
+    "url": null
+   }
+  ],
+  "proposicoes": [
+   {
+    "sigla": "PL 5992/2026",
+    "ementa": "Altera a Lei nº 9.503, de 23 de setembro de 1997 (Código de Trânsito Brasileiro), para excluir do cômputo de p…",
+    "data": "2026-11-26",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660369"
+   },
+   {
+    "sigla": "RPD 1",
+    "ementa": "Requerimento de Inclusão de Matéria na Ordem do Dia para Apreciação Imediata - REQ 72/2026 CMULHER",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2659979"
+   },
+   {
+    "sigla": "REQ 72/2026",
+    "ementa": "Moção de Solidariedade à advogada Jade Elena Moraes, em razão da violência sexual que afirma ter sofrido e de…",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2659977"
+   }
+  ],
+  "despesasNov": {
+   "total": 6221.44,
+   "n": 27,
+   "maior": {
+    "tipoDespesa": "MANUTENÇÃO DE ESCRITÓRIO DE APOIO À ATIVIDADE PARLAMENTAR",
+    "nomeFornecedor": "PARLANET WEB E TECNOLOGIA LTDA",
+    "valorLiquido": 700.0,
+    "dataDocumento": "2026-11-17",
+    "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/3620/2026/8179476.pdf"
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [
+   {
+    "data": "2026-11-19",
+    "veiculo": "Tribuna de Jundiaí",
+    "titulo": "Entrada de Paulo Bilynskyj na Comissão da Mulher intensifica atritos entre PL e Erika Hilton",
+    "resumo": "Segundo a Tribuna de Jundiaí, o PL indicou Paulo Bilynskyj como membro titular da Comissão de Defesa dos Direitos da Mulher, o que gerou reação de parlamentares governistas e acirrou a disputa com a presidente do colegiado, Erika Hilton (PSOL-SP).",
+    "url": "https://tribunadejundiai.com.br/politica/pl-escala-paulo-bilynskyj-comissao-da-mulher-erika-hilton/"
+   }
+  ],
+  "obs": "Sumários/ementas são trechos literais truncados em ~110 caracteres (limite da ferramenta de leitura), terminados em '…'. Sessões: o endpoint /eventos devolveu as mesmas 4 Sessões Deliberativas (23-26/11) para todos os deputados do grupo; indica pauta do plenário, não presença confirmada. valorLiquido vem com sinal negativo na API (valorDocumento positivo); totais usam o valor absoluto. Despesas: 27 lançamentos; uma linha (CPFL, 16/11) tem glosa de R$ 47,38."
+ },
+ {
+  "id": 204531,
+  "nome": "Guilherme Derrite",
+  "discursos": [
+   {
+    "data": "2026-11-25",
+    "tipo": "PELA ORDEM",
+    "sumario": "O Deputado homenageou o médico ortopedista Rogério Geremias, que arriscou a própria vida ao resgatar um idoso…",
+    "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=26%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+   }
+  ],
+  "proposicoes": [
+   {
+    "sigla": "REQ 62/2026",
+    "ementa": "Requer o convite do Dr. Cristiano Torres Dantas para participar de audiência pública no âmbito da Comissão…",
+    "data": "2026-11-23",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2659173"
+   }
+  ],
+  "despesasNov": {
+   "total": 23214.25,
+   "n": 29,
+   "maior": {
+    "tipoDespesa": "MANUTENÇÃO DE ESCRITÓRIO DE APOIO À ATIVIDADE PARLAMENTAR",
+    "nomeFornecedor": "MB BARBOSA IMOVEIS",
+    "valorLiquido": 7800.0,
+    "dataDocumento": "2026-11-17",
+    "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/3390/2026/8182866.pdf"
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Sumários/ementas são trechos literais truncados em ~110 caracteres (limite da ferramenta de leitura), terminados em '…'. Sessões: o endpoint /eventos devolveu as mesmas 4 Sessões Deliberativas (23-26/11) para todos os deputados do grupo; indica pauta do plenário, não presença confirmada. valorLiquido vem com sinal negativo na API (valorDocumento positivo); totais usam o valor absoluto. Eleito senador por SP em out/2026 (segundo SBT News, Metrópoles e Gazeta do Povo), segue no mandato de deputado. Notícias: as matérias encontradas são de out/2026, fora da janela 15/11–02/12."
+ },
+ {
+  "id": 162067,
+  "nome": "Kiko Celeguim",
+  "discursos": [
+   {
+    "data": "2026-11-04",
+    "tipo": "PELA ORDEM",
+    "sumario": "O Deputado apontou a incoerência entre o discurso da Direita sobre política de segurança pública e sua oposiçã…",
+    "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=5%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+   },
+   {
+    "data": "2026-11-03",
+    "tipo": "BREVES COMUNICAÇÕES",
+    "sumario": "O Deputado defendeu a medida provisória do Presidente Lula que acabou com as bets no País, afirmando que a aud…",
+    "url": null
+   }
+  ],
+  "proposicoes": [
+   {
+    "sigla": "REC 20/2026",
+    "ementa": "Recurso contra a Apreciação Terminativa de Comissão do Projeto de Lei nº 4.256 de 2019, que \"Altera a Lei n.º…",
+    "data": "2026-12-01",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660962"
+   },
+   {
+    "sigla": "PL 6012/2026",
+    "ementa": "Altera a Lei nº 9.504, de 30 de setembro de 1997, para dispor sobre o ressarcimento ao Tesouro Nacional dos re…",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660533"
+   },
+   {
+    "sigla": "PL 6009/2026",
+    "ementa": "Torna obrigatórias a gratuidade e a oferta regular do transporte público coletivo de passageiros nos dias de e…",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660506"
+   }
+  ],
+  "despesasNov": {
+   "total": 24921.12,
+   "n": 8,
+   "maior": {
+    "tipoDespesa": "MANUTENÇÃO DE ESCRITÓRIO DE APOIO À ATIVIDADE PARLAMENTAR",
+    "nomeFornecedor": "ATTBRASIL TECNOLOGIA, LOCACAO E SOLUCOES EM INFORMATICA LTDA",
+    "valorLiquido": 8990.0,
+    "dataDocumento": "2026-11-02",
+    "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/3589/2026/8183008.pdf"
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [
+   {
+    "data": "2026-12-01",
+    "veiculo": "CNN Brasil",
+    "titulo": "MPE defende desaprovação das contas de campanha do presidente do PT em SP",
+    "resumo": "Segundo a CNN Brasil, o Ministério Público Eleitoral endossou parecer técnico do TRE-SP pela desaprovação das contas de campanha de Kiko Celeguim, apontando quatro irregularidades que somam R$ 280,2 mil; a defesa contestou e diz que as falhas são formais ou justificadas.",
+    "url": "https://www.cnnbrasil.com.br/politica/mpe-defende-desaprovacao-das-contas-de-campanha-do-presidente-do-pt-em-sp/"
+   }
+  ],
+  "obs": "Sumários/ementas são trechos literais truncados em ~110 caracteres (limite da ferramenta de leitura), terminados em '…'. Sessões: o endpoint /eventos devolveu as mesmas 4 Sessões Deliberativas (23-26/11) para todos os deputados do grupo; indica pauta do plenário, não presença confirmada. valorLiquido vem com sinal negativo na API (valorDocumento positivo); totais usam o valor absoluto. Despesas: 8 lançamentos retornados para mes=11; um deles (Starlink, R$ 619,00) tem dataDocumento 2026-10-28, incluído no total como a API o devolveu."
+ },
+ {
+  "id": 178983,
+  "nome": "Marcio Alvino",
+  "discursos": [],
+  "proposicoes": [],
+  "despesasNov": {
+   "total": 1630.05,
+   "n": 2,
+   "maior": {
+    "tipoDespesa": "MANUTENÇÃO DE ESCRITÓRIO DE APOIO À ATIVIDADE PARLAMENTAR",
+    "nomeFornecedor": "Priscila Jesus de Oliveira",
+    "valorLiquido": 1011.75,
+    "dataDocumento": "2026-11-05",
+    "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/3061/2026/8174050.pdf"
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Sessões: o endpoint /eventos devolveu as mesmas 4 Sessões Deliberativas (23-26/11) para todos os deputados do grupo; indica pauta do plenário, não presença confirmada. valorLiquido vem com sinal negativo na API (valorDocumento positivo); totais usam o valor absoluto. Discursos: nenhum de 01/11 a 02/12. Proposições: nenhuma apresentada de 15/10 a 02/12. Notícias: nenhuma matéria sobre ele na janela."
+ },
+ {
+  "id": 178985,
+  "nome": "Miguel Lombardi",
+  "discursos": [
+   {
+    "data": "2026-11-11",
+    "tipo": "HOMENAGEM",
+    "sumario": "O Deputado, durante a Sessão Solene do Congresso Nacional destinada a homenagear Nossa Senhora de Nazaré, agra…",
+    "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=J&Datain=12%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+   }
+  ],
+  "proposicoes": [],
+  "despesasNov": {
+   "total": 12112.6,
+   "n": 7,
+   "maior": {
+    "tipoDespesa": "LOCAÇÃO OU FRETAMENTO DE VEÍCULOS AUTOMOTORES",
+    "nomeFornecedor": "J. A. LOCACAO E SERVICOS LTDA",
+    "valorLiquido": 6700.0,
+    "dataDocumento": "2026-11-16",
+    "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/2995/2026/8177431.pdf"
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Sumários/ementas são trechos literais truncados em ~110 caracteres (limite da ferramenta de leitura), terminados em '…'. Sessões: o endpoint /eventos devolveu as mesmas 4 Sessões Deliberativas (23-26/11) para todos os deputados do grupo; indica pauta do plenário, não presença confirmada. valorLiquido vem com sinal negativo na API (valorDocumento positivo); totais usam o valor absoluto. Proposições: nenhuma apresentada de 15/10 a 02/12. Notícias: nenhuma matéria sobre ele na janela."
+ },
+ {
+  "id": 220650,
+  "nome": "Paulo Alexandre Barbosa",
+  "discursos": [],
+  "proposicoes": [
+   {
+    "sigla": "SLD 10/2026",
+    "ementa": "MET 004 - Dep. Paulo Alexandre Barbosa -  Adequar e ampliar a malha pavimentada rodoviária federal com recurso…",
+    "data": "2026-11-17",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2654958"
+   },
+   {
+    "sigla": "SLD 9/2026",
+    "ementa": "MET 003 - Dep. Paulo Alexandre Barbosa - Adequar a capacidade portuária à demanda de cargas e passageiros exis…",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2654957"
+   },
+   {
+    "sigla": "SLD 4/2026",
+    "ementa": "Requer inclusão de meta no Programa de Promoção dos Direitos das Pessoas com Deficiência (Programa: 5811 / Obj…",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2654149"
+   }
+  ],
+  "despesasNov": {
+   "total": 257.19,
+   "n": 1,
+   "maior": {
+    "tipoDespesa": "COMBUSTÍVEIS E LUBRIFICANTES.",
+    "nomeFornecedor": "AUTO POSTO LS COMERCIO DERIVADOS DE PETROLEO LTDA",
+    "valorLiquido": 257.19,
+    "dataDocumento": "2026-11-07",
+    "urlDocumento": "http://www.camara.leg.br/cota-parlamentar/nota-fiscal-eletronica?ideDocumentoFiscal=8183620"
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Sumários/ementas são trechos literais truncados em ~110 caracteres (limite da ferramenta de leitura), terminados em '…'. Sessões: o endpoint /eventos devolveu as mesmas 4 Sessões Deliberativas (23-26/11) para todos os deputados do grupo; indica pauta do plenário, não presença confirmada. valorLiquido vem com sinal negativo na API (valorDocumento positivo); totais usam o valor absoluto. Discursos: nenhum de 01/11 a 02/12. Proposições são sugestões de emenda (SLD) a programas orçamentários. Notícias: nenhuma matéria sobre ele na janela."
+ },
+ {
+  "id": 175765,
+  "nome": "Ribamar Silva",
+  "discursos": [],
+  "proposicoes": [],
+  "despesasNov": null,
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Sessões: o endpoint /eventos devolveu as mesmas 4 Sessões Deliberativas (23-26/11) para todos os deputados do grupo; indica pauta do plenário, não presença confirmada. Discursos, proposições (15/10–02/12) e despesas de nov/2026: API sem registros. Notícias: nenhuma matéria sobre ele na janela."
+ },
+ {
+  "id": 204535,
+  "nome": "Sâmia Bomfim",
+  "discursos": [
+   {
+    "data": "2026-11-23",
+    "tipo": "DISCUSSÃO",
+    "sumario": "A Deputada discutiu proposição sobre o ajuste fiscal, o Projeto de Lei Complementar nº 299, de 2026, que…",
+    "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=24%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+   }
+  ],
+  "proposicoes": [
+   {
+    "sigla": "SBT 2",
+    "ementa": "Altera o artigo 19-J da Lei nº 8.080/1990, que define o Subsistema de acompanhamento à mulher nos serviços de…",
+    "data": "2026-11-30",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660792"
+   },
+   {
+    "sigla": "PRL 1",
+    "ementa": "Parecer da Relatora, Dep. Sâmia Bomfim, pela rejeição do PL 6198/23 e do PL 5128/25, apensado.",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660791"
+   },
+   {
+    "sigla": "CVO 1",
+    "ementa": "Parecer com Complementação de Voto da Relatora, Dep. Sâmia Bomfim, pela aprovação do PL 243/24 e dos PLs 546/2…",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660790"
+   }
+  ],
+  "despesasNov": {
+   "total": 3666.79,
+   "n": 4,
+   "maior": {
+    "tipoDespesa": "MANUTENÇÃO DE ESCRITÓRIO DE APOIO À ATIVIDADE PARLAMENTAR",
+    "nomeFornecedor": "ATTBRASIL TECNOLOGIA, LOCACAO E SOLUCOES EM INFORMATICA LTDA",
+    "valorLiquido": 2300.0,
+    "dataDocumento": "2026-11-02",
+    "urlDocumento": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/3382/2026/8173177.pdf"
+   }
+  },
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Sumários/ementas são trechos literais truncados em ~110 caracteres (limite da ferramenta de leitura), terminados em '…'. Sessões: o endpoint /eventos devolveu as mesmas 4 Sessões Deliberativas (23-26/11) para todos os deputados do grupo; indica pauta do plenário, não presença confirmada. valorLiquido vem com sinal negativo na API (valorDocumento positivo); totais usam o valor absoluto. Sumário do discurso tinha '&nbsp;' no original, trocado por espaço. Proposições são de relatoria. Notícias: matérias encontradas (O Povo 08/11, CNN set/2026) fora da janela."
+ },
+ {
+  "id": 141555,
+  "nome": "Vinicius Carvalho",
+  "discursos": [],
+  "proposicoes": [
+   {
+    "sigla": "EMC 1/2026",
+    "ementa": "COMISSÃO DE DEFESA DO CONSUMIDOR PROJETO DE LEI Nº 3.674, de 2026 Dispõe sobre a suspensão cautelar de des…",
+    "data": "2026-11-30",
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660727"
+   },
+   {
+    "sigla": "REQ 71/2026",
+    "ementa": "Requer o aditamento do Requerimento nº 63/2026, que “Requer a realização de Audiência Pública no âmbito do Com…",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2658836"
+   },
+   {
+    "sigla": "ESB 2/2026",
+    "ementa": "COMISSÃO DE DEFESA DO CONSUMIDOR SUBSTITUTIVO OFERECIDO AO PROJETO DE LEI Nº 2.748, DE 2026 Institui norma…",
+    "data": null,
+    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2658831"
+   }
+  ],
+  "despesasNov": null,
+  "sessoes": [
+   {
+    "data": "2026-11-23",
+    "evento": 83419,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-24",
+    "evento": 85464,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-25",
+    "evento": 85492,
+    "tipo": "Sessão Deliberativa"
+   },
+   {
+    "data": "2026-11-26",
+    "evento": 85534,
+    "tipo": "Sessão Deliberativa"
+   }
+  ],
+  "noticias": [],
+  "obs": "Sumários/ementas são trechos literais truncados em ~110 caracteres (limite da ferramenta de leitura), terminados em '…'. Sessões: o endpoint /eventos devolveu as mesmas 4 Sessões Deliberativas (23-26/11) para todos os deputados do grupo; indica pauta do plenário, não presença confirmada. Ementas tinham quebras de linha no original, trocadas por espaço. Discursos: nenhum de 01/11 a 02/12. Despesas: API sem lançamentos para nov/2026. Notícias: nenhuma matéria sobre ele na janela."
+ }
+]

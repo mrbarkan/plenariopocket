@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plenário de bolso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: brincalhão como um jogo de gestão em pixel art, mas com números sérios e checáveis.
+   IDEA: o painel de presença do plenário virou um jogo de bolso; cada mesa é um deputado.
+   PICTURE: o plenário desenhado em pixel art, bancada de SP em leque, quem faltou deixa a cadeira vazia.
+   COLOUR and TYPE: noite azul-petróleo, carpete verde, madeira, dourado de destaque; Silkscreen nos títulos, Pixelify Sans no texto.
+   LAYOUT: cena grande à esquerda, ficha do deputado como janela de jogo à direita; filtros, lista e ranking embaixo. */
+:root{color-scheme:dark;--bg:#0f1f27;--panel:#17323d;--panel2:#1f4150;--ink:#f4efe2;--mute:#a9c1c7;--gold:#ffcc4d;--red:#ff6b6b;--green:#5fd38d;--line:#0a151a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Pixelify Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Silkscreen,"Pixelify Sans",monospace;font-weight:700;line-height:1.1;margin:0}
+h1{font-size:clamp(26px,4vw,40px);text-wrap:balance}
+h2{font-size:20px}
+a{color:var(--gold)}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,14px)}
+header.top{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:end;justify-content:space-between;margin-bottom:16px}
+.sub{color:var(--mute);margin:6px 0 0;max-width:60ch}
+.hud{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:Silkscreen,monospace;font-size:13px;background:var(--panel);border:3px solid var(--line);box-shadow:inset 0 -3px 0 #0003;padding:6px 10px;white-space:nowrap}
+.chip b{color:var(--gold)}
+.game{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:18px;align-items:start}
+.stage{position:relative;border:4px solid var(--line);box-shadow:0 0 0 3px #335c6b,8px 8px 0 #0006;background:#123;}
+.stage canvas{display:block;width:100%;height:auto;image-rendering:pixelated;cursor:pointer;touch-action:manipulation}
+.painel{position:absolute;left:50%;top:3.2%;transform:translateX(-50%);background:#081014;border:3px solid #2b2b2b;padding:4px 12px;font-family:Silkscreen,monospace;font-size:clamp(10px,1.6vw,15px);color:#7dff9b;text-shadow:0 0 6px #4f4;white-space:nowrap;pointer-events:none}
+.painel .a{color:#ff7b7b;text-shadow:0 0 6px #f44}
+.tip{position:absolute;pointer-events:none;background:#081014;border:2px solid var(--gold);padding:2px 8px;font-size:14px;white-space:nowrap;transform:translate(-50%,-130%);display:none}
+.win{background:var(--panel);border:4px solid var(--line);box-shadow:inset 0 0 0 3px #3f7384,8px 8px 0 #0006;padding:18px}
+.win .bar-t{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.badge{font-family:Silkscreen,monospace;font-size:12px;padding:3px 8px;border:2px solid var(--line);white-space:nowrap}
+.on{background:#1f6b45;color:#dfffe9}.off{background:#7a2a2a;color:#ffe3e3}
+.who{color:var(--mute);margin:4px 0 12px}
+.stat{margin:10px 0}
+.stat .l{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.stat .l span:last-child{font-family:Silkscreen,monospace;font-size:13px;white-space:nowrap;text-align:right}
+.meter{height:12px;background:#0b1a20;border:2px solid var(--line);margin-top:4px}
+.meter i{display:block;height:100%;background:var(--green);box-shadow:inset 0 -3px 0 #0003}
+.meter.warn i{background:var(--gold)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.tile{background:var(--panel2);border:3px solid var(--line);padding:8px 10px}
+.tile small{display:block;color:var(--mute);font-size:13px}
+.tile strong{font-family:Silkscreen,monospace;font-size:18px}
+.crew{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
+.crew i{width:8px;height:12px;background:linear-gradient(#e9b98f 0 40%,#4a7fd6 40%);display:block}
+.crew i.x{opacity:.3}
+.lock{margin-top:12px;background:#0b1a20;border:3px dashed #3f7384;padding:10px;color:var(--mute);font-size:15px}
+.lock b{color:var(--ink)}
+.note{color:var(--gold);font-size:14px;margin-top:10px}
+.empty{color:var(--mute)}
+.band{margin-top:26px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.filters button,.list button,.rk button{font:inherit;color:var(--ink);background:var(--panel);border:3px solid var(--line);min-height:44px;padding:4px 10px;cursor:pointer}
+.filters button{font-size:15px;display:flex;align-items:center;gap:6px}
+.filters button[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:-3px}
+.sw{width:12px;height:12px;border:2px solid var(--line);display:inline-block;flex:none}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.search{font:inherit;font-size:16px;width:min(100%,360px);min-height:44px;background:#0b1a20;color:var(--ink);border:3px solid var(--line);padding:6px 10px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;margin-top:10px}
+.list button{text-align:left;display:flex;gap:8px;align-items:center;font-size:15px}
+.list button.sel{outline:3px solid var(--gold);outline-offset:-3px}
+.list .dot{width:10px;height:10px;flex:none}
+.rkw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:10px}
+.rk ol{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.rk button{width:100%;display:flex;justify-content:space-between;gap:8px;font-size:15px;text-align:left}
+.rk button span:last-child{font-family:Silkscreen,monospace;font-size:13px;white-space:nowrap}
+footer{margin-top:30px;color:var(--mute);font-size:14px;border-top:3px solid var(--panel);padding-top:14px}
+footer p{margin:6px 0;max-width:90ch}
+@media(max-width:860px){.game{grid-template-columns:minmax(0,1fr)}.rkw{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.grid2{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <h1>Plenário de bolso</h1>
+    <p class="sub">A bancada de São Paulo na Câmara, mesa por mesa. Toque num deputado para abrir a ficha.</p>
+  </div>
+  <div class="hud" id="hud"></div>
+</header>
+
+<div class="game">
+  <div class="stage" id="stage">
+    <canvas id="cv" width="320" height="212" aria-label="Plenário em pixel art com os 70 deputados de São Paulo"></canvas>
+    <div class="painel" id="painel"></div>
+    <div class="tip" id="tip"></div>
+  </div>
+  <aside class="win" id="card" aria-live="polite"><p class="empty">Escolha um deputado no plenário ou na lista.</p></aside>
+</div>
+
+<section class="band">
+  <h2>Filtrar por partido</h2>
+  <div class="filters" id="filters"></div>
+  <input class="search" id="q" type="search" placeholder="Buscar pelo nome" aria-label="Buscar deputado pelo nome">
+  <div class="list" id="list"></div>
+</section>
+
+<section class="band">
+  <h2>Placar da bancada</h2>
+  <div class="rkw" id="rk"></div>
+</section>
+
+<footer>
+  <p><b>Retrato de 02/12/2026, não é ao vivo.</b> A presença na mesa é a da Sessão Deliberativa Extraordinária Semipresencial de 25/11/2026, pela API de Dados Abertos da Câmara.</p>
+  <p>Números do ano (presença, cota, verba de gabinete, assessores, projetos, moradia) vêm da página de cada deputado em camara.leg.br, atualizadas entre setembro e dezembro de 2026. Foram lidos de forma automática: confira na página oficial antes de citar.</p>
+  <p>Bens declarados (casas, veículos) vêm do TSE e ainda não entraram neste protótipo.</p>
+</footer>
+</div>
+
+<script>
+{
+const D=[{"id":221328,"sit":"efetivado em exercício","plenP":67,"plenAJ":0,"plenANJ":2,"comP":27,"comAJ":2,"comANJ":9,"autoria":21,"relatadas":0,"votacoes":125,"discursos":1,"cota":348322.91,"cotaPct":73.25,"verba":1050138.62,"verbaPct":94.76,"gabTotal":25,"gabAtivos":18,"moradia":"imóvel funcional desde 20/08/2025","viagens":0,"sessao2511":true,"nome":"Adilson Barroso","partido":"PL"},{"id":204528,"sit":"titular em exercício","plenP":85,"plenAJ":0,"plenANJ":1,"comP":124,"comAJ":10,"comANJ":2,"autoria":469,"relatadas":4,"votacoes":140,"discursos":149,"cota":101787.27,"cotaPct":19.3,"verba":847105.03,"verbaPct":76.44,"gabTotal":23,"gabAtivos":15,"moradia":"imóvel funcional desde 10/11/2026","viagens":0,"sessao2511":true,"nome":"Adriana Ventura","partido":"NOVO"},{"id":204501,"sit":"titular em exercício","plenP":79,"plenAJ":0,"plenANJ":1,"comP":70,"comAJ":0,"comANJ":73,"autoria":275,"relatadas":16,"votacoes":128,"discursos":38,"cota":339733.11,"cotaPct":64.52,"verba":1017800.68,"verbaPct":91.84,"gabTotal":32,"gabAtivos":29,"moradia":"imóvel funcional desde 12/07/2024","viagens":3,"sessao2511":true,"nome":"Alencar Santana","partido":"PT"},{"id":178972,"sit":"titular em exercício","plenP":63,"plenAJ":6,"plenANJ":0,"comP":21,"comAJ":12,"comANJ":10,"autoria":103,"relatadas":35,"votacoes":122,"discursos":1,"cota":179223.66,"cotaPct":36.65,"verba":1034333.27,"verbaPct":93.34,"gabTotal":33,"gabAtivos":23,"moradia":"imóvel funcional desde 13/12/2018","viagens":2,"sessao2511":true,"nome":"Alex Manente","partido":"CIDADANIA"},{"id":160545,"sit":"titular em exercício","plenP":57,"plenAJ":0,"plenANJ":1,"comP":21,"comAJ":7,"comANJ":4,"autoria":6,"relatadas":1,"votacoes":85,"discursos":0,"cota":110104.72,"cotaPct":30.06,"verba":673839.59,"verbaPct":60.81,"gabTotal":18,"gabAtivos":18,"moradia":"imóvel funcional desde 18/03/2026","viagens":0,"sessao2511":true,"nome":"Alexandre Leite","partido":"UNIÃO"},{"id":221148,"sit":"suplente em exercício","plenP":86,"plenAJ":0,"plenANJ":0,"comP":81,"comAJ":2,"comANJ":27,"autoria":70,"relatadas":5,"votacoes":140,"discursos":13,"cota":486947.13,"cotaPct":92.89,"verba":1055651.3,"verbaPct":95.26,"gabTotal":35,"gabAtivos":25,"moradia":"auxílio-moradia","viagens":0,"sessao2511":true,"nome":"Alfredinho","partido":"PT"},{"id":220638,"sit":"titular em exercício","plenP":86,"plenAJ":0,"plenANJ":0,"comP":56,"comAJ":0,"comANJ":1,"autoria":21,"relatadas":0,"votacoes":140,"discursos":3,"cota":320580.75,"cotaPct":50.58,"verba":1079871.92,"verbaPct":97.44,"gabTotal":27,"gabAtivos":18,"moradia":"imóvel funcional desde 02/03/2023","viagens":0,"sessao2511":true,"nome":"Antonio Carlos Rodrigues","partido":"PODE"},{"id":73433,"sit":"titular em exercício","plenP":71,"plenAJ":2,"plenANJ":0,"comP":18,"comAJ":6,"comANJ":8,"autoria":263,"relatadas":4,"votacoes":128,"discursos":19,"cota":359973.15,"cotaPct":75.03,"verba":1060498.3,"verbaPct":95.7,"gabTotal":24,"gabAtivos":23,"moradia":"imóvel funcional desde 20/03/2014","viagens":0,"sessao2511":true,"nome":"Arlindo Chinaglia","partido":"PT"},{"id":141391,"sit":"titular em exercício","plenP":65,"plenAJ":5,"plenANJ":2,"comP":29,"comAJ":7,"comANJ":26,"autoria":73,"relatadas":6,"votacoes":120,"discursos":14,"cota":391220.41,"cotaPct":82.28,"verba":1005399.71,"verbaPct":90.72,"gabTotal":19,"gabAtivos":19,"moradia":"auxílio-moradia","viagens":2,"sessao2511":true,"nome":"Arnaldo Jardim","partido":"CIDADANIA"},{"id":178975,"sit":"titular em exercício","plenP":80,"plenAJ":6,"plenANJ":0,"comP":5,"comAJ":13,"comANJ":15,"autoria":20,"relatadas":0,"votacoes":137,"discursos":0,"cota":345131.07,"cotaPct":60.24,"verba":787008.83,"verbaPct":71.02,"gabTotal":20,"gabAtivos":16,"moradia":"imóvel funcional desde 21/03/2017","viagens":0,"sessao2511":true,"nome":"Baleia Rossi","partido":"MDB"},{"id":220635,"sit":"titular em exercício","plenP":76,"plenAJ":0,"plenANJ":1,"comP":41,"comAJ":9,"comANJ":1,"autoria":87,"relatadas":10,"votacoes":128,"discursos":0,"cota":295941.57,"cotaPct":55.19,"verba":1063991.24,"verbaPct":96.01,"gabTotal":31,"gabAtivos":29,"moradia":"imóvel funcional desde 15/02/2023","viagens":1,"sessao2511":true,"nome":"Bruno Ganem","partido":"PODE"},{"id":178829,"sit":"titular em exercício","plenP":82,"plenAJ":0,"plenANJ":0,"comP":42,"comAJ":18,"comANJ":70,"autoria":84,"relatadas":1,"votacoes":128,"discursos":3,"cota":378678.3,"cotaPct":70.24,"verba":1088426.71,"verbaPct":98.22,"gabTotal":30,"gabAtivos":26,"moradia":"auxílio-moradia","viagens":0,"sessao2511":true,"nome":"Capitão Augusto","partido":"PL"},{"id":74262,"sit":"titular em exercício","plenP":85,"plenAJ":1,"plenANJ":0,"comP":3,"comAJ":47,"comANJ":1,"autoria":68,"relatadas":9,"votacoes":140,"discursos":0,"cota":357638.21,"cotaPct":68.22,"verba":972364.61,"verbaPct":87.74,"gabTotal":22,"gabAtivos":20,"moradia":"imóvel funcional desde 23/12/2013","viagens":0,"sessao2511":true,"nome":"Carlos Sampaio","partido":"PSD"},{"id":141398,"sit":"titular em exercício","plenP":86,"plenAJ":0,"plenANJ":0,"comP":21,"comAJ":0,"comANJ":35,"autoria":76,"relatadas":0,"votacoes":140,"discursos":20,"cota":373956.97,"cotaPct":63.96,"verba":1080285.04,"verbaPct":97.48,"gabTotal":29,"gabAtivos":27,"moradia":"imóvel funcional desde 16/11/2015","viagens":0,"sessao2511":true,"nome":"Carlos Zarattini","partido":"PT"},{"id":73441,"sit":"titular em exercício","plenP":84,"plenAJ":0,"plenANJ":2,"comP":36,"comAJ":7,"comANJ":12,"autoria":38,"relatadas":2,"votacoes":140,"discursos":0,"cota":212226.1,"cotaPct":39.6,"verba":936817.98,"verbaPct":84.54,"gabTotal":31,"gabAtivos":24,"moradia":"nenhum","viagens":0,"sessao2511":true,"nome":"Celso Russomanno","partido":"REPUBLICANOS"},{"id":204504,"sit":"titular em exercício","plenP":68,"plenAJ":0,"plenANJ":1,"comP":52,"comAJ":12,"comANJ":0,"autoria":94,"relatadas":22,"votacoes":125,"discursos":0,"cota":1323998.24,"cotaPct":100,"verba":1100546.67,"verbaPct":99.31,"gabTotal":29,"gabAtivos":27,"moradia":"imóvel funcional desde 07/02/2019","viagens":0,"sessao2511":true,"flag":"A página da Câmara mostra esse valor de cota, bem acima do teto anual de SP. Vale conferir na fonte.","nome":"Cezinha de Madureira","partido":"PL"},{"id":204511,"sit":"titular em exercício","plenP":75,"plenAJ":2,"plenANJ":3,"comP":34,"comAJ":4,"comANJ":2,"autoria":69,"relatadas":18,"votacoes":118,"discursos":3,"cota":420961.74,"cotaPct":80.08,"verba":942930.32,"verbaPct":85.09,"gabTotal":32,"gabAtivos":20,"moradia":"imóvel funcional desde 25/03/2022","viagens":0,"sessao2511":true,"nome":"David Soares","partido":"PODE"},{"id":220642,"sit":"titular em exercício","plenP":83,"plenAJ":2,"plenANJ":1,"comP":70,"comAJ":4,"comANJ":17,"autoria":96,"relatadas":1,"votacoes":140,"discursos":0,"cota":468089.91,"cotaPct":89.29,"verba":1057358.62,"verbaPct":95.41,"gabTotal":37,"gabAtivos":23,"moradia":"imóvel funcional desde 23/12/2024","viagens":0,"sessao2511":true,"nome":"Delegado Bruno Lima","partido":"PODE"},{"id":220649,"sit":"titular em exercício","plenP":74,"plenAJ":0,"plenANJ":5,"comP":48,"comAJ":5,"comANJ":23,"autoria":59,"relatadas":13,"votacoes":124,"discursos":4,"cota":398208.39,"cotaPct":75.73,"verba":1016754.58,"verbaPct":91.75,"gabTotal":22,"gabAtivos":14,"moradia":"imóvel funcional desde 03/03/2023","viagens":0,"sessao2511":true,"nome":"Delegado da Cunha","partido":"UNIÃO"},{"id":220652,"sit":"titular em exercício","plenP":77,"plenAJ":0,"plenANJ":0,"comP":34,"comAJ":0,"comANJ":0,"autoria":37,"relatadas":2,"votacoes":128,"discursos":2,"cota":305018.27,"cotaPct":58.18,"verba":1056075.47,"verbaPct":95.3,"gabTotal":24,"gabAtivos":22,"moradia":"auxílio-moradia","viagens":0,"sessao2511":true,"nome":"Delegado Palumbo","partido":"PODE"},{"id":220654,"sit":"titular em exercício","plenP":84,"plenAJ":1,"plenANJ":0,"comP":232,"comAJ":16,"comANJ":0,"autoria":1071,"relatadas":40,"votacoes":140,"discursos":5,"cota":456437.38,"cotaPct":85.52,"verba":1099674.03,"verbaPct":99.23,"gabTotal":23,"gabAtivos":16,"moradia":"auxílio-moradia","viagens":0,"sessao2511":true,"nome":"Delegado Paulo Bilynskyj","partido":"PL"},{"id":220645,"sit":"titular em exercício","plenP":85,"plenAJ":0,"plenANJ":0,"comP":78,"comAJ":5,"comANJ":29,"autoria":144,"relatadas":30,"votacoes":140,"discursos":7,"cota":391581.27,"cotaPct":72.64,"verba":1015089.56,"verbaPct":91.6,"gabTotal":17,"gabAtivos":12,"moradia":"auxílio-moradia","viagens":0,"sessao2511":true,"nome":"Erika Hilton","partido":"PSOL"},{"id":220653,"sit":"titular em exercício","plenP":69,"plenAJ":0,"plenANJ":0,"comP":63,"comAJ":2,"comANJ":2,"autoria":16,"relatadas":0,"votacoes":125,"discursos":0,"cota":null,"cotaPct":null,"verba":null,"verbaPct":null,"gabTotal":12,"gabAtivos":12,"moradia":"auxílio-moradia","viagens":0,"sessao2511":true,"nome":"Fábio Teruel","partido":"MDB"},{"id":66828,"sit":"titular em exercício","plenP":76,"plenAJ":3,"plenANJ":1,"comP":109,"comAJ":3,"comANJ":12,"autoria":99,"relatadas":21,"votacoes":122,"discursos":1,"cota":528589.94,"cotaPct":100,"verba":1093034.31,"verbaPct":98.63,"gabTotal":33,"gabAtivos":26,"moradia":"imóvel funcional desde 24/11/2020","viagens":0,"sessao2511":true,"nome":"Fausto Pinato","partido":"UNIÃO"},{"id":220646,"sit":"titular em exercício","plenP":75,"plenAJ":0,"plenANJ":2,"comP":20,"comAJ":7,"comANJ":11,"autoria":112,"relatadas":2,"votacoes":128,"discursos":0,"cota":406154.3,"cotaPct":77.48,"verba":1005322.17,"verbaPct":90.72,"gabTotal":23,"gabAtivos":17,"moradia":"auxílio-moradia","viagens":0,"sessao2511":true,"nome":"Felipe Becari","partido":"PODE"},{"id":74270,"sit":"titular em exercício","plenP":56,"plenAJ":15,"plenANJ":5,"comP":12,"comAJ":6,"comANJ":16,"autoria":22,"relatadas":0,"votacoes":88,"discursos":4,"cota":363111.62,"cotaPct":69.27,"verba":1007534.23,"verbaPct":90.92,"gabTotal":31,"gabAtivos":28,"moradia":"imóvel funcional desde 03/08/2015","viagens":0,"sessao2511":true,"nome":"Gilberto Nascimento","partido":"PODE"},{"id":204531,"sit":"titular em exercício","plenP":55,"plenAJ":25,"plenANJ":2,"comP":15,"comAJ":19,"comANJ":8,"autoria":14,"relatadas":1,"votacoes":76,"discursos":2,"cota":300182.0,"cotaPct":57.26,"verba":771420.93,"verbaPct":69.61,"gabTotal":15,"gabAtivos":7,"moradia":"imóvel funcional desde 20/10/2026","viagens":1,"sessao2511":true,"nome":"Guilherme Derrite","partido":"PP"},{"id":74273,"sit":"titular em exercício","plenP":85,"plenAJ":1,"plenANJ":0,"comP":49,"comAJ":2,"comANJ":8,"autoria":26,"relatadas":0,"votacoes":135,"discursos":7,"cota":379211.09,"cotaPct":72.34,"verba":1048917.61,"verbaPct":94.65,"gabTotal":19,"gabAtivos":19,"moradia":"imóvel funcional desde 21/06/2023","viagens":0,"sessao2511":true,"nome":"Jefferson Campos","partido":"PL"},{"id":141456,"sit":"titular em exercício","plenP":72,"plenAJ":0,"plenANJ":0,"comP":80,"comAJ":0,"comANJ":25,"autoria":44,"relatadas":4,"votacoes":128,"discursos":2,"cota":281994.23,"cotaPct":59.31,"verba":1097627.03,"verbaPct":99.05,"gabTotal":27,"gabAtivos":26,"moradia":"imóvel funcional desde 17/02/2023","viagens":0,"sessao2511":true,"nome":"Jilmar Tatto","partido":"PT"},{"id":230957,"sit":"efetivado em exercício","plenP":84,"plenAJ":0,"plenANJ":2,"comP":11,"comAJ":7,"comANJ":13,"autoria":15,"relatadas":1,"votacoes":139,"discursos":1,"cota":503353.63,"cotaPct":93.37,"verba":1096099.12,"verbaPct":98.91,"gabTotal":27,"gabAtivos":26,"moradia":"imóvel funcional desde 22/01/2025","viagens":0,"sessao2511":true,"nome":"João Cury","partido":"MDB"},{"id":160548,"sit":"titular em exercício","plenP":71,"plenAJ":1,"plenANJ":0,"comP":47,"comAJ":4,"comANJ":14,"autoria":250,"relatadas":8,"votacoes":128,"discursos":12,"cota":265635.58,"cotaPct":54.32,"verba":1053837.86,"verbaPct":95.1,"gabTotal":23,"gabAtivos":22,"moradia":"imóvel funcional desde 30/01/2023","viagens":0,"sessao2511":true,"nome":"Jonas Donizette","partido":"PSB"},{"id":220640,"sit":"titular em exercício","plenP":71,"plenAJ":0,"plenANJ":1,"comP":103,"comAJ":21,"comANJ":2,"autoria":135,"relatadas":25,"votacoes":128,"discursos":14,"cota":335876.39,"cotaPct":69.28,"verba":1069295.96,"verbaPct":96.49,"gabTotal":29,"gabAtivos":25,"moradia":"imóvel funcional desde 30/03/2023","viagens":0,"sessao2511":true,"nome":"Juliana Cardoso","partido":"PT"},{"id":162067,"sit":"titular em exercício","plenP":67,"plenAJ":0,"plenANJ":2,"comP":38,"comAJ":1,"comANJ":18,"autoria":77,"relatadas":6,"votacoes":120,"discursos":4,"cota":414123.84,"cotaPct":87.09,"verba":1073095.13,"verbaPct":96.83,"gabTotal":32,"gabAtivos":26,"moradia":"imóvel funcional desde 23/03/2023","viagens":0,"sessao2511":true,"nome":"Kiko Celeguim","partido":"PT"},{"id":204536,"sit":"titular em exercício","plenP":84,"plenAJ":1,"plenANJ":1,"comP":59,"comAJ":1,"comANJ":6,"autoria":292,"relatadas":25,"votacoes":140,"discursos":223,"cota":259532.36,"cotaPct":48.42,"verba":811173.09,"verbaPct":73.2,"gabTotal":22,"gabAtivos":15,"moradia":"nenhum","viagens":0,"sessao2511":true,"nome":"Kim Kataguiri","partido":"MISSÃO"},{"id":204485,"sit":"titular em exercício","plenP":79,"plenAJ":0,"plenANJ":2,"comP":76,"comAJ":0,"comANJ":17,"autoria":43,"relatadas":8,"votacoes":127,"discursos":2,"cota":247935.2,"cotaPct":45.99,"verba":981380.88,"verbaPct":88.56,"gabTotal":24,"gabAtivos":23,"moradia":"imóvel funcional desde 11/02/2019","viagens":0,"sessao2511":true,"nome":"Luiz Carlos Motta","partido":"PL"},{"id":204526,"sit":"titular em exercício","plenP":83,"plenAJ":0,"plenANJ":3,"comP":30,"comAJ":3,"comANJ":0,"autoria":150,"relatadas":13,"votacoes":140,"discursos":3,"cota":400215.85,"cotaPct":74.44,"verba":853233.42,"verbaPct":76.99,"gabTotal":12,"gabAtivos":10,"moradia":"auxílio-moradia","viagens":1,"sessao2511":true,"nome":"Luiz Philippe de Orleans e Bragança","partido":"PL"},{"id":74784,"sit":"titular em exercício","plenP":80,"plenAJ":1,"plenANJ":1,"comP":57,"comAJ":0,"comANJ":10,"autoria":39,"relatadas":0,"votacoes":128,"discursos":0,"cota":461326.25,"cotaPct":88,"verba":929051.0,"verbaPct":83.83,"gabTotal":10,"gabAtivos":10,"moradia":"auxílio-moradia","viagens":0,"sessao2511":true,"nome":"Luiza Erundina","partido":"PSOL"},{"id":220648,"sit":"titular em exercício","plenP":70,"plenAJ":1,"plenANJ":6,"comP":62,"comAJ":16,"comANJ":7,"autoria":136,"relatadas":13,"votacoes":117,"discursos":3,"cota":390301.37,"cotaPct":73.12,"verba":1076752.64,"verbaPct":97.16,"gabTotal":32,"gabAtivos":16,"moradia":"imóvel funcional desde 13/02/2023","viagens":1,"sessao2511":true,"nome":"Marangoni","partido":"PODE"},{"id":178983,"sit":"titular em exercício","plenP":78,"plenAJ":0,"plenANJ":2,"comP":9,"comAJ":0,"comANJ":22,"autoria":8,"relatadas":0,"votacoes":124,"discursos":5,"cota":56491.24,"cotaPct":10.78,"verba":995791.33,"verbaPct":89.86,"gabTotal":30,"gabAtivos":25,"moradia":"nenhum","viagens":0,"sessao2511":true,"nome":"Marcio Alvino","partido":"PL"},{"id":204506,"sit":"titular em exercício","plenP":82,"plenAJ":1,"plenANJ":0,"comP":0,"comAJ":0,"comANJ":0,"autoria":12,"relatadas":1,"votacoes":138,"discursos":3,"cota":280576.49,"cotaPct":53.52,"verba":1079337.44,"verbaPct":97.4,"gabTotal":21,"gabAtivos":16,"moradia":"auxílio-moradia","viagens":0,"sessao2511":true,"nome":"Marcos Pereira","partido":"REPUBLICANOS"},{"id":204540,"sit":"titular em exercício","plenP":79,"plenAJ":1,"plenANJ":0,"comP":112,"comAJ":20,"comANJ":3,"autoria":342,"relatadas":277,"votacoes":121,"discursos":11,"cota":420848.63,"cotaPct":78.49,"verba":947678.3,"verbaPct":85.52,"gabTotal":28,"gabAtivos":25,"moradia":"imóvel funcional desde 28/04/2022","viagens":2,"sessao2511":true,"nome":"Maria Rosas","partido":"REPUBLICANOS"},{"id":220637,"sit":"titular em exercício","plenP":56,"plenAJ":2,"plenANJ":0,"comP":57,"comAJ":10,"comANJ":2,"autoria":7,"relatadas":0,"votacoes":69,"discursos":18,"cota":226155.99,"cotaPct":58.02,"verba":442749.22,"verbaPct":39.95,"gabTotal":12,"gabAtivos":9,"moradia":"auxílio-moradia","viagens":1,"sessao2511":true,"nome":"Marina Silva","partido":"REDE"},{"id":220655,"sit":"titular em exercício","plenP":63,"plenAJ":9,"plenANJ":8,"comP":21,"comAJ":3,"comANJ":7,"autoria":53,"relatadas":0,"votacoes":101,"discursos":0,"cota":266441.16,"cotaPct":50.82,"verba":954865.95,"verbaPct":86.16,"gabTotal":24,"gabAtivos":19,"moradia":"auxílio-moradia","viagens":0,"sessao2511":true,"nome":"Mario Frias","partido":"PL"},{"id":220647,"sit":"titular em exercício","plenP":73,"plenAJ":1,"plenANJ":6,"comP":9,"comAJ":9,"comANJ":22,"autoria":28,"relatadas":0,"votacoes":124,"discursos":0,"cota":258557.14,"cotaPct":49.19,"verba":1084272.98,"verbaPct":97.84,"gabTotal":34,"gabAtivos":27,"moradia":"imóvel funcional desde 14/02/2023","viagens":0,"sessao2511":true,"nome":"Mauricio Neves","partido":"PP"},{"id":178985,"sit":"titular em exercício","plenP":74,"plenAJ":0,"plenANJ":0,"comP":39,"comAJ":0,"comANJ":0,"autoria":13,"relatadas":0,"votacoes":128,"discursos":0,"cota":311963.76,"cotaPct":65.61,"verba":991491.28,"verbaPct":89.47,"gabTotal":24,"gabAtivos":24,"moradia":"auxílio-moradia","viagens":0,"sessao2511":true,"nome":"Miguel Lombardi","partido":"PL"},{"id":154178,"sit":"titular em exercício","plenP":50,"plenAJ":0,"plenANJ":1,"comP":2,"comAJ":12,"comANJ":5,"autoria":11,"relatadas":0,"votacoes":69,"discursos":4,"cota":142438.85,"cotaPct":41.57,"verba":644935.43,"verbaPct":58.2,"gabTotal":23,"gabAtivos":19,"moradia":"imóvel funcional desde 16/04/2026","viagens":0,"sessao2511":true,"nome":"Milton Vieira","partido":"REPUBLICANOS"},{"id":160561,"sit":null,"sessao2511":true,"flag":"A página deste deputado não abriu na coleta. A presença na sessão veio da API.","nome":"Missionário José Olimpio","partido":"PL"},{"id":178986,"sit":"titular em exercício","plenP":80,"plenAJ":2,"plenANJ":0,"comP":66,"comAJ":1,"comANJ":10,"autoria":227,"relatadas":56,"votacoes":128,"discursos":17,"cota":443958.57,"cotaPct":84.69,"verba":1093006.18,"verbaPct":98.63,"gabTotal":29,"gabAtivos":27,"moradia":"auxílio-moradia","viagens":0,"sessao2511":true,"nome":"Nilto Tatto","partido":"PT"},{"id":178987,"sit":"suplente em exercício","plenP":78,"plenAJ":0,"plenANJ":2,"comP":56,"comAJ":1,"comANJ":18,"autoria":58,"relatadas":18,"votacoes":128,"discursos":19,"cota":413844.86,"cotaPct":77.12,"verba":1081368.59,"verbaPct":97.58,"gabTotal":25,"gabAtivos":24,"moradia":"imóvel funcional desde 03/03/2015","viagens":2,"sessao2511":true,"nome":"Orlando Silva","partido":"PCdoB"},{"id":141518,"sit":"efetivado em exercício","plenP":52,"plenAJ":17,"plenANJ":0,"comP":5,"comAJ":26,"comANJ":16,"autoria":9,"relatadas":0,"votacoes":122,"discursos":2,"cota":252798.85,"cotaPct":52.99,"verba":1039240.58,"verbaPct":93.78,"gabTotal":35,"gabAtivos":28,"moradia":"imóvel funcional desde 05/08/2024","viagens":1,"sessao2511":true,"nome":"Paulinho da Força","partido":"SOLIDARIEDADE"},{"id":220650,"sit":"titular em exercício","plenP":66,"plenAJ":3,"plenANJ":0,"comP":48,"comAJ":1,"comANJ":9,"autoria":19,"relatadas":1,"votacoes":124,"discursos":0,"cota":236941.4,"cotaPct":45.02,"verba":937578.39,"verbaPct":84.6,"gabTotal":13,"gabAtivos":12,"moradia":"imóvel funcional desde 25/01/2023","viagens":0,"sessao2511":true,"nome":"Paulo Alexandre Barbosa","partido":"PSD"},{"id":160558,"sit":"titular em exercício","plenP":63,"plenAJ":5,"plenANJ":1,"comP":0,"comAJ":0,"comANJ":0,"autoria":12,"relatadas":0,"votacoes":118,"discursos":0,"cota":284811.71,"cotaPct":59.9,"verba":1093110.03,"verbaPct":98.64,"gabTotal":25,"gabAtivos":25,"moradia":"imóvel funcional desde 08/11/2011","viagens":0,"sessao2511":true,"nome":"Paulo Freire Costa","partido":"PL"},{"id":141488,"sit":"titular em exercício","plenP":52,"plenAJ":0,"plenANJ":1,"comP":22,"comAJ":0,"comANJ":10,"autoria":42,"relatadas":2,"votacoes":69,"discursos":6,"cota":233261.87,"cotaPct":59.53,"verba":565796.2,"verbaPct":51.06,"gabTotal":46,"gabAtivos":23,"moradia":"imóvel funcional desde 01/01/2023","viagens":0,"sessao2511":true,"nome":"Paulo Teixeira","partido":"PT"},{"id":160601,"sit":"titular em exercício","plenP":81,"plenAJ":1,"plenANJ":2,"comP":146,"comAJ":1,"comANJ":18,"autoria":63,"relatadas":12,"votacoes":135,"discursos":3,"cota":430509.09,"cotaPct":79.86,"verba":1095929.97,"verbaPct":98.89,"gabTotal":14,"gabAtivos":14,"moradia":"imóvel funcional desde 17/10/2011","viagens":0,"sessao2511":true,"nome":"Pr. Marco Feliciano","partido":"PL"},{"id":221338,"sit":"suplente em exercício","plenP":71,"plenAJ":0,"plenANJ":1,"comP":143,"comAJ":8,"comANJ":10,"autoria":44,"relatadas":3,"votacoes":128,"discursos":14,"cota":412677.62,"cotaPct":85.46,"verba":1011203.72,"verbaPct":91.25,"gabTotal":13,"gabAtivos":12,"moradia":"imóvel funcional desde 01/11/2023","viagens":0,"sessao2511":true,"nome":"Professora Luciene Cavalcante","partido":"PSOL"},{"id":178989,"sit":"titular em exercício","plenP":51,"plenAJ":8,"plenANJ":0,"comP":11,"comAJ":2,"comANJ":2,"autoria":102,"relatadas":0,"votacoes":99,"discursos":0,"cota":252388.71,"cotaPct":76.1,"verba":1075964.25,"verbaPct":97.09,"gabTotal":44,"gabAtivos":32,"moradia":"imóvel funcional desde 06/11/2026","viagens":0,"sessao2511":true,"nome":"Renata Abreu","partido":"PODE"},{"id":175765,"sit":"efetivado em exercício","plenP":74,"plenAJ":0,"plenANJ":0,"comP":29,"comAJ":44,"comANJ":1,"autoria":18,"relatadas":3,"votacoes":128,"discursos":6,"cota":330593.78,"cotaPct":63.06,"verba":1065619.45,"verbaPct":96.16,"gabTotal":34,"gabAtivos":24,"moradia":"imóvel funcional desde 19/12/2024","viagens":0,"sessao2511":true,"nome":"Ribamar Silva","partido":"PODE"},{"id":220633,"sit":"titular em exercício","plenP":66,"plenAJ":4,"plenANJ":2,"comP":7,"comAJ":12,"comANJ":8,"autoria":54,"relatadas":0,"votacoes":128,"discursos":1,"cota":379045.02,"cotaPct":79.72,"verba":1004974.57,"verbaPct":90.69,"gabTotal":21,"gabAtivos":17,"moradia":"imóvel funcional desde 12/05/2023","viagens":0,"sessao2511":true,"nome":"Ricardo Salles","partido":"NOVO"},{"id":220641,"sit":"titular em exercício","plenP":78,"plenAJ":2,"plenANJ":0,"comP":32,"comAJ":0,"comANJ":5,"autoria":126,"relatadas":6,"votacoes":128,"discursos":4,"cota":341477.81,"cotaPct":65.14,"verba":1032392.81,"verbaPct":93.16,"gabTotal":36,"gabAtivos":26,"moradia":"imóvel funcional desde 13/04/2023","viagens":0,"sessao2511":true,"nome":"Rodrigo Gambale","partido":"PODE"},{"id":204525,"sit":"titular em exercício","plenP":86,"plenAJ":0,"plenANJ":0,"comP":84,"comAJ":6,"comANJ":2,"autoria":67,"relatadas":4,"votacoes":140,"discursos":3,"cota":404554.82,"cotaPct":75.24,"verba":980104.85,"verbaPct":88.44,"gabTotal":24,"gabAtivos":23,"moradia":"imóvel funcional desde 21/12/2020","viagens":0,"sessao2511":true,"nome":"Rosana Valle","partido":"PL"},{"id":220644,"sit":"titular em exercício","plenP":76,"plenAJ":5,"plenANJ":1,"comP":30,"comAJ":5,"comANJ":1,"autoria":112,"relatadas":6,"votacoes":116,"discursos":10,"cota":181942.25,"cotaPct":34.61,"verba":954244.21,"verbaPct":86.11,"gabTotal":12,"gabAtivos":8,"moradia":"nenhum","viagens":0,"sessao2511":true,"nome":"Rosangela Moro","partido":"PL"},{"id":73604,"sit":"titular em exercício","plenP":68,"plenAJ":0,"plenANJ":1,"comP":19,"comAJ":0,"comANJ":4,"autoria":35,"relatadas":4,"votacoes":125,"discursos":1,"cota":339134.23,"cotaPct":71.32,"verba":1002209.83,"verbaPct":90.44,"gabTotal":32,"gabAtivos":27,"moradia":"auxílio-moradia","viagens":0,"sessao2511":true,"nome":"Rui Falcão","partido":"PT"},{"id":204535,"sit":"titular em exercício","plenP":75,"plenAJ":0,"plenANJ":6,"comP":178,"comAJ":23,"comANJ":6,"autoria":336,"relatadas":41,"votacoes":123,"discursos":17,"cota":410065.84,"cotaPct":78.22,"verba":1016782.57,"verbaPct":91.75,"gabTotal":24,"gabAtivos":20,"moradia":"imóvel funcional desde 09/10/2023","viagens":0,"sessao2511":true,"nome":"Sâmia Bomfim","partido":"PSOL"},{"id":226837,"sit":"efetivado em exercício","plenP":79,"plenAJ":2,"plenANJ":1,"comP":39,"comAJ":14,"comANJ":8,"autoria":50,"relatadas":10,"votacoes":128,"discursos":4,"cota":506711.49,"cotaPct":94.25,"verba":1043858.24,"verbaPct":94.19,"gabTotal":30,"gabAtivos":24,"moradia":"imóvel funcional desde 24/10/2023","viagens":1,"sessao2511":false,"nome":"Saulo Pedroso","partido":"PSD"},{"id":220651,"sit":"titular em exercício","plenP":80,"plenAJ":1,"plenANJ":4,"comP":51,"comAJ":3,"comANJ":10,"autoria":29,"relatadas":2,"votacoes":138,"discursos":1,"cota":457332.68,"cotaPct":85.78,"verba":1043648.29,"verbaPct":94.18,"gabTotal":18,"gabAtivos":16,"moradia":"imóvel funcional desde 14/04/2023","viagens":0,"sessao2511":false,"nome":"Simone Marquetto","partido":"PP"},{"id":220643,"sit":"titular em exercício","plenP":56,"plenAJ":1,"plenANJ":0,"comP":21,"comAJ":1,"comANJ":1,"autoria":23,"relatadas":3,"votacoes":69,"discursos":5,"cota":242564.1,"cotaPct":61.97,"verba":312715.14,"verbaPct":28.22,"gabTotal":16,"gabAtivos":14,"moradia":"auxílio-moradia","viagens":0,"sessao2511":true,"nome":"Sônia Guajajara","partido":"PSOL"},{"id":204534,"sit":"titular em exercício","plenP":86,"plenAJ":0,"plenANJ":0,"comP":94,"comAJ":2,"comANJ":17,"autoria":125,"relatadas":19,"votacoes":140,"discursos":7,"cota":475930.24,"cotaPct":80.78,"verba":1051128.63,"verbaPct":94.85,"gabTotal":38,"gabAtivos":23,"moradia":"imóvel funcional desde 16/04/2019","viagens":0,"sessao2511":true,"nome":"Tabata Amaral","partido":"PSB"},{"id":160976,"sit":"titular em exercício","plenP":69,"plenAJ":0,"plenANJ":0,"comP":17,"comAJ":0,"comANJ":11,"autoria":7,"relatadas":0,"votacoes":125,"discursos":0,"cota":393885.98,"cotaPct":82.84,"verba":1102896.77,"verbaPct":99.52,"gabTotal":9,"gabAtivos":9,"moradia":"nenhum","viagens":0,"sessao2511":true,"nome":"Tiririca","partido":"PSD"},{"id":141555,"sit":"titular em exercício","plenP":77,"plenAJ":3,"plenANJ":2,"comP":68,"comAJ":5,"comANJ":9,"autoria":92,"relatadas":4,"votacoes":122,"discursos":18,"cota":415378.72,"cotaPct":79.24,"verba":934054.52,"verbaPct":84.29,"gabTotal":20,"gabAtivos":8,"moradia":"imóvel funcional desde 12/04/2022","viagens":0,"sessao2511":true,"nome":"Vinicius Carvalho","partido":"PL"},{"id":178992,"sit":"titular em exercício","plenP":84,"plenAJ":0,"plenANJ":2,"comP":39,"comAJ":1,"comANJ":23,"autoria":84,"relatadas":3,"votacoes":140,"discursos":0,"cota":470726.41,"cotaPct":88.32,"verba":997830.66,"verbaPct":90.04,"gabTotal":24,"gabAtivos":22,"moradia":"auxílio-moradia","viagens":0,"sessao2511":true,"nome":"Vitor Lippi","partido":"PSD"}];
+const PC={PL:"#2d5bd1",PT:"#d33a3a",PODE:"#22a6b3",PSD:"#f08c2e",REPUBLICANOS:"#8a5cc2",PSOL:"#e8c33a",MDB:"#3c9a4c",PP:"#7fa0e6",UNIÃO:"#24407e",NOVO:"#ff6f3c",CIDADANIA:"#e85d9e",PSB:"#c9a227",MISSÃO:"#9bd65a",REDE:"#2bbf8a",PCdoB:"#9e1b32",SOLIDARIEDADE:"#ff9f1c"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl=v=>v==null?"não informado":v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+const num=v=>v==null?"–":v.toLocaleString("pt-BR");
+const cv=document.getElementById("cv"),g=cv.getContext("2d"),W=320,H=212,CX=160,CY=204;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let sel=null,party=null,hover=null,tick=0;
+
+/* assentos em leque, 4 fileiras */
+const rows=[[60,12],[86,16],[112,20],[138,22]],seats=[];
+for(const[r,n]of rows)for(let k=0;k<n;k++){const a=Math.PI*(200+140*(k+.5)/n)/180;seats.push({x:Math.round(CX+r*Math.cos(a)),y:Math.round(CY+r*Math.sin(a)),a})}
+seats.sort((p,q)=>p.a-q.a||p.y-q.y);
+const deps=[...D].sort((p,q)=>p.partido.localeCompare(q.partido)||p.nome.localeCompare(q.nome));
+deps.forEach((d,i)=>{d.seat=seats[i];let h=d.id;h=(h*2654435761)>>>0;d.skin=["#f1c9a5","#e0ac7e","#c68a5b","#9c6640","#6e4529"][h%5];d.hair=["#2a1d14","#5a3a1e","#1a1a1a","#a8a8a8","#7a4a22"][(h>>3)%5];d.hs=(h>>6)%3;d.ph=(h>>9)%4});
+
+function px(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+function scene(){
+  /* parede e madeira */
+  px(0,0,W,H,"#173c49");
+  for(let x=0;x<W;x+=8)px(x,0,4,44,"#1b4554");
+  px(0,44,W,6,"#6b4423");px(0,44,W,2,"#8c5c31");
+  /* carpete verde com trama */
+  px(0,50,W,H-50,"#2f8a57");
+  for(let y=50;y<H;y+=4)for(let x=(y/4)%2*4;x<W;x+=8)px(x,y,2,2,"#2a7d4f");
+  /* corredores */
+  for(const a of[250,290]){const r=Math.PI*a/180;for(let t=48;t<150;t+=2)px(Math.round(CX+t*Math.cos(r))-2,Math.round(CY+t*Math.sin(r)),5,2,"#256b43")}
+  /* mesa diretora */
+  px(112,184,96,22,"#5a381c");px(112,184,96,3,"#a06a38");px(118,190,84,2,"#3d2612");
+  px(156,176,8,9,"#7a4a24");px(159,172,2,5,"#222");px(158,171,4,2,"#555");
+  for(const x of[124,138,176,190]){px(x,178,8,7,"#7a2633");px(x,178,8,2,"#9a3644")}
+}
+function person(d){
+  const{x,y}=d.seat,dim=party&&d.partido!==party;
+  g.globalAlpha=dim?.28:1;
+  const ox=x-4,b=(!reduce&&d.sessao2511&&((tick+d.ph)%4===0))?-1:0,oy=y-8+b;
+  px(x-5,y-9,10,9,"#7a2633");px(x-5,y-9,10,2,"#9a3644");
+  if(d.sessao2511){
+    const s=d.skin,hc=d.hair,c=PC[d.partido]||"#888";
+    px(ox+1,oy,6,5,s);px(ox+2,oy+5,4,1,s);
+    if(d.hs!==2){px(ox+1,oy-1,6,2,hc);px(ox+1,oy+1,1,1,hc);px(ox+6,oy+1,1,1,hc)}
+    if(d.hs===1){px(ox,oy,1,5,hc);px(ox+7,oy,1,5,hc)}
+    px(ox+2,oy+2,1,1,"#1b1b1b");px(ox+5,oy+2,1,1,"#1b1b1b");
+    px(ox,oy+6,8,4,c);px(ox+3,oy+6,2,2,"#f2f2f2");px(ox+3,oy+7,2,1,"#b22");
+  }else{
+    px(x-1,y-12,2,2,"#ff6b6b");
+  }
+  px(x-6,y+1,12,4,"#8b5a2b");px(x-6,y+1,12,1,"#b97c42");px(x-6,y+5,12,1,"#4a2d14");
+  if(!d.sessao2511){px(x-3,y+1,4,1,"#f2f2f2")}
+  g.globalAlpha=1;
+  if(d===sel){const by=y-17+(reduce?0:tick%2);px(x-3,by,7,2,"#ffcc4d");px(x-2,by+2,5,1,"#ffcc4d");px(x-1,by+3,3,1,"#ffcc4d");px(x,by+4,1,1,"#ffcc4d")}
+  if(d===hover&&d!==sel){g.strokeStyle="#ffcc4d";g.lineWidth=1;g.strokeRect(x-6.5,y-11.5,13,18)}
+}
+function draw(){scene();for(const d of deps)person(d)}
+
+/* HUD */
+const pres=deps.filter(d=>d.sessao2511).length;
+document.getElementById("painel").innerHTML=`PRESENTES ${pres} <span class="a">AUSENTES ${deps.length-pres}</span>`;
+document.getElementById("hud").innerHTML=`<span class="chip">Sessão de <b>25/11/2026</b></span><span class="chip">Bancada <b>SP</b> · ${deps.length} deputados</span>`;
+
+function pct(a,b){return b?Math.round(100*a/b):0}
+function meter(p,warn){return `<div class="meter${warn?" warn":""}"><i style="width:${Math.max(0,Math.min(100,p))}%"></i></div>`}
+function card(d){
+  const el=document.getElementById("card");
+  const tP=(d.plenP??0)+(d.plenAJ??0)+(d.plenANJ??0),tC=(d.comP??0)+(d.comAJ??0)+(d.comANJ??0);
+  const crew=d.gabTotal==null?"":Array.from({length:Math.min(d.gabTotal,48)},(_,i)=>`<i class="${i<d.gabAtivos?"":"x"}"></i>`).join("");
+  let h=`<div class="bar-t"><h2>${esc(d.nome)}</h2><span class="badge ${d.sessao2511?"on":"off"}">${d.sessao2511?"Presente":"Ausente"} em 25/11</span></div>
+  <p class="who"><span class="sw" style="background:${PC[d.partido]||"#888"}"></span> ${esc(d.partido)} · SP${d.sit?" · "+esc(d.sit):""}</p>`;
+  if(d.plenP==null){h+=`<p class="note">${esc(d.flag||"Ficha incompleta.")}</p>`}
+  else{
+    h+=`<div class="stat"><div class="l"><span>Presença no plenário em 2026</span><span>${d.plenP} dias</span></div>${meter(pct(d.plenP,tP))}<div class="l"><span class="empty">Faltas justificadas ${d.plenAJ}, sem justificativa ${d.plenANJ}</span></div></div>
+    <div class="stat"><div class="l"><span>Presença em comissões</span><span>${d.comP} reuniões</span></div>${meter(pct(d.comP,tC))}<div class="l"><span class="empty">Faltas justificadas ${d.comAJ}, sem justificativa ${d.comANJ}</span></div></div>
+    <div class="stat"><div class="l"><span>Cota parlamentar usada</span><span>${brl(d.cota)}</span></div>${d.cotaPct==null?"":meter(d.cotaPct,true)}<div class="l"><span class="empty">${d.cotaPct==null?"":num(d.cotaPct)+"% do teto do ano"}</span></div></div>
+    <div class="stat"><div class="l"><span>Verba de gabinete usada</span><span>${brl(d.verba)}</span></div>${d.verbaPct==null?"":meter(d.verbaPct,true)}</div>
+    <div class="grid2">
+      <div class="tile"><small>Projetos de autoria</small><strong>${num(d.autoria)}</strong></div>
+      <div class="tile"><small>Projetos relatados</small><strong>${num(d.relatadas)}</strong></div>
+      <div class="tile"><small>Votações nominais</small><strong>${num(d.votacoes)}</strong></div>
+      <div class="tile"><small>Discursos</small><strong>${num(d.discursos)}</strong></div>
+    </div>
+    <div class="tile" style="margin-top:8px"><small>Assessores no gabinete</small><strong>${num(d.gabAtivos)} ativos</strong> <span class="empty">de ${num(d.gabTotal)} no ano</span><div class="crew" aria-hidden="true">${crew}</div></div>
+    <div class="grid2">
+      <div class="tile"><small>Moradia em Brasília</small>${esc(d.moradia)}</div>
+      <div class="tile"><small>Viagens oficiais</small><strong>${num(d.viagens)}</strong></div>
+    </div>`;
+    if(d.flag)h+=`<p class="note">${esc(d.flag)}</p>`;
+  }
+  h+=`<div class="lock"><b>Bens declarados: casas, veículos, empresas.</b><br>Bloqueado neste protótipo. Vem da declaração de bens ao TSE.</div>
+  <p style="margin:12px 0 0"><a href="https://www.camara.leg.br/deputados/${Number(d.id)}" target="_blank" rel="noopener">Página oficial na Câmara</a></p>`;
+  el.innerHTML=h;
+}
+function pick(d){sel=d;card(d);renderList();draw()}
+
+/* clique e hover no canvas */
+function at(e){const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;let best=null,bd=90;for(const d of deps){const dx=d.seat.x-x,dy=d.seat.y-3-y,q=dx*dx+dy*dy;if(q<bd){bd=q;best=d}}return best}
+const tip=document.getElementById("tip");
+cv.addEventListener("click",e=>{const d=at(e);if(d)pick(d)});
+cv.addEventListener("mousemove",e=>{const d=at(e);if(d!==hover){hover=d;draw()}if(d){const r=cv.getBoundingClientRect();tip.style.display="block";tip.textContent=`${d.nome} · ${d.partido}`;tip.style.left=(d.seat.x*r.width/W)+"px";tip.style.top=((d.seat.y-10)*r.height/H)+"px"}else tip.style.display="none"});
+cv.addEventListener("mouseleave",()=>{hover=null;tip.style.display="none";draw()});
+
+/* filtros, lista, ranking */
+const parties=[...new Set(deps.map(d=>d.partido))].sort();
+const fl=document.getElementById("filters");
+fl.innerHTML=`<button data-p="" aria-pressed="true">Todos</button>`+parties.map(p=>`<button data-p="${esc(p)}" aria-pressed="false"><span class="sw" style="background:${PC[p]||"#888"}"></span>${esc(p)} ${deps.filter(d=>d.partido===p).length}</button>`).join("");
+fl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;party=b.dataset.p||null;for(const x of fl.children)x.setAttribute("aria-pressed",String((x.dataset.p||null)===party));renderList();draw()});
+const q=document.getElementById("q");q.addEventListener("input",renderList);
+function renderList(){
+  const t=q.value.trim().toLocaleLowerCase("pt-BR");
+  const L=deps.filter(d=>(!party||d.partido===party)&&(!t||d.nome.toLocaleLowerCase("pt-BR").includes(t)));
+  document.getElementById("list").innerHTML=L.length?L.map(d=>`<button data-id="${Number(d.id)}" class="${d===sel?"sel":""}"><span class="dot" style="background:${d.sessao2511?"var(--green)":"var(--red)"}"></span>${esc(d.nome)} <span class="empty">${esc(d.partido)}</span></button>`).join(""):`<p class="empty">Ninguém com esse nome na bancada.</p>`;
+}
+const byId=new Map(deps.map(d=>[d.id,d]));
+document.getElementById("list").addEventListener("click",e=>{const b=e.target.closest("button");if(b){pick(byId.get(Number(b.dataset.id)));document.getElementById("stage").scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"})}});
+const R=[["Mais projetos de autoria","autoria",v=>num(v)],["Mais discursos no plenário","discursos",v=>num(v)],["Mais cota usada","cotaPct",v=>num(v)+"%"]];
+document.getElementById("rk").innerHTML=R.map(([t,k,f])=>`<div class="rk"><h3 style="font-size:15px">${t}</h3><ol>${deps.filter(d=>d[k]!=null).sort((a,b)=>b[k]-a[k]).slice(0,5).map(d=>`<li><button data-id="${Number(d.id)}"><span>${esc(d.nome)}</span><span>${f(d[k])}</span></button></li>`).join("")}</ol></div>`).join("");
+document.getElementById("rk").addEventListener("click",e=>{const b=e.target.closest("button");if(b){pick(byId.get(Number(b.dataset.id)));document.getElementById("stage").scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"})}});
+
+renderList();draw();
+if(!reduce){const timer=setInterval(()=>{tick++;draw()},350)}
+pick([...deps].sort((a,b)=>a.nome.localeCompare(b.nome))[0]);
+}
+</script>
+</body>
+</html>

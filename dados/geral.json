@@ -1,0 +1,722 @@
+{
+ "gerado_em": "2026-12-02",
+ "votacao": {
+  "id": "2655570-39",
+  "uri": "https://dadosabertos.camara.leg.br/api/v2/votacoes/2655570-39",
+  "dataHoraRegistro": "2026-11-23T22:33:44",
+  "orgao": "PLEN",
+  "descricao": "Aprovado o Projeto de Lei Complementar nº 299, de 2026, ressalvados os destaques. Sim: 353; Não: 128; Abstenção: 5; Total: 486.",
+  "aprovacao": 1,
+  "proposicao": {
+   "id": 2655570,
+   "sigla": "PLP 299/2026",
+   "apelido": "ajuste fiscal",
+   "ementa": "Altera a Lei Complementar nº 200, de 30 de agosto de 2023, a Lei Complementar nº 176, de 29 de dezembro de 2020, a Lei Complementar nº 235, de 27 de agosto de 2026, a Lei Complementar nº 224, de 26 de dezembro de 2025, a Lei nº 11.540, de 12 de novembro de 2007, e a Lei nº 9.796, de 5 de maio de 1999, para conferir ao Poder Executivo federal novos instrumentos de gestão, com vistas a garantir a estabilidade macroeconômica do País e criar as condições adequadas ao desenvolvimento socioeconômico; e dá outras providências.",
+   "apresentacao": "2026-11-19T13:11",
+   "origem": "Senado Federal",
+   "situacao": "Transformado em Norma Jurídica (Lei Complementar nº 239, de 24/11/2026), segundo statusProposicao da API",
+   "relator": "Mauro Benevides Filho (UNIÃO-CE)",
+   "link": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2655570",
+   "api": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2655570",
+   "inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3199234"
+  },
+  "placar": {
+   "sim": 353,
+   "nao": 128,
+   "abstencao": 5,
+   "obstrucao": 10,
+   "art17": 1,
+   "total": 486,
+   "quorum": 487
+  },
+  "sessao": "Sessão Deliberativa Extraordinária nº 184, 23/11/2026 (16h00 a 00h35 de 24/11); votação das 22h02 às 22h33",
+  "votos_sp": [
+   {
+    "id": 221328,
+    "nome": "Adilson Barroso",
+    "partido": "PL",
+    "voto": "Não"
+   },
+   {
+    "id": 204528,
+    "nome": "Adriana Ventura",
+    "partido": "NOVO",
+    "voto": "Não"
+   },
+   {
+    "id": 204501,
+    "nome": "Alencar Santana",
+    "partido": "PT",
+    "voto": "Sim"
+   },
+   {
+    "id": 178972,
+    "nome": "Alex Manente",
+    "partido": "CIDADANIA",
+    "voto": "Sim"
+   },
+   {
+    "id": 160545,
+    "nome": "Alexandre Leite",
+    "partido": "UNIÃO",
+    "voto": "Sim"
+   },
+   {
+    "id": 221148,
+    "nome": "Alfredinho",
+    "partido": "PT",
+    "voto": "Sim"
+   },
+   {
+    "id": 220638,
+    "nome": "Antonio Carlos Rodrigues",
+    "partido": "PODE",
+    "voto": "Sim"
+   },
+   {
+    "id": 73433,
+    "nome": "Arlindo Chinaglia",
+    "partido": "PT",
+    "voto": "Sim"
+   },
+   {
+    "id": 141391,
+    "nome": "Arnaldo Jardim",
+    "partido": "CIDADANIA",
+    "voto": "Sim"
+   },
+   {
+    "id": 178975,
+    "nome": "Baleia Rossi",
+    "partido": "MDB",
+    "voto": "Sim"
+   },
+   {
+    "id": 220635,
+    "nome": "Bruno Ganem",
+    "partido": "PODE",
+    "voto": "Sim"
+   },
+   {
+    "id": 178829,
+    "nome": "Capitão Augusto",
+    "partido": "PL",
+    "voto": "Não"
+   },
+   {
+    "id": 74262,
+    "nome": "Carlos Sampaio",
+    "partido": "PSD",
+    "voto": "Sim"
+   },
+   {
+    "id": 141398,
+    "nome": "Carlos Zarattini",
+    "partido": "PT",
+    "voto": "Sim"
+   },
+   {
+    "id": 73441,
+    "nome": "Celso Russomanno",
+    "partido": "REPUBLICANOS",
+    "voto": "Sim"
+   },
+   {
+    "id": 204504,
+    "nome": "Cezinha de Madureira",
+    "partido": "PL",
+    "voto": "Sim"
+   },
+   {
+    "id": 204511,
+    "nome": "David Soares",
+    "partido": "PODE",
+    "voto": "Sim"
+   },
+   {
+    "id": 220642,
+    "nome": "Delegado Bruno Lima",
+    "partido": "PODE",
+    "voto": "Não"
+   },
+   {
+    "id": 220652,
+    "nome": "Delegado Palumbo",
+    "partido": "PODE",
+    "voto": "Não"
+   },
+   {
+    "id": 220654,
+    "nome": "Delegado Paulo Bilynskyj",
+    "partido": "PL",
+    "voto": "Não"
+   },
+   {
+    "id": 220649,
+    "nome": "Delegado da Cunha",
+    "partido": "UNIÃO",
+    "voto": "Sim"
+   },
+   {
+    "id": 220645,
+    "nome": "Erika Hilton",
+    "partido": "PSOL",
+    "voto": "Abstenção"
+   },
+   {
+    "id": 66828,
+    "nome": "Fausto Pinato",
+    "partido": "UNIÃO",
+    "voto": "Sim"
+   },
+   {
+    "id": 220646,
+    "nome": "Felipe Becari",
+    "partido": "PODE",
+    "voto": "Sim"
+   },
+   {
+    "id": 220653,
+    "nome": "Fábio Teruel",
+    "partido": "MDB",
+    "voto": "Sim"
+   },
+   {
+    "id": 74270,
+    "nome": "Gilberto Nascimento",
+    "partido": "PODE",
+    "voto": "Não"
+   },
+   {
+    "id": 204531,
+    "nome": "Guilherme Derrite",
+    "partido": "PP",
+    "voto": "Não"
+   },
+   {
+    "id": 74273,
+    "nome": "Jefferson Campos",
+    "partido": "PL",
+    "voto": "Não"
+   },
+   {
+    "id": 141456,
+    "nome": "Jilmar Tatto",
+    "partido": "PT",
+    "voto": "Sim"
+   },
+   {
+    "id": 160548,
+    "nome": "Jonas Donizette",
+    "partido": "PSB",
+    "voto": "Sim"
+   },
+   {
+    "id": 230957,
+    "nome": "João Cury",
+    "partido": "MDB",
+    "voto": "Sim"
+   },
+   {
+    "id": 220640,
+    "nome": "Juliana Cardoso",
+    "partido": "PT",
+    "voto": "Sim"
+   },
+   {
+    "id": 162067,
+    "nome": "Kiko Celeguim",
+    "partido": "PT",
+    "voto": "não votou"
+   },
+   {
+    "id": 204536,
+    "nome": "Kim Kataguiri",
+    "partido": "MISSÃO",
+    "voto": "Não"
+   },
+   {
+    "id": 204485,
+    "nome": "Luiz Carlos Motta",
+    "partido": "PL",
+    "voto": "Não"
+   },
+   {
+    "id": 204526,
+    "nome": "Luiz Philippe de Orleans e Bragança",
+    "partido": "PL",
+    "voto": "não votou"
+   },
+   {
+    "id": 74784,
+    "nome": "Luiza Erundina",
+    "partido": "PSOL",
+    "voto": "Obstrução"
+   },
+   {
+    "id": 220648,
+    "nome": "Marangoni",
+    "partido": "PODE",
+    "voto": "Sim"
+   },
+   {
+    "id": 178983,
+    "nome": "Marcio Alvino",
+    "partido": "PL",
+    "voto": "Não"
+   },
+   {
+    "id": 204506,
+    "nome": "Marcos Pereira",
+    "partido": "REPUBLICANOS",
+    "voto": "Sim"
+   },
+   {
+    "id": 204540,
+    "nome": "Maria Rosas",
+    "partido": "REPUBLICANOS",
+    "voto": "Sim"
+   },
+   {
+    "id": 220637,
+    "nome": "Marina Silva",
+    "partido": "REDE",
+    "voto": "Sim"
+   },
+   {
+    "id": 220655,
+    "nome": "Mario Frias",
+    "partido": "PL",
+    "voto": "Não"
+   },
+   {
+    "id": 220647,
+    "nome": "Mauricio Neves",
+    "partido": "PP",
+    "voto": "Sim"
+   },
+   {
+    "id": 178985,
+    "nome": "Miguel Lombardi",
+    "partido": "PL",
+    "voto": "Não"
+   },
+   {
+    "id": 154178,
+    "nome": "Milton Vieira",
+    "partido": "REPUBLICANOS",
+    "voto": "Sim"
+   },
+   {
+    "id": 160561,
+    "nome": "Missionário José Olimpio",
+    "partido": "PL",
+    "voto": "Não"
+   },
+   {
+    "id": 178986,
+    "nome": "Nilto Tatto",
+    "partido": "PT",
+    "voto": "Sim"
+   },
+   {
+    "id": 178987,
+    "nome": "Orlando Silva",
+    "partido": "PCdoB",
+    "voto": "não votou"
+   },
+   {
+    "id": 141518,
+    "nome": "Paulinho da Força",
+    "partido": "SOLIDARIEDADE",
+    "voto": "não votou"
+   },
+   {
+    "id": 220650,
+    "nome": "Paulo Alexandre Barbosa",
+    "partido": "PSD",
+    "voto": "Sim"
+   },
+   {
+    "id": 160558,
+    "nome": "Paulo Freire Costa",
+    "partido": "PL",
+    "voto": "Não"
+   },
+   {
+    "id": 141488,
+    "nome": "Paulo Teixeira",
+    "partido": "PT",
+    "voto": "Sim"
+   },
+   {
+    "id": 160601,
+    "nome": "Pr. Marco Feliciano",
+    "partido": "PL",
+    "voto": "Não"
+   },
+   {
+    "id": 221338,
+    "nome": "Professora Luciene Cavalcante",
+    "partido": "PSOL",
+    "voto": "Abstenção"
+   },
+   {
+    "id": 178989,
+    "nome": "Renata Abreu",
+    "partido": "PODE",
+    "voto": "Sim"
+   },
+   {
+    "id": 175765,
+    "nome": "Ribamar Silva",
+    "partido": "PODE",
+    "voto": "Sim"
+   },
+   {
+    "id": 220633,
+    "nome": "Ricardo Salles",
+    "partido": "NOVO",
+    "voto": "Não"
+   },
+   {
+    "id": 220641,
+    "nome": "Rodrigo Gambale",
+    "partido": "PODE",
+    "voto": "Sim"
+   },
+   {
+    "id": 204525,
+    "nome": "Rosana Valle",
+    "partido": "PL",
+    "voto": "Não"
+   },
+   {
+    "id": 220644,
+    "nome": "Rosangela Moro",
+    "partido": "PL",
+    "voto": "Não"
+   },
+   {
+    "id": 73604,
+    "nome": "Rui Falcão",
+    "partido": "PT",
+    "voto": "Sim"
+   },
+   {
+    "id": 226837,
+    "nome": "Saulo Pedroso",
+    "partido": "PSD",
+    "voto": "Sim"
+   },
+   {
+    "id": 220651,
+    "nome": "Simone Marquetto",
+    "partido": "PP",
+    "voto": "Sim"
+   },
+   {
+    "id": 204535,
+    "nome": "Sâmia Bomfim",
+    "partido": "PSOL",
+    "voto": "Obstrução"
+   },
+   {
+    "id": 220643,
+    "nome": "Sônia Guajajara",
+    "partido": "PSOL",
+    "voto": "Obstrução"
+   },
+   {
+    "id": 204534,
+    "nome": "Tabata Amaral",
+    "partido": "PSB",
+    "voto": "Sim"
+   },
+   {
+    "id": 160976,
+    "nome": "Tiririca",
+    "partido": "PSD",
+    "voto": "Sim"
+   },
+   {
+    "id": 141555,
+    "nome": "Vinicius Carvalho",
+    "partido": "PL",
+    "voto": "Sim"
+   },
+   {
+    "id": 178992,
+    "nome": "Vitor Lippi",
+    "partido": "PSD",
+    "voto": "Sim"
+   }
+  ],
+  "contagem_sp": {
+   "Sim": 41,
+   "Não": 20,
+   "Abstenção": 2,
+   "Obstrução": 3,
+   "não votou": 4
+  },
+  "fontes": [
+   {
+    "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?idOrgao=180&dataInicio=2026-11-23&dataFim=2026-12-02&ordem=DESC&ordenarPor=dataHoraRegistro&itens=100",
+    "lido_em": "2026-12-02",
+    "uso": "lista de 34 votações do Plenário na janela"
+   },
+   {
+    "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes/2655570-39",
+    "lido_em": "2026-12-02",
+    "uso": "descrição, data, aprovação, placar"
+   },
+   {
+    "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2655570",
+    "lido_em": "2026-12-02",
+    "uso": "ementa e situação"
+   },
+   {
+    "url": "https://www.camara.leg.br/internet/votacao/mostraVotacao.asp?ideVotacao=14015",
+    "lido_em": "2026-12-02",
+    "uso": "voto nominal de cada deputado de SP (página oficial de resultado, ligada pela ficha de tramitação)"
+   },
+   {
+    "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes/2655570-39/votos",
+    "lido_em": "2026-12-02",
+    "uso": "conferência parcial: o WebFetch só trouxe 174 das 486 linhas; os 30 votos de SP visíveis batem com a página oficial"
+   },
+   {
+    "url": "https://www.camara.leg.br/noticias/1322152-camara-aprova-ajuste-fiscal-sem-alteracoes-projeto-segue-para-sancao-presidencial",
+    "lido_em": "2026-12-02",
+    "uso": "confirmação na imprensa (Agência Câmara, 24/11/2026 00:46)"
+   }
+  ],
+  "obs": "'não votou' = id de SP ausente da lista de votantes da página oficial (Orlando Silva, Paulinho da Força, Kiko Celeguim, Luiz Philippe de Orleans e Bragança). A página não diz o motivo (ausência, licença etc.). Votos de 'Obstrução' não entram no placar de 486. Art. 17 = presidente da sessão."
+ },
+ "noticias_gerais": [
+  {
+   "data": "2026-11-23T22:41",
+   "veiculo": "Agência Câmara de Notícias",
+   "titulo": "Câmara aprova texto-base do projeto de ajuste fiscal; acompanhe",
+   "resumo": "Segundo a Agência Câmara, os deputados aprovaram por 353 a 128, com 5 abstenções, o texto-base do PLP 299/26, vindo do Senado, que permite ao Executivo limitar despesas para cumprir metas de superávit a partir de 2027.",
+   "url": "https://www.camara.leg.br/noticias/1322146-camara-aprova-texto-base-do-projeto-de-ajuste-fiscal-acompanhe",
+   "lido_em": "2026-12-02"
+  },
+  {
+   "data": "2026-11-24T00:46",
+   "veiculo": "Agência Câmara de Notícias",
+   "titulo": "Câmara aprova ajuste fiscal sem alterações; projeto segue para sanção presidencial",
+   "resumo": "Segundo a Agência Câmara, o Plenário concluiu a votação do PLP 299/26 sem mudanças no texto do Senado, que limita o crescimento real da despesa a 2%, reduz incentivos fiscais em 20% e traz regras sobre supersalários.",
+   "url": "https://www.camara.leg.br/noticias/1322152-camara-aprova-ajuste-fiscal-sem-alteracoes-projeto-segue-para-sancao-presidencial",
+   "lido_em": "2026-12-02"
+  },
+  {
+   "data": "2026-11-24T09:04",
+   "veiculo": "Agência Câmara de Notícias",
+   "titulo": "Câmara pode votar projetos sobre saúde da população negra, educação e proteção às mulheres",
+   "resumo": "Segundo a Agência Câmara, a pauta de terça-feira (24) incluía propostas sobre saúde da população negra, combate ao racismo nas escolas e proteção de mulheres, entre elas um projeto da deputada Erika Hilton (PSOL-SP).",
+   "url": "https://www.camara.leg.br/noticias/1322208-camara-pode-votar-projetos-sobre-saude-da-populacao-negra-educacao-e-protecao-as-mulheres",
+   "lido_em": "2026-12-02"
+  },
+  {
+   "data": "2026-11-24T18:58",
+   "veiculo": "Agência Câmara de Notícias",
+   "titulo": "Lei do ajuste fiscal é sancionada sem vetos e já está em vigor",
+   "resumo": "Segundo a Agência Câmara, o presidente Lula sancionou sem vetos o PLP 299/26, que virou a Lei Complementar 239/26, publicada em edição extra do Diário Oficial no mesmo dia.",
+   "url": "https://www.camara.leg.br/noticias/1322586-lei-do-ajuste-fiscal-e-sancionada-sem-vetos-e-ja-esta-em-vigor",
+   "lido_em": "2026-12-02"
+  },
+  {
+   "data": "2026-11-25T19:11",
+   "veiculo": "Agência Câmara de Notícias",
+   "titulo": "Câmara aprova marco regulatório da educação em tempo integral",
+   "resumo": "Segundo a Agência Câmara, o Plenário aprovou o PL 479/15, que fixa jornada mínima de sete horas diárias para a educação em tempo integral e define financiamento e obrigações dos entes; o texto segue para o Senado.",
+   "url": "https://www.camara.leg.br/noticias/1322878-camara-aprova-marco-regulatorio-da-educacao-em-tempo-integral",
+   "lido_em": "2026-12-02"
+  },
+  {
+   "data": "2026-11-26T09:26",
+   "veiculo": "Agência Câmara de Notícias",
+   "titulo": "Câmara pode votar seis propostas nesta quinta-feira",
+   "resumo": "Segundo a Agência Câmara, a sessão de quinta-feira (26) tinha seis itens, incluindo efeitos da crise climática na saúde da população negra (projeto de Erika Hilton, PSOL-SP) e dois acordos de cooperação com a Guiana.",
+   "url": "https://www.camara.leg.br/noticias/1323169-camara-pode-votar-seis-propostas-nesta-quinta-feira",
+   "lido_em": "2026-12-02"
+  },
+  {
+   "data": "2026-11-26T12:00",
+   "veiculo": "Agência Câmara de Notícias",
+   "titulo": "Deputados aprovam acordo de cooperação jurídica na área penal entre Brasil e Guiana",
+   "resumo": "Segundo a Agência Câmara, a Câmara aprovou o PDL 366/25, que ratifica o tratado de 2022 de cooperação penal entre Brasil e Guiana, e a matéria vai ao Senado.",
+   "url": "https://www.camara.leg.br/noticias/1323264-deputados-aprovam-acordo-de-cooperacao-juridica-na-area-penal-entre-brasil-e-guiana",
+   "lido_em": "2026-12-02"
+  },
+  {
+   "data": "2026-12-01T17:13",
+   "veiculo": "Agência Câmara de Notícias",
+   "titulo": "Motta elogia escolha de Alckmin para o futuro Ministério da Segurança Pública",
+   "resumo": "Segundo a Agência Câmara, o presidente da Câmara, Hugo Motta, elogiou a escolha do vice-presidente Geraldo Alckmin para comandar o futuro Ministério da Segurança Pública.",
+   "url": "https://www.camara.leg.br/noticias/1324724-motta-elogia-escolha-de-alckmin-para-o-futuro-ministerio-da-seguranca-publica",
+   "lido_em": "2026-12-02"
+  },
+  {
+   "data": "2026-12-01T17:35",
+   "veiculo": "Agência Câmara de Notícias",
+   "titulo": "PEC da Segurança Pública será promulgada nesta quinta-feira",
+   "resumo": "Segundo a Agência Câmara, a PEC 18/25 da Segurança Pública será promulgada na quinta-feira (3), às 10h, em sessão do Congresso, depois de aprovada pela Câmara em março e pelo Senado em novembro.",
+   "url": "https://www.camara.leg.br/noticias/1324739-pec-da-seguranca-publica-sera-promulgada-nesta-quinta-feira",
+   "lido_em": "2026-12-02"
+  }
+ ],
+ "fichas": [
+  {
+   "id": 160561,
+   "nome": "Missionário José Olimpio",
+   "fonte_url": "https://www.camara.leg.br/deputados/160561?ano=2026",
+   "lido_em": "2026-12-02",
+   "pagina_atualizada_em": "02/10/2026",
+   "plenP": 68,
+   "plenAJ": 0,
+   "plenANJ": 1,
+   "comP": 21,
+   "comAJ": 0,
+   "comANJ": 7,
+   "autoria": 25,
+   "relatadas": 1,
+   "votacoes": 125,
+   "discursos": 4,
+   "cota": 340585.43,
+   "cotaPct": 71.63,
+   "verba": 834237.47,
+   "verbaPct": 75.28,
+   "gabTotal": 14,
+   "gabAtivos": 14,
+   "moradia": "imóvel funcional desde 16/01/2026; não recebe auxílio-moradia",
+   "viagens": 0,
+   "sit": "efetivado em exercício 2023 - 2027",
+   "obs": "A URL sem parâmetro (/deputados/160561) falhou de novo (erro do site); a versão com ?ano=2026 abriu, mas diz 'atualizado em 02/10/2026', então os números podem estar defasados. API /deputados/160561 (lida em 2026-12-02) confirma: ultimoStatus.situacao 'Exercício', condicaoEleitoral 'Efetivado', PL-SP, data 2025-12-18."
+  },
+  {
+   "id": 220653,
+   "nome": "Fábio Teruel",
+   "fonte_url": "https://www.camara.leg.br/deputados/220653?ano=2026",
+   "lido_em": "2026-12-02",
+   "pagina_atualizada_em": "26/10/2026",
+   "plenP": 72,
+   "plenAJ": 0,
+   "plenANJ": 0,
+   "comP": 64,
+   "comAJ": 2,
+   "comANJ": 2,
+   "autoria": 16,
+   "relatadas": 0,
+   "votacoes": 128,
+   "discursos": 0,
+   "cota": 234896.91,
+   "cotaPct": 49.4,
+   "verba": 934649.04,
+   "verbaPct": 84.34,
+   "gabTotal": 12,
+   "gabAtivos": 12,
+   "moradia": "não faz uso de imóvel funcional; auxílio-moradia: 'Recebeu R$ 38.277'",
+   "viagens": 0,
+   "sit": "titular em exercício 2023 - 2027",
+   "obs": "A versão sem parâmetro (/deputados/220653) não tem seção de Cota parlamentar e mostra só a tabela mensal da verba (jan-jul, sem total), além de 69 presenças e auxílio 'Recebeu R$ 34.024,00' — por isso saía 'não informado'. A versão ?ano=2026 (atualizada em 26/10/2026) traz cota: Gasto R$ 234.896,91 (49,4%), Não utilizado R$ 240.597,43 (50,6%); verba: Gasto R$ 934.649,04 (84,34%), Não utilizado R$ 173.543,49 (15,66%). Os meses da cota (jan-out) somam exatamente R$ 234.896,91."
+  },
+  {
+   "id": 204504,
+   "nome": "Cezinha de Madureira",
+   "fonte_url": "https://www.camara.leg.br/deputados/204504?ano=2026",
+   "lido_em": "2026-12-02",
+   "pagina_atualizada_em": "02/12/2026",
+   "plenP": 82,
+   "plenAJ": 0,
+   "plenANJ": 4,
+   "comP": 59,
+   "comAJ": 12,
+   "comANJ": 0,
+   "autoria": 116,
+   "relatadas": 22,
+   "votacoes": 137,
+   "discursos": 0,
+   "cota": 480515.73,
+   "cotaPct": 83.87,
+   "verba": 1100546.67,
+   "verbaPct": 99.31,
+   "gabTotal": 32,
+   "gabAtivos": 21,
+   "moradia": "imóvel funcional desde 07/02/2019; não recebe auxílio-moradia",
+   "viagens": 0,
+   "sit": "titular em exercício 2023 - 2027",
+   "cota_verificacao": {
+    "pagina_antiga": {
+     "url": "https://www.camara.leg.br/deputados/204504",
+     "atualizada_em": "17/09/2026",
+     "texto": "Cota parlamentar > Percentual gasto: tabela 'Cota Partamentar | Total (R$) | Percentual' com 'Gasto 1.323.998,24 | 100%' e 'Não utilizado 0,00 | 0%'; meses JAN-SET com percentuais absurdos (229,5%, -1711,9%, -151,8% ...).",
+     "meses": {
+      "JAN": 98315.16,
+      "FEV": 216398.83,
+      "MAR": 273733.85,
+      "ABR": 283803.28,
+      "MAI": 193413.18,
+      "JUN": 95597.16,
+      "JUL": 76232.5,
+      "AGO": 84064.68,
+      "SET": 2439.6
+     }
+    },
+    "pagina_atual": {
+     "url": "https://www.camara.leg.br/deputados/204504?ano=2026",
+     "atualizada_em": "02/12/2026",
+     "texto": "Gasto R$ 480.515,73 (83.87%); Não utilizado R$ 92.433,53 (16.13%); período JAN-DEZ 2026",
+     "meses": {
+      "JAN": 24578.79,
+      "FEV": 54633.97,
+      "MAR": 72593.51,
+      "ABR": 75800.04,
+      "MAI": 51284.36,
+      "JUN": 32119.29,
+      "JUL": 28416.55,
+      "AGO": 51171.05,
+      "SET": 24777.5,
+      "OUT": 59799.44,
+      "NOV": 5028.7,
+      "DEZ": 312.53
+     }
+    },
+    "api": {
+     "abril": {
+      "url": "https://dadosabertos.camara.leg.br/api/v2/deputados/204504/despesas?ano=2026&mes=4&itens=100",
+      "linhas": 32,
+      "paginas": 1,
+      "soma_valorDocumento": 76120.7
+     },
+     "outubro": {
+      "url": "https://dadosabertos.camara.leg.br/api/v2/deputados/204504/despesas?ano=2026&mes=10&itens=100",
+      "linhas": 18,
+      "paginas": 1,
+      "soma_valorDocumento": 62873.77,
+      "soma_valorLiquido": -57541.74
+     },
+     "novembro": {
+      "url": "https://dadosabertos.camara.leg.br/api/v2/deputados/204504/despesas?ano=2026&mes=11&itens=100",
+      "linhas": 14,
+      "paginas": 1,
+      "soma_valorDocumento": 4757.99,
+      "soma_valorLiquido": -4700.77
+     },
+     "nota": "Na API de 2026 quase todo valorLiquido vem com sinal negativo (também visto para Fábio Teruel, mes=10). A soma dos valores absolutos de valorLiquido em outubro (R$ 59.799,44) bate exatamente com o mês OUT da página atual. Abril na API (~R$ 76 mil em documentos) é incompatível com os R$ 283.803,28 da página antiga e compatível com os R$ 75.800,04 da atual."
+    },
+    "conclusao": "erro da página",
+    "razoes": "A versão antiga (dados de 17/09/2026) mostrava R$ 1.323.998,24 a 100% com percentuais mensais negativos e acima de 1.000%, o que indica cálculo quebrado. A versão atual (02/12/2026) mostra R$ 480.515,73 (83,87%), seus meses somam exatamente esse total, outubro bate com a API, e o valor fica abaixo do teto anual de SP (R$ 514.047,96; 93,5% dele). Observação: Gasto + Não utilizado da página atual = R$ 572.949,26, acima de 12 x o teto mensal; a página não explica a diferença."
+   },
+   "obs": "Usar os números da versão ?ano=2026 (atualizada em 02/12/2026). O valor de 1,32 mi deve ser descartado."
+  }
+ ],
+ "teto_cota_sp": {
+  "mensal": 42837.33,
+  "anual": 514047.96,
+  "fonte_url": "https://www2.camara.leg.br/legin/int/atomes/2009/atodamesa-43-21-maio-2009-588364-normaatualizada-cd-mesa.html",
+  "lido_em": "2026-12-02",
+  "obs": "Anexo do Ato da Mesa nº 43/2009, com redação dada pelo Ato da Mesa nº 270, de 19/1/2023, em vigor desde 1/2/2023: SP = R$ 42.837,33 por mês. Anual = 12 x mensal (cálculo nosso). A página de transparência (camara.leg.br/transparencia/gastos-parlamentares) não mostrou os valores por UF; ela dá a verba de gabinete de R$ 165.806,07 por mês."
+ }
+}

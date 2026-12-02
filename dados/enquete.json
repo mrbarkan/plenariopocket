@@ -1,0 +1,17 @@
+{
+  "padrao_enquete": "https://www.camara.leg.br/enquetes/{idProposicao} (results: /enquetes/{idProposicao}/resultados; iframe: /enquetes/embed/{idProposicao}). idProposicao is the same id used by dadosabertos /api/v2/proposicoes/{id} and by /propostas-legislativas/{id}. The page title reads 'Enquete do {SIGLA} {numero}/{ano}' and links back to proposicoesWeb/fichadetramitacao?idProposicao={id}.",
+  "exemplos": [
+    {"idProposicao": 2659020, "sigla": "PL 5945/2026", "url_enquete": "https://www.camara.leg.br/enquetes/2659020", "verificado": true},
+    {"idProposicao": 2196833, "sigla": "PEC 45/2019", "url_enquete": "https://www.camara.leg.br/enquetes/2196833", "verificado": true},
+    {"idProposicao": 2430143, "sigla": "PLP 68/2024", "url_enquete": "https://www.camara.leg.br/enquetes/2430143", "verificado": true},
+    {"idProposicao": 2125925, "sigla": "PRC 217/2017", "url_enquete": "https://www.camara.leg.br/enquetes/2125925", "verificado": true},
+    {"idProposicao": 419390, "sigla": "PDC 1283/2008", "url_enquete": "https://www.camara.leg.br/enquetes/419390", "verificado": true},
+    {"idProposicao": 2504389, "sigla": "CAC 45/2025", "url_enquete": "https://www.camara.leg.br/enquetes/2504389/resultados", "verificado": true},
+    {"idProposicao": 2660944, "sigla": "REQ 75/2026 CFT", "url_enquete": "https://www.camara.leg.br/enquetes/2660944", "verificado": true}
+  ],
+  "sem_enquete_comportamento": "No case of a real proposição without an enquete was found: every id tested, including a PL filed 23/11/2026 and a REQ from 2026, returns an enquete page with 5 options (Concordo totalmente ... Discordo totalmente) and a Votar button. Closed polls stay up and show 'Enquete encerrada em DD/MM/AAAA' (e.g. PEC 45/2019 closed 20/03/2024; PLP 68/2024 closed 07/07/2025; PDC 1283/2008 closed 09/04/2010). A nonexistent id (/enquetes/1) gave a server error when fetched. Every page carries a hidden modal 'Ocorreu um erro e sua operação não pode ser concluída'; that is a template, not a sign that the poll is missing.",
+  "todos_tem": true,
+  "api_campo": null,
+  "edemocracia": "No reliable per-bill pattern. edemocracia.camara.leg.br now redirects (302) to https://www.camara.leg.br/participe. The Câmara says the portal is being restructured and its services are suspended. Wikilegis had only 9 proposals in 2016-2022 and has no per-bill link. Live participation now runs as 'Debates interativos', which are tied to committee events (https://www.camara.leg.br/evento-legislativo/{idEvento}), not to the bill id. Do not link e-Democracia per bill.",
+  "obs": "The bill page /propostas-legislativas/{id} embeds /enquetes/embed/{id}, so the enquete appears to be created automatically for every proposição of every type (PL, PLP, PEC, PDC, PRC, REQ, CAC). The old FAQ (selected themes, at most 10 at a time, 60 days) is out of date. dadosabertos /proposicoes/{id} has no field about enquetes or participation. To know whether voting is open, scrape the enquete page for 'Enquete encerrada em'; the API gives no open or closed status. Vote counts: /enquetes/{id}/resultados."
+}

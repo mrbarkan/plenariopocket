@@ -1,0 +1,112 @@
+rules_version = '2';
+
+// Plenário de bolso: o único dado gravado por visitantes são reações (emoji)
+// a itens públicos. Ninguém faz login; cada navegador recebe um id anônimo
+// do Firebase Auth, usado só para "uma reação por item" e limite de ritmo.
+//
+// Coleções:
+//   counts/{item}                 contagem pública por emoji (leitura livre)
+//   counts/{item}/votes/{uid}     a reação de um visitante (só ele lê)
+//   pace/{uid}                    último instante em que o visitante reagiu
+//
+// Toda reação é um lote (batch) que grava, juntos: o voto, a contagem e o
+// pace. As regras conferem os três com getAfter/existsAfter, então ninguém
+// consegue mexer na contagem sem um voto válido, nem votar duas vezes.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function emojis() { return ['joinha', 'coracao', 'olhos', 'deslike', 'fogo', 'sono']; }
+    // Ids dos itens do feed: p2660962, n162067-2026-12-01-80, d…, v…, g…-nov
+    function validItem(item) { return item.matches('^[pndvg][0-9]{1,9}(-[0-9a-z]{1,10}){0,4}$'); }
+    function anon() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'anonymous';
+    }
+    function me(uid) { return anon() && request.auth.uid == uid; }
+    function votePath(item) {
+      return /databases/$(database)/documents/counts/$(item)/votes/$(request.auth.uid);
+    }
+    function pacePath() { return /databases/$(database)/documents/pace/$(request.auth.uid); }
+
+    // O pace precisa ser atualizado no mesmo lote, para agora.
+    function paceTouched() {
+      return existsAfter(pacePath())
+        && getAfter(pacePath()).data.at == request.time;
+    }
+
+    // Contagens: leitura pública; escrita só junto com um voto no mesmo lote.
+    match /counts/{item} {
+      allow get: if validItem(item);
+      allow list: if request.query.limit <= 500;
+
+      function zeros() {
+        return { 'joinha': 0, 'coracao': 0, 'olhos': 0, 'deslike': 0, 'fogo': 0, 'sono': 0 };
+      }
+      // +1 no emoji do voto que está sendo criado agora.
+      function addingVote() {
+        return !exists(votePath(item)) && existsAfter(votePath(item));
+      }
+      // -1 no emoji do voto que está sendo apagado agora.
+      function removingVote() {
+        return exists(votePath(item)) && !existsAfter(votePath(item));
+      }
+
+      function newE() { return getAfter(votePath(item)).data.e; }
+      function oldE() { return get(votePath(item)).data.e; }
+      function shape() {
+        return request.resource.data.keys().hasOnly(emojis())
+          && request.resource.data.size() == 6;
+      }
+
+      allow create: if anon() && validItem(item) && addingVote() && paceTouched() && shape()
+        && request.resource.data.diff(zeros()).affectedKeys().hasOnly([newE()])
+        && request.resource.data[newE()] == 1;
+
+      allow update: if anon() && validItem(item) && paceTouched() && shape()
+        && (
+          (addingVote()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([newE()])
+            && request.resource.data[newE()] == resource.data[newE()] + 1)
+          ||
+          (removingVote()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([oldE()])
+            && request.resource.data[oldE()] == resource.data[oldE()] - 1
+            && request.resource.data[oldE()] >= 0)
+        );
+
+      allow delete: if false;
+
+      // O voto de cada visitante. Sem update: trocar de emoji = apagar e votar de novo.
+      match /votes/{uid} {
+        allow get: if me(uid) && validItem(item);
+        allow list: if false;
+        allow create: if me(uid) && validItem(item) && paceTouched()
+          && request.resource.data.keys().hasOnly(['e', 'at'])
+          && request.resource.data.size() == 2
+          && request.resource.data.e in emojis()
+          && request.resource.data.at == request.time;
+        allow delete: if me(uid) && paceTouched();
+        allow update: if false;
+      }
+    }
+
+    // Limite de ritmo: no máximo uma ação a cada 3 segundos por visitante.
+    match /pace/{uid} {
+      allow get: if me(uid);
+      allow create: if me(uid)
+        && request.resource.data.keys().hasOnly(['at'])
+        && request.resource.data.at == request.time;
+      allow update: if me(uid)
+        && request.resource.data.keys().hasOnly(['at'])
+        && request.resource.data.at == request.time
+        && request.time > resource.data.at + duration.value(3, 's');
+      allow delete, list: if false;
+    }
+
+    // Todo o resto fechado.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
