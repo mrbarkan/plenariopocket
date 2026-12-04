@@ -8,13 +8,13 @@
 <style>
 /* VOICE: jogo de gestão em pixel art, com números sérios e sempre com fonte e data.
    IDEA: o painel do plenário virou um jogo de bolso; cada mesa é um deputado.
-   COLOUR and TYPE: noite azul-petróleo, carpete verde da Câmara, madeira, dourado; Silkscreen nos títulos, Pixelify Sans no texto.
+   COLOUR and TYPE: noite azul-petróleo, carpete verde da Câmara, madeira, dourado; Pixelify Sans nos títulos, Old Standard TT no texto, Courier Prime em números e etiquetas.
    LAYOUT: cena e ficha no topo, feed bem-te-vi ao lado do placar, conquistas e mapa embaixo. */
 :root{color-scheme:dark;--bg:#0f1f27;--panel:#17323d;--panel2:#1f4150;--ink:#f4efe2;--mute:#a9c1c7;--gold:#ffcc4d;--red:#ff6b6b;--green:#5fd38d;--line:#0a151a;--blue:#7fb2ff}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Pixelify Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Silkscreen,"Pixelify Sans",monospace;font-weight:700;line-height:1.1;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Old Standard TT",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Pixelify Sans",monospace;font-weight:700;line-height:1.1;margin:0}
 h1{font-size:clamp(24px,4vw,38px)}
 h2{font-size:20px}
 h3{font-size:15px}
@@ -26,12 +26,12 @@ header.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-
 .brand canvas{width:120px;height:50px;flex:none}
 .sub{color:var(--mute);margin:4px 0 0;max-width:62ch}
 .hud{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font-family:Silkscreen,monospace;font-size:12px;background:var(--panel);border:3px solid var(--line);box-shadow:inset 0 -3px 0 #0003;padding:6px 10px;white-space:nowrap}
+.chip{font-family:"Courier Prime",monospace;font-weight:700;font-size:12px;background:var(--panel);border:3px solid var(--line);box-shadow:inset 0 -3px 0 #0003;padding:6px 10px;white-space:nowrap}
 .chip b{color:var(--gold)}
 .game{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start}
 .stage{position:relative;border:4px solid var(--line);box-shadow:0 0 0 3px #335c6b,8px 8px 0 #0006;background:#0d1d25}
 .stage canvas{display:block;width:100%;height:auto;cursor:pointer;touch-action:manipulation}
-.led{position:absolute;top:2.6%;width:19.3%;height:11%;display:flex;flex-direction:column;justify-content:center;align-items:center;font-family:Silkscreen,monospace;font-size:clamp(7px,1.15vw,13px);line-height:1.15;color:#7dff9b;text-shadow:0 0 6px #4f4;pointer-events:none;text-align:center}
+.led{position:absolute;top:2.6%;width:19.3%;height:11%;display:flex;flex-direction:column;justify-content:center;align-items:center;font-family:"Courier Prime",monospace;font-weight:700;font-size:clamp(7px,1.15vw,13px);line-height:1.15;color:#7dff9b;text-shadow:0 0 6px #4f4;pointer-events:none;text-align:center}
 .led.l{left:5.2%}.led.r{left:75.5%}
 .led .a{color:#ff7b7b;text-shadow:0 0 6px #f44}
 .led small{font-size:.75em;color:#ffd77a;text-shadow:none}
@@ -41,7 +41,7 @@ header.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-
 .head{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start}
 .portrait{width:96px;height:120px;border:3px solid var(--line);box-shadow:0 0 0 3px #3f7384;background:#0b1a20;display:block}
 .portrait.none{display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:12px;text-align:center}
-.badge{font-family:Silkscreen,monospace;font-size:11px;padding:3px 7px;border:2px solid var(--line);white-space:nowrap;display:inline-block}
+.badge{font-family:"Courier Prime",monospace;font-weight:700;font-size:11px;padding:3px 7px;border:2px solid var(--line);white-space:nowrap;display:inline-block}
 .on{background:#1f6b45;color:#dfffe9}.off{background:#7a2a2a;color:#ffe3e3}
 .who{color:var(--mute);margin:4px 0 8px;font-size:15px}
 .btn{font:inherit;font-size:15px;color:var(--ink);background:var(--panel2);border:3px solid var(--line);min-height:40px;padding:4px 12px;cursor:pointer;box-shadow:inset 0 -3px 0 #0004}
@@ -50,14 +50,14 @@ header.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-
 .btn.small{min-height:34px;font-size:14px;padding:2px 10px}
 .stat{margin:10px 0}
 .stat .l{display:flex;justify-content:space-between;gap:10px;font-size:15px}
-.stat .l span:last-child{font-family:Silkscreen,monospace;font-size:12px;white-space:nowrap;text-align:right}
+.stat .l span:last-child{font-family:"Courier Prime",monospace;font-weight:700;font-size:12px;white-space:nowrap;text-align:right}
 .meter{height:12px;background:#0b1a20;border:2px solid var(--line);margin-top:4px}
 .meter i{display:block;height:100%;background:var(--green);box-shadow:inset 0 -3px 0 #0003}
 .meter.warn i{background:var(--gold)}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
 .tile{background:var(--panel2);border:3px solid var(--line);padding:7px 10px}
 .tile small{display:block;color:var(--mute);font-size:13px}
-.tile strong{font-family:Silkscreen,monospace;font-size:17px}
+.tile strong{font-family:"Courier Prime",monospace;font-weight:700;font-size:17px}
 .crew{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
 .crew i{width:8px;height:12px;background:linear-gradient(#e9b98f 0 40%,#4a7fd6 40%);display:block}
 .crew i.x{opacity:.3}
@@ -70,7 +70,7 @@ header.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-
 .medal img{width:20px;height:20px}
 .bills{margin-top:10px;display:grid;gap:6px}
 .bill{background:#0b1a20;border:2px solid var(--line);padding:8px 10px;font-size:14px}
-.bill b{font-family:Silkscreen,monospace;font-size:12px;color:var(--gold)}
+.bill b{font-family:"Courier Prime",monospace;font-weight:700;font-size:12px;color:var(--gold)}
 .band{margin-top:28px}
 .cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
 /* feed bem-te-vi */
@@ -86,7 +86,7 @@ header.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-
 .post .meta{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;font-size:14px}
 .post .meta b{font-size:15px}
 .post .meta .src{color:var(--mute)}
-.post .kind{font-family:Silkscreen,monospace;font-size:10px;padding:1px 5px;border:2px solid var(--line);background:#0b1a20}
+.post .kind{font-family:"Courier Prime",monospace;font-weight:700;font-size:10px;padding:1px 5px;border:2px solid var(--line);background:#0b1a20}
 .post p{margin:4px 0 6px;font-size:15px;overflow-wrap:anywhere}
 .post .acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
 .react{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
@@ -97,10 +97,10 @@ header.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-
 .score{display:grid;gap:12px}
 .score ol{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
 .score li button{width:100%;display:flex;justify-content:space-between;gap:8px;font:inherit;font-size:15px;text-align:left;color:var(--ink);background:var(--panel2);border:3px solid var(--line);min-height:40px;padding:4px 10px;cursor:pointer}
-.score li button span:last-child{font-family:Silkscreen,monospace;font-size:12px;white-space:nowrap}
+.score li button span:last-child{font-family:"Courier Prime",monospace;font-weight:700;font-size:12px;white-space:nowrap}
 .votegrid{display:grid;gap:8px;margin-top:8px}
 .vg{display:flex;flex-wrap:wrap;gap:3px;align-items:center}
-.vg .lab{font-family:Silkscreen,monospace;font-size:12px;width:100%}
+.vg .lab{font-family:"Courier Prime",monospace;font-weight:700;font-size:12px;width:100%}
 .vg button{padding:0;border:2px solid var(--line);background:#0b1a20;cursor:pointer;width:30px;height:37px}
 .vg button img{width:26px;height:33px;display:block}
 /* conquistas */
@@ -113,7 +113,7 @@ header.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-
 /* mapa */
 .mapw{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:20px;align-items:start}
 .map{display:grid;grid-template-columns:repeat(8,44px);grid-auto-rows:44px;gap:4px}
-.map button{font-family:Silkscreen,monospace;font-size:12px;border:3px solid var(--line);background:#16303a;color:#6f8f99;cursor:not-allowed;padding:0}
+.map button{font-family:"Courier Prime",monospace;font-weight:700;font-size:12px;border:3px solid var(--line);background:#16303a;color:#6f8f99;cursor:not-allowed;padding:0}
 .map button.live{background:#2f7d4e;color:#fff;cursor:pointer;box-shadow:inset 0 -4px 0 #0004;outline:3px solid var(--gold);outline-offset:-3px}
 /* filtros e lista */
 .filters{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}

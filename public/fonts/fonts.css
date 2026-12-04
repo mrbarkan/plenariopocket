@@ -1,6 +1,7 @@
 /* Fontes servidas pelo próprio site, sem Google Fonts (nenhum pedido a terceiros). Licença OFL. */
-@font-face{font-family:'Pixelify Sans';font-weight:400;font-display:swap;src:url(pixelify-sans-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:'Pixelify Sans';font-weight:600;font-display:swap;src:url(pixelify-sans-latin-600-normal.woff2) format('woff2')}
+/* Títulos: Pixelify Sans (pixel art). Texto: Old Standard TT (tipografia de jornal antigo). Números e etiquetas: Courier Prime (máquina de escrever). */
 @font-face{font-family:'Pixelify Sans';font-weight:700;font-display:swap;src:url(pixelify-sans-latin-700-normal.woff2) format('woff2')}
-@font-face{font-family:'Silkscreen';font-weight:400;font-display:swap;src:url(silkscreen-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:'Silkscreen';font-weight:700;font-display:swap;src:url(silkscreen-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Old Standard TT';font-weight:400;font-display:swap;src:url(old-standard-tt-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Old Standard TT';font-weight:400;font-style:italic;font-display:swap;src:url(old-standard-tt-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Old Standard TT';font-weight:700;font-display:swap;src:url(old-standard-tt-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Courier Prime';font-weight:700;font-display:swap;src:url(courier-prime-latin-700-normal.woff2) format('woff2')}
