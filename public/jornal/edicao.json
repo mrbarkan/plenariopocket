@@ -1,0 +1,491 @@
+{
+ "edicao": "2026-12-02",
+ "janela": {
+  "de": "2026-11-23",
+  "ate": "2026-12-02"
+ },
+ "ancora": "Rita Pauta",
+ "gerado_por": "tools/jornal.py (regras fixas, sem IA generativa)",
+ "aviso": "Roteiro automático a partir de dados públicos. Pode conter erros; confira as fontes.",
+ "deps": {
+  "141456": {
+   "nome": "Jilmar Tatto",
+   "partido": "PT",
+   "foto": "iVBORw0KGgoAAAANSUhEUgAAADAAAAA8CAIAAACvoq6rAAAHYUlEQVR42rVZIZTqOhC9750nIisjIyMjKysjIyuRSCQSiUQikZWVkZWVkZEjIysjv5hutltgYVl+zp49Lae0t3fu3JkMf3LOeHX5MFpIADAKb1r/Xv9qoNh1kzRh7E3tqkYzOI9kIV+G+OcFhlI/BCWG45FPY4wAtNamdikFAFIaAG3TvADrh4ACdcMQxp5B+EhWK0bDn/DSWkulAOyOp/8TUKBTdxq8nwUUaedsyEJQ4FMp65RGhlgu2LU76Zr/BZAP43mzqSJN+ksgmJ4wyZRGAFarwhyvxtrnqXoWEKP5PI0EQMoaAONYHi/XztnUe+nssevfCci61mrJ8WI0T64iMlO7drd5T9qf9jsAg/c/gvKpvUkiRqnCMxf/fXhFd7rsT+cY0suGZarkIyUifrFfMdRf4mXwVisfx4AaoJsR4VVF6u4xBJp9IdD35vQAEMUzZzULlh/Piaa1BiCVSkQl32yMnGL3guuRLNTrorauFRT4GTvVKF0BoDgtr1G64k/CAsQg6Fr+x93Wx+T77kWGutNFUMjKWOB8OE9EGRApMqxrTM6ZT6zs2/oLpkQEiO+j9vcbX+bCJChwdK5XlnqJafnfaAW3/lbIgqP2UpaZWRxZGQATEQCR4hKKSDFLzX8rtq5ZlLI2Ig++n4b4YtrHGLXWgkKM0acvLlKQ8fHytGD6FPtH8nNWVo1+3YdCFmGSpaNYMnGN7JmVlZl7utcACQqmSvc09OTiMseUCwqvamhRRDe1Mwshr0Rzc7GG+OtsYGGSWRnm+3VAVqt2s78ZnYKMwV0D3Sq9c/Yz59PISordqz7UWDt4b4BKqYmoR0YKABzEdf4HIC2Ez9dslZY7xVVZyppNfyX2HzCk2xZApdTS2RLRmWKPXDTeI1/GvrscuTmx0lhpemQ2SQfBEuQsK270erWXSk1El7FPRKfen3ofY0Qfr70xK7M/nc1+uxt8IgpaMG6bZektAWwa+2LIpiGW/NrULgBHpWbOlVqBliFDS0EKgBaZm3wHkaVGHKWsgQSgyapRr1b7qtEGLhGxnGugBxxE/3FH/tzEDEA5A8BZN/ctyEVqqakNDbM9avV9z/9dyIqDcVwoTvxsBzG/OtAjB31DE0vhG0BrrbVOvb8uKT/ph4xqSBUmbt5rfrC+q9MAmI+I+96/oYV9WOcfrpKn+26/6qXesLfnO0q5/uQehcvAifHxDucBoImI32/5ZrKpr6sExWmJjI9TU6cUSkpSnFbffSVk7NFeJC9S0CJo4VNglCVwZ4pepGvOyh1YTEpX4Zca4gebmKVScuEf3dhzG3SmuPM9WxEARryoX4FVHz6Atk3zu51roG4YANQpnikCMLUzgEhz9UhE8gP0EgrjYDdiIvndHg4eHonaKAyfdgwgjH0AtkqzJwESMTM3g/c8iGE0FCdoQXEqGfDMGORxljVKDURZaqTgIHLt/Lk7I5rGlWY0dl0iaqx1mOtXqay9hgUCUClh3zVsoP1+lLoIIkudhnG5CzNalXTjMM07NS0+B2pPTBqe9SFR2zT2Upo+BSvNx7PVKsmLenpkfJV2Wzve6FWNtqb+rVNL10hpzJ09BseouCKfcr0rpbeoZ+v27ykdnK5M/mpn6CBWaPigR2Y03OgBiFnxAOM9I73UD9NHK3J7VIIspUlfd3BSmqIepZoJVmkVfPuG4hqUqJQaP9x5WV+LhlIKpWXmg3a3iSMAbLZ7ABU8RWp3wxsAsRgNMH7dRy+DVXySD3jWqWt0p0t3meeeFbzvR8b32zl1d7oYYLXBWG4BlmisO+l6Hpi6uinbRQATLADr6kPb6PoXgPpLrKs0EK0AFSh8vJxvxhG2vW3Qld4CcI087JvXGzSpVKOUXaRbqSqMprbHpQfeQwOAIgHoh2RsV1LvZwz5MBrKpaPwV4ErYSoDuIfTUg6f0kpreWibpwDFEd0wMLHLqHGSc6FITb0qDpvtfvDjk6/KdvC4dPgwdue+95V184s7I+JABoA0AATEKHXbrn/48WHsLqelkB9jimdt5L9v9HvoAkUCKutqkT3QcEMSBpiyo3DHtr7BqGuaH6Gp4O9q6HAc+iGx6NT8w4AU2V/Ox+Vsv63dvf7mGek8ZYyH42BsV9DMMWrk2B+s1uxDzuiNEIP399Bstvtv0Fz/OnMHUCDrWoayjt2Q+C4+jH6/rSLx7Pym1bJ0fjNumwHZwz5lt7QHTkXXyCmeudqLw+WLa19O13V76/Y3pZPSyH8PhfWPSWY0LBqlFWPSWjJnjXWrJOqAxrrV7PFeeVqOGZ9gKBC7BaNZ0qMlpnhOady6Qxy//HIAYOsOnFDvCtYMaHM+F6/8Mj77oEfKWmut6/nni/LGbqPZlBnTMlg3lftQzjOgwY8MhblhkvgTpmezPbDqqwVDu9YUKLqGdV8artDth7ZeIijHz2ZZAVHoiXGmh5vX5aSyA3btbr6yhg/jKs8DqW2kFWF8+lBMf7WRVyPmmR4Aja3nDmvsC5p2s4NRcQSH7Lpv358uK4jPi/o/+/Gpn1uH4l8AAAAASUVORK5CYII="
+  },
+  "162067": {
+   "nome": "Kiko Celeguim",
+   "partido": "PT",
+   "foto": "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"
+  },
+  "178987": {
+   "nome": "Orlando Silva",
+   "partido": "PCdoB",
+   "foto": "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"
+  },
+  "204485": {
+   "nome": "Luiz Carlos Motta",
+   "partido": "PL",
+   "foto": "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"
+  },
+  "204501": {
+   "nome": "Alencar Santana",
+   "partido": "PT",
+   "foto": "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"
+  },
+  "204528": {
+   "nome": "Adriana Ventura",
+   "partido": "NOVO",
+   "foto": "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"
+  },
+  "204534": {
+   "nome": "Tabata Amaral",
+   "partido": "PSB",
+   "foto": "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f/4OPbcWzqWVFoh5FFm8VA48KQw5q8SNXpb3ch5E88jC/n0rbWGR7illD4lksWjqQuNP0WiJv3n0Ee2hf+16kcbFpD4DqvjPN6AfsddUvtnEM92gTXbUO3czGAGIV/u4WD8dvhYNlFePZS/wsDF9tw/HbhnQsesy/Fst5v3dh1giFonuPR9FIYV52W+vt9J//favfzVtO1orfpy+MYgfp+9La9xvDFpitWKCcwA/TqffVqvFm/04nUKMf/43fb+xI/094Y/fV9+dBd6kML+tTkjP9NdpJVYAnl73+xymfURet9+382w9/8UjkJDaDtYHG1zCuGvahjG2fXl5ymjyvuTikD/TSyX+UwPd12u6BvKU+m5vI8swQn94mmboLQP1Ec4j34apD0uL8nOdQNffe1zvGgIwtSmzNoBfpyedTqdbn/+esEp4fktvzynEGGL87e1tZp3fVqtANFoPQHCEeDPYVgl9xB+/r37E8O///On+8sWpv97S6NqSBdNqxbSUieLbKb2d0vOKlbD+cTr9/sYoxhxCt3z9jeF7wv+eV72l2f9/uQXop7G0q1WmXcu8XAFBlC/5rr+jmR2LJ9yUePrGrZNmX6/O3vpa8d1rBteYskln/1+8dznnkQebffD5cex9vCC75FMgzb/I8eLxf160eAtK8/94AAAAAElFTkSuQmCC"
+  },
+  "220635": {
+   "nome": "Bruno Ganem",
+   "partido": "PODE",
+   "foto": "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"
+  },
+  "220647": {
+   "nome": "Mauricio Neves",
+   "partido": "PP",
+   "foto": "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"
+  },
+  "220654": {
+   "nome": "Delegado Paulo Bilynskyj",
+   "partido": "PL",
+   "foto": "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"
+  }
+ },
+ "segmentos": [
+  {
+   "id": "abertura",
+   "tipo": "abertura",
+   "titulo": "Jornal do Plenário",
+   "fala": "Boa noite. Este é o Jornal do Plenário, edição de quarta-feira, 2 de dezembro. Os fatos da bancada de São Paulo na Câmara dos Deputados, com a fonte de cada notícia na tela.",
+   "fontes": [],
+   "deps": [],
+   "frases": [
+    {
+     "fala": "Boa noite. Este é o Jornal do Plenário, edição de quarta-feira, 2 de dezembro.",
+     "voz": "Boa noite. Este é o Jornal do Plenário, edição de quarta-feira, 2 de dezembro."
+    },
+    {
+     "fala": "Os fatos da bancada de São Paulo na Câmara dos Deputados, com a fonte de cada notícia na tela.",
+     "voz": "Os fatos da bancada de São Paulo na Câmara dos Deputados, com a fonte de cada notícia na tela."
+    }
+   ]
+  },
+  {
+   "id": "voto",
+   "tipo": "voto",
+   "titulo": "PLP 299/2026 (ajuste fiscal): como votou SP",
+   "fala": "A principal votação do período foi o PLP 299/2026, o ajuste fiscal, em 23/11. O texto-base passou por 353 a 128. Dos 70 deputados de São Paulo, 41 votaram sim, 20 votaram não e 9 se abstiveram, obstruíram ou não votaram. O projeto virou a Lei Complementar 239, de 24/11/2026.",
+   "deps": [],
+   "placar": {
+    "sim": 41,
+    "nao": 20,
+    "outros": 9
+   },
+   "fontes": [
+    {
+     "nome": "Câmara, votações",
+     "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2655570"
+    },
+    {
+     "nome": "Agência Câmara de Notícias",
+     "url": "https://www.camara.leg.br/noticias/1322152-camara-aprova-ajuste-fiscal-sem-alteracoes-projeto-segue-para-sancao-presidencial",
+     "titulo": "Câmara aprova ajuste fiscal sem alterações; projeto segue para sanção presidencial"
+    },
+    {
+     "nome": "Agência Câmara de Notícias",
+     "url": "https://www.camara.leg.br/noticias/1322586-lei-do-ajuste-fiscal-e-sancionada-sem-vetos-e-ja-esta-em-vigor",
+     "titulo": "Lei do ajuste fiscal é sancionada sem vetos e já está em vigor"
+    },
+    {
+     "nome": "Agência Câmara de Notícias",
+     "url": "https://www.camara.leg.br/noticias/1322146-camara-aprova-texto-base-do-projeto-de-ajuste-fiscal-acompanhe",
+     "titulo": "Câmara aprova texto-base do projeto de ajuste fiscal; acompanhe"
+    }
+   ],
+   "frases": [
+    {
+     "fala": "A principal votação do período foi o PLP 299/2026, o ajuste fiscal, em 23/11.",
+     "voz": "A principal votação do período foi o PLP 299 de 2026, o ajuste fiscal, em 23 de novembro."
+    },
+    {
+     "fala": "O texto-base passou por 353 a 128. Dos 70 deputados de São Paulo, 41 votaram sim, 20 votaram não e 9 se abstiveram, obstruíram ou não votaram.",
+     "voz": "O texto-base passou por 353 a 128. Dos 70 deputados de São Paulo, 41 votaram sim, 20 votaram não e 9 se abstiveram, obstruíram ou não votaram."
+    },
+    {
+     "fala": "O projeto virou a Lei Complementar 239, de 24/11/2026.",
+     "voz": "O projeto virou a Lei Complementar 239, de 24 de novembro de 2026."
+    }
+   ]
+  },
+  {
+   "id": "imprensa-2",
+   "tipo": "noticia",
+   "titulo": "MPE defende desaprovação das contas de campanha do presidente do PT em SP",
+   "fala": "Na imprensa, em 01/12, sobre Kiko Celeguim (PT). Manchete de CNN Brasil: MPE defende desaprovação das contas de campanha do presidente do PT em SP.",
+   "deps": [
+    162067
+   ],
+   "fontes": [
+    {
+     "nome": "CNN Brasil",
+     "url": "https://www.cnnbrasil.com.br/politica/mpe-defende-desaprovacao-das-contas-de-campanha-do-presidente-do-pt-em-sp/",
+     "titulo": "MPE defende desaprovação das contas de campanha do presidente do PT em SP"
+    }
+   ],
+   "frases": [
+    {
+     "fala": "Na imprensa, em 01/12, sobre Kiko Celeguim (PT).",
+     "voz": "Na imprensa, em 1 de dezembro, sobre Kiko Celeguim."
+    },
+    {
+     "fala": "Manchete de CNN Brasil: MPE defende desaprovação das contas de campanha do presidente do PT em SP.",
+     "voz": "Manchete de CNN Brasil: MPE defende desaprovação das contas de campanha do presidente do PT em São Paulo."
+    }
+   ]
+  },
+  {
+   "id": "imprensa-3",
+   "tipo": "noticia",
+   "titulo": "Cancelado debate sobre riscos da portabilidade digital para aposentados e pensionistas",
+   "fala": "Na imprensa, em 30/11, sobre Bruno Ganem (PODE). Manchete de Agência Câmara de Notícias: Cancelado debate sobre riscos da portabilidade digital para aposentados e pensionistas.",
+   "deps": [
+    220635
+   ],
+   "fontes": [
+    {
+     "nome": "Agência Câmara de Notícias (republicado por Agência Tocantins)",
+     "url": "https://agenciatocantins.com.br/noticia/113458/cancelado-debate-sobre-riscos-da-portabilidade-digital-para-aposentados-e-pensionistas",
+     "titulo": "Cancelado debate sobre riscos da portabilidade digital para aposentados e pensionistas"
+    }
+   ],
+   "frases": [
+    {
+     "fala": "Na imprensa, em 30/11, sobre Bruno Ganem (PODE).",
+     "voz": "Na imprensa, em 30 de novembro, sobre Bruno Ganem."
+    },
+    {
+     "fala": "Manchete de Agência Câmara de Notícias: Cancelado debate sobre riscos da portabilidade digital para aposentados e pensionistas.",
+     "voz": "Manchete de Agência Câmara de Notícias: Cancelado debate sobre riscos da portabilidade digital para aposentados e pensionistas."
+    }
+   ]
+  },
+  {
+   "id": "imprensa-4",
+   "tipo": "noticia",
+   "titulo": "Luiz Carlos Motta apresenta PL pela valorização dos comerciários",
+   "fala": "Na imprensa, em 24/11, sobre Luiz Carlos Motta (PL). Manchete de Rádio Peão Brasil: Luiz Carlos Motta apresenta PL pela valorização dos comerciários.",
+   "deps": [
+    204485
+   ],
+   "fontes": [
+    {
+     "nome": "Rádio Peão Brasil",
+     "url": "https://radiopeaobrasil.com.br/luiz-carlos-motta-apresenta-pl-pela-valorizacao-dos-comerciarios/",
+     "titulo": "Luiz Carlos Motta apresenta PL pela valorização dos comerciários"
+    }
+   ],
+   "frases": [
+    {
+     "fala": "Na imprensa, em 24/11, sobre Luiz Carlos Motta (PL).",
+     "voz": "Na imprensa, em 24 de novembro, sobre Luiz Carlos Motta."
+    },
+    {
+     "fala": "Manchete de Rádio Peão Brasil: Luiz Carlos Motta apresenta PL pela valorização dos comerciários.",
+     "voz": "Manchete de Rádio Peão Brasil: Luiz Carlos Motta apresenta PL pela valorização dos comerciários."
+    }
+   ]
+  },
+  {
+   "id": "camara-5",
+   "tipo": "noticia",
+   "titulo": "Motta elogia escolha de Alckmin para o futuro Ministério da Segurança Pública",
+   "fala": "Na Câmara, em 01/12. Manchete da Agência Câmara de Notícias: Motta elogia escolha de Alckmin para o futuro Ministério da Segurança Pública.",
+   "deps": [],
+   "fontes": [
+    {
+     "nome": "Agência Câmara de Notícias",
+     "url": "https://www.camara.leg.br/noticias/1324724-motta-elogia-escolha-de-alckmin-para-o-futuro-ministerio-da-seguranca-publica",
+     "titulo": "Motta elogia escolha de Alckmin para o futuro Ministério da Segurança Pública"
+    }
+   ],
+   "frases": [
+    {
+     "fala": "Na Câmara, em 01/12. Manchete da Agência Câmara de Notícias:",
+     "voz": "Na Câmara, em 1 de dezembro. Manchete da Agência Câmara de Notícias:"
+    },
+    {
+     "fala": "Motta elogia escolha de Alckmin para o futuro Ministério da Segurança Pública.",
+     "voz": "Motta elogia escolha de Alckmin para o futuro Ministério da Segurança Pública."
+    }
+   ]
+  },
+  {
+   "id": "camara-6",
+   "tipo": "noticia",
+   "titulo": "PEC da Segurança Pública será promulgada nesta quinta-feira",
+   "fala": "Na Câmara, em 01/12. Manchete da Agência Câmara de Notícias: PEC da Segurança Pública será promulgada nesta quinta-feira.",
+   "deps": [],
+   "fontes": [
+    {
+     "nome": "Agência Câmara de Notícias",
+     "url": "https://www.camara.leg.br/noticias/1324739-pec-da-seguranca-publica-sera-promulgada-nesta-quinta-feira",
+     "titulo": "PEC da Segurança Pública será promulgada nesta quinta-feira"
+    }
+   ],
+   "frases": [
+    {
+     "fala": "Na Câmara, em 01/12. Manchete da Agência Câmara de Notícias:",
+     "voz": "Na Câmara, em 1 de dezembro. Manchete da Agência Câmara de Notícias:"
+    },
+    {
+     "fala": "PEC da Segurança Pública será promulgada nesta quinta-feira.",
+     "voz": "PEC da Segurança Pública será promulgada nesta quinta-feira."
+    }
+   ]
+  },
+  {
+   "id": "projeto-2660877",
+   "tipo": "proposicao",
+   "titulo": "PL 6032/2026",
+   "fala": "Projeto de lei novo: PL 6032/2026, apresentado em 01/12 por Mauricio Neves (PP). A ementa oficial diz: Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), a Lei nº 11.340, de 7 de agosto de 2006…",
+   "deps": [
+    220647
+   ],
+   "fontes": [
+    {
+     "nome": "Câmara, proposições",
+     "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660877",
+     "titulo": "PL 6032/2026"
+    }
+   ],
+   "frases": [
+    {
+     "fala": "Projeto de lei novo: PL 6032/2026, apresentado em 01/12 por Mauricio Neves (PP).",
+     "voz": "Projeto de lei novo: PL 6032 de 2026, apresentado em 1 de dezembro por Mauricio Neves."
+    },
+    {
+     "fala": "A ementa oficial diz: Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), a Lei nº 11.340, de 7 de agosto de 2006…",
+     "voz": "A ementa oficial diz: Altera o Decreto-Lei número 2.848, de 7 de dezembro de 1940 (Código Penal), a Lei número 11.340, de 7 de agosto de 2006, e continua no link."
+    }
+   ]
+  },
+  {
+   "id": "projeto-2660892",
+   "tipo": "proposicao",
+   "titulo": "PL 6034/2026",
+   "fala": "Projeto de lei novo: PL 6034/2026, apresentado em 01/12 por Tabata Amaral (PSB). A ementa oficial diz: Altera a Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, para prorrogar em 40 (quarenta) dias a duração da licença-maternidade…",
+   "deps": [
+    204534
+   ],
+   "fontes": [
+    {
+     "nome": "Câmara, proposições",
+     "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660892",
+     "titulo": "PL 6034/2026"
+    }
+   ],
+   "frases": [
+    {
+     "fala": "Projeto de lei novo: PL 6034/2026, apresentado em 01/12 por Tabata Amaral (PSB).",
+     "voz": "Projeto de lei novo: PL 6034 de 2026, apresentado em 1 de dezembro por Tabata Amaral."
+    },
+    {
+     "fala": "A ementa oficial diz: Altera a Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, para prorrogar em 40 (quarenta) dias a duração da licença-maternidade…",
+     "voz": "A ementa oficial diz: Altera a Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei número 5.452, de 1º de maio de 1943, para prorrogar em 40 (quarenta) dias a duração da licença-maternidade, e continua no link."
+    }
+   ]
+  },
+  {
+   "id": "projeto-2660369",
+   "tipo": "proposicao",
+   "titulo": "PL 5992/2026",
+   "fala": "Projeto de lei novo: PL 5992/2026, apresentado em 26/11 por Delegado Paulo Bilynskyj (PL). A ementa oficial diz: Altera a Lei nº 9.503, de 23 de setembro de 1997 (Código de Trânsito Brasileiro), para excluir do cômputo…",
+   "deps": [
+    220654
+   ],
+   "fontes": [
+    {
+     "nome": "Câmara, proposições",
+     "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660369",
+     "titulo": "PL 5992/2026"
+    }
+   ],
+   "frases": [
+    {
+     "fala": "Projeto de lei novo: PL 5992/2026, apresentado em 26/11 por Delegado Paulo Bilynskyj (PL).",
+     "voz": "Projeto de lei novo: PL 5992 de 2026, apresentado em 26 de novembro por Delegado Paulo Bilynskyj."
+    },
+    {
+     "fala": "A ementa oficial diz: Altera a Lei nº 9.503, de 23 de setembro de 1997 (Código de Trânsito Brasileiro), para excluir do cômputo…",
+     "voz": "A ementa oficial diz: Altera a Lei número 9.503, de 23 de setembro de 1997 (Código de Trânsito Brasileiro), para excluir do cômputo, e continua no link."
+    }
+   ]
+  },
+  {
+   "id": "tribuna",
+   "tipo": "discurso",
+   "titulo": "Na tribuna",
+   "fala": "Na tribuna: 20 discursos de 12 deputados paulistas entre 23/11 e 25/11. Quem mais falou: Adriana Ventura (NOVO), Alencar Santana (PT) e Orlando Silva (PCdoB), com 3 cada. Os resumos oficiais estão nos links.",
+   "deps": [
+    204528,
+    204501,
+    178987
+   ],
+   "fontes": [
+    {
+     "nome": "Câmara, discursos: Adriana Ventura, 25/11",
+     "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=26%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+    },
+    {
+     "nome": "Câmara, discursos: Adriana Ventura, 25/11",
+     "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=26%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+    },
+    {
+     "nome": "Câmara, discursos: Adriana Ventura, 25/11",
+     "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=26%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+    },
+    {
+     "nome": "Câmara, discursos: Alencar Santana, 25/11",
+     "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=26%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+    },
+    {
+     "nome": "Câmara, discursos: Erika Hilton, 25/11",
+     "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=26%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+    },
+    {
+     "nome": "Câmara, discursos: Guilherme Derrite, 25/11",
+     "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=26%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+    },
+    {
+     "nome": "Câmara, discursos: Kim Kataguiri, 25/11",
+     "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=26%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+    },
+    {
+     "nome": "Câmara, discursos: Felipe Becari, 24/11",
+     "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=25%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+    },
+    {
+     "nome": "Câmara, discursos: Juliana Cardoso, 24/11",
+     "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=25%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+    },
+    {
+     "nome": "Câmara, discursos: Kim Kataguiri, 24/11",
+     "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=25%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+    },
+    {
+     "nome": "Câmara, discursos: Orlando Silva, 24/11",
+     "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=25%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+    },
+    {
+     "nome": "Câmara, discursos: Orlando Silva, 24/11",
+     "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=25%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+    },
+    {
+     "nome": "Câmara, discursos: Orlando Silva, 24/11",
+     "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=25%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+    },
+    {
+     "nome": "Câmara, discursos: Alencar Santana, 23/11",
+     "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=24%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+    },
+    {
+     "nome": "Câmara, discursos: Alencar Santana, 23/11",
+     "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=24%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+    },
+    {
+     "nome": "Câmara, discursos: Carlos Zarattini, 23/11",
+     "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=24%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+    },
+    {
+     "nome": "Câmara, discursos: Carlos Zarattini, 23/11",
+     "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=24%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+    },
+    {
+     "nome": "Câmara, discursos: Jonas Donizette, 23/11",
+     "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=24%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+    },
+    {
+     "nome": "Câmara, discursos: Paulo Teixeira, 23/11",
+     "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=24%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+    },
+    {
+     "nome": "Câmara, discursos: Sâmia Bomfim, 23/11",
+     "url": "https://imagem.camara.gov.br/dc_20b.asp?largura=&altura=&tipoForm=diarios&selCodColecaoCsv=D&Datain=24%2F11%2F2026&txPagina=&txSuplemento=&enviar=Pesquisar"
+    }
+   ],
+   "frases": [
+    {
+     "fala": "Na tribuna: 20 discursos de 12 deputados paulistas entre 23/11 e 25/11.",
+     "voz": "Na tribuna: 20 discursos de 12 deputados paulistas entre 23 de novembro e 25 de novembro."
+    },
+    {
+     "fala": "Quem mais falou: Adriana Ventura (NOVO), Alencar Santana (PT) e Orlando Silva (PCdoB), com 3 cada.",
+     "voz": "Quem mais falou: Adriana Ventura, Alencar Santana e Orlando Silva, com 3 cada."
+    },
+    {
+     "fala": "Os resumos oficiais estão nos links.",
+     "voz": "Os resumos oficiais estão nos links."
+    }
+   ]
+  },
+  {
+   "id": "cota",
+   "tipo": "despesa",
+   "titulo": "Cota parlamentar de novembro",
+   "fala": "Gastos: até 02/12, 56 deputados de SP lançaram 531 notas da cota parlamentar de novembro, somando R$ 679.798,50. A maior nota foi de R$ 50.000,00, de Jilmar Tatto (PT), em divulgação da atividade parlamentar. Novembro ainda pode receber notas.",
+   "deps": [
+    141456
+   ],
+   "fontes": [
+    {
+     "nome": "Câmara, cota parlamentar: maior nota",
+     "url": "https://www.camara.leg.br/cota-parlamentar/documentos/publ/1853/2026/8175474.pdf"
+    }
+   ],
+   "frases": [
+    {
+     "fala": "Gastos: até 02/12, 56 deputados de SP lançaram 531 notas da cota parlamentar de novembro, somando R$ 679.798,50.",
+     "voz": "Gastos: até 2 de dezembro, 56 deputados de São Paulo lançaram 531 notas da cota parlamentar de novembro, somando 679 mil 798 reais."
+    },
+    {
+     "fala": "A maior nota foi de R$ 50.000,00, de Jilmar Tatto (PT), em divulgação da atividade parlamentar.",
+     "voz": "A maior nota foi de 50 mil reais, de Jilmar Tatto, em divulgação da atividade parlamentar."
+    },
+    {
+     "fala": "Novembro ainda pode receber notas.",
+     "voz": "Novembro ainda pode receber notas."
+    }
+   ]
+  },
+  {
+   "id": "encerramento",
+   "tipo": "encerramento",
+   "titulo": "Até a próxima edição",
+   "fala": "Este roteiro foi escrito por computador, com regras fixas, a partir dos dados abertos da Câmara e de notícias com fonte. Pode conter erros: confira sempre o link de cada notícia. Até a próxima edição.",
+   "fontes": [],
+   "deps": [],
+   "frases": [
+    {
+     "fala": "Este roteiro foi escrito por computador, com regras fixas, a partir dos dados abertos da Câmara e de notícias com fonte.",
+     "voz": "Este roteiro foi escrito por computador, com regras fixas, a partir dos dados abertos da Câmara e de notícias com fonte."
+    },
+    {
+     "fala": "Pode conter erros: confira sempre o link de cada notícia.",
+     "voz": "Pode conter erros: confira sempre o link de cada notícia."
+    },
+    {
+     "fala": "Até a próxima edição.",
+     "voz": "Até a próxima edição."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jornal do Plenário · Plenário de bolso</title>
+<meta name="description" content="Boletim da bancada de São Paulo na Câmara, lido por uma âncora em pixel art, com a fonte de cada notícia.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#0f1f27;--panel:#17323d;--panel2:#1f4150;--ink:#f4efe2;--mute:#a9c1c7;--gold:#ffcc4d;--red:#ff6b6b;--green:#5fd38d;--line:#0a151a;--blue:#7fb2ff}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Old Standard TT',Georgia,serif}
+a{color:var(--blue)}
+.wrap{max-width:980px;margin:0 auto;padding:14px 14px 40px}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+header h1{font:700 26px/1.1 'Pixelify Sans',monospace;margin:0;color:var(--gold);letter-spacing:.5px}
+header .ed{font:700 13px 'Courier Prime',monospace;color:var(--mute)}
+header .volta{margin-left:auto;font:700 13px 'Courier Prime',monospace}
+.tv{position:relative;background:var(--line);border:4px solid #2b2b2b;box-shadow:0 0 0 2px #444, 0 10px 30px #0008}
+canvas{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:crisp-edges}
+.gc{position:absolute;left:0;right:0;bottom:0;padding:0 2.5% 2.2%;pointer-events:none}
+.gc .faixa{display:inline-flex;align-items:stretch;max-width:100%;box-shadow:0 2px 0 #0006}
+.gc .kicker{background:var(--red);color:var(--line);font:700 clamp(10px,1.5vw,14px) 'Courier Prime',monospace;padding:4px 8px;text-transform:uppercase;white-space:nowrap;display:flex;align-items:center}
+.gc .tit{background:var(--ink);color:var(--line);font:700 clamp(12px,2vw,19px)/1.2 'Old Standard TT',serif;padding:4px 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gc .fonte{display:inline-block;margin-top:2px;background:#0a151ae6;color:var(--gold);font:700 clamp(10px,1.4vw,13px) 'Courier Prime',monospace;padding:2px 8px}
+.leg{min-height:3.2em;margin:10px 0 4px;padding:10px 14px;background:#000;border-left:4px solid var(--gold);font:clamp(15px,2.2vw,20px)/1.45 'Old Standard TT',serif}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 14px}
+.ctl button{font:700 14px 'Courier Prime',monospace;background:var(--panel2);color:var(--ink);border:2px solid var(--line);padding:6px 12px;cursor:pointer}
+.ctl button:hover{background:var(--panel)}
+.ctl button.on{background:var(--gold);color:var(--line)}
+.ctl .info{font:700 12px 'Courier Prime',monospace;color:var(--mute)}
+.start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#0a151acc;border:0;color:var(--ink);cursor:pointer;width:100%}
+.start b{font:700 clamp(18px,3.4vw,30px) 'Pixelify Sans',monospace;color:var(--gold);background:var(--line);padding:8px 18px;border:3px solid var(--gold)}
+.start small{font:700 13px 'Courier Prime',monospace;color:var(--mute)}
+.aviso{background:var(--panel);border:2px dashed var(--gold);padding:10px 14px;font-size:15px;margin:0 0 18px}
+.aviso b{font-family:'Courier Prime',monospace;color:var(--gold)}
+h2{font:700 20px 'Pixelify Sans',monospace;color:var(--gold);margin:18px 0 8px}
+ol.pauta{list-style:none;padding:0;margin:0;counter-reset:p}
+ol.pauta li{background:var(--panel);border:2px solid var(--line);margin:0 0 8px;padding:10px 12px;cursor:pointer}
+ol.pauta li.atual{border-color:var(--gold);background:var(--panel2)}
+ol.pauta .k{font:700 12px 'Courier Prime',monospace;color:var(--gold);text-transform:uppercase}
+ol.pauta .t{font-weight:700;margin:2px 0 4px}
+ol.pauta .f{font-size:15px;color:var(--mute);margin:0 0 6px}
+ol.pauta .src{font:700 12px/1.6 'Courier Prime',monospace}
+ol.pauta .src a{margin-right:10px;white-space:nowrap}
+ol.pauta details summary{cursor:pointer;color:var(--mute)}
+footer{margin-top:22px;font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.start b{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Jornal do Plenário</h1>
+    <span class="ed" id="ed">carregando a edição…</span>
+    <a class="volta" href="./">← Plenário de bolso</a>
+  </header>
+
+  <div class="tv" id="tv">
+    <canvas id="tela" width="320" height="180" aria-label="Estúdio em pixel art com a âncora Rita Pauta lendo a notícia"></canvas>
+    <div class="gc" aria-hidden="true">
+      <div class="faixa"><span class="kicker" id="kicker">Jornal do Plenário</span><span class="tit" id="tit">Bancada de São Paulo</span></div><br>
+      <span class="fonte" id="fonte"></span>
+    </div>
+    <button class="start" id="start" type="button"><b>▶ Assistir</b><small id="startinfo">com voz do navegador · dá para ver só com legenda</small></button>
+  </div>
+
+  <div class="leg" id="leg" aria-live="polite"></div>
+
+  <div class="ctl">
+    <button type="button" id="ant" aria-label="Notícia anterior">⏮</button>
+    <button type="button" id="play" aria-label="Tocar ou pausar">⏸</button>
+    <button type="button" id="prox" aria-label="Próxima notícia">⏭</button>
+    <button type="button" id="voz" class="on" aria-pressed="true">🔊 voz</button>
+    <span class="info" id="info"></span>
+  </div>
+
+  <p class="aviso"><b>Como este jornal é feito.</b> O roteiro é escrito por um programa com regras fixas, a partir dos dados abertos da Câmara e de manchetes de imprensa com link. Nada é inventado: cada número dito está nos dados da notícia, e manchetes são lidas com o nome do veículo. A âncora é um desenho em código e a voz é a voz sintética do seu navegador. Pode conter erros: confira sempre a fonte.</p>
+
+  <h2>Pauta da edição</h2>
+  <ol class="pauta" id="pauta"></ol>
+
+  <footer>Os dados são do retrato do site (<span id="janela"></span>). Uma edição nova sai quando os dados são atualizados.</footer>
+</div>
+<script src="estudio.js"></script>
+<script src="jornal.js"></script>
+</body>
+</html>
