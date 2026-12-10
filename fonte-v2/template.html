@@ -576,7 +576,7 @@ const gq=document.getElementById("gq"),gres=document.getElementById("gres");
 function hl(text,q){const s=esc(text);if(!q)return s;const i=norm(s).indexOf(norm(esc(q)));return i<0?s:s.slice(0,i)+"<mark>"+s.slice(i,i+q.length)+"</mark>"+s.slice(i+q.length)}
 const cut=(s,n=110)=>{s=String(s||"");return s.length>n?s.slice(0,n-1)+"…":s};
 function runSearch(){const raw=gq.value.trim();if(raw.length<2){gres.innerHTML="";return}
-  const toks=norm(raw).split(/\s+/).filter(Boolean),hit=h=>toks.every(t=>(" "+h).includes(" "+t));
+  const toks=hayN(raw).split(" ").filter(Boolean),hit=h=>toks.every(t=>(" "+h).includes(" "+t));
   const grp=(title,arr,f)=>{if(!arr.length)return"";return `<div class="grp"><h3>${title} · ${arr.length}</h3>${arr.slice(0,6).map(f).join("")}${arr.length>6?`<p class="none">e mais ${arr.length-6}. Refine a busca.</p>`:""}</div>`};
   const D1=IDX.deps1.filter(x=>hit(x.h)),B=IDX.bills.filter(x=>hit(x.h)),G=IDX.gastos.filter(x=>hit(x.h)),P=IDX.posts.filter(x=>hit(x.h));
   let h=grp("Deputados",D1,({d})=>`<button class="hit" data-id="${d.id}">${hl(d.nome,raw)} <small>${esc(d.partido)} · ${esc(d.sit||"")}</small></button>`)
