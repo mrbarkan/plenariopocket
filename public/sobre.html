@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sobre e glossário · Plenário de bolso</title>
+<meta name="description" content="O que é o Plenário de bolso, de onde vêm os dados, como os números são calculados e um glossário dos termos da Câmara.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Plenário de bolso">
+<meta property="og:title" content="Sobre o Plenário de bolso">
+<meta property="og:description" content="De onde vêm os dados, como os números são calculados e um glossário dos termos da Câmara.">
+<meta property="og:url" content="https://plenariopocket.web.app/sobre">
+<meta property="og:image" content="https://plenariopocket.web.app/og/site.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#0f1f27;--panel:#17323d;--panel2:#1f4150;--ink:#f4efe2;--mute:#a9c1c7;--gold:#ffcc4d;--line:#0a151a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Old Standard TT",Georgia,serif}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(16px,3vw,28px) max(4vw,16px) 40px}
+h1,h2,h3{font-family:"Pixelify Sans",monospace;font-weight:700;line-height:1.15;margin:0}
+h1{font-size:clamp(26px,4vw,38px)}
+h2{font-size:21px;margin-top:30px}
+h3{font-size:16px}
+a{color:var(--gold)}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.back{font-family:"Courier Prime",monospace;font-weight:700;font-size:13px;color:var(--ink);text-decoration:none;background:var(--panel2);border:3px solid var(--line);padding:6px 12px}
+.lead{color:var(--mute);margin:6px 0 0}
+.win{background:var(--panel);border:4px solid var(--line);box-shadow:inset 0 0 0 3px #3f7384,8px 8px 0 #0006;padding:16px 18px;margin-top:12px}
+.win p{margin:8px 0}
+dl{margin:12px 0 0;display:grid;gap:8px}
+dl>div{background:var(--panel);border:3px solid var(--line);padding:10px 14px;scroll-margin-top:16px}
+dl>div:target{outline:3px solid var(--gold);outline-offset:-3px}
+dt{font-family:"Pixelify Sans",monospace;font-weight:700;font-size:16px}
+dd{margin:4px 0 0}
+.sig{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;margin-top:10px}
+.sig div{background:#0b1a20;border:2px solid var(--line);padding:6px 10px;font-size:15px}
+.sig b{font-family:"Courier Prime",monospace;font-weight:700;color:var(--gold)}
+ul{padding-left:20px}
+li{margin:4px 0}
+footer{margin-top:34px;color:var(--mute);font-size:14px;border-top:3px solid var(--panel);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <h1>Sobre o Plenário de bolso</h1>
+  <a class="back" href="/">← Voltar ao plenário</a>
+</header>
+<p class="lead">Um jeito de acompanhar a bancada de São Paulo na Câmara dos Deputados como se fosse um jogo de gestão em pixel art, mas com números sérios, sempre com fonte e data.</p>
+
+<h2>O que é</h2>
+<div class="win">
+  <p>Cada mesa do plenário é um deputado federal eleito por São Paulo. Toque numa mesa para abrir a ficha: presença, votos, projetos, cota parlamentar, verba de gabinete e assessores. Dá para seguir quem você quer acompanhar, comparar até três deputados lado a lado e ver as médias de cada partido.</p>
+  <p>O site não é ligado à Câmara, a partido nenhum ou a candidato nenhum. Não tem anúncio nem login.</p>
+</div>
+
+<h2>De onde vêm os dados</h2>
+<div class="win">
+  <ul>
+    <li><a href="https://dadosabertos.camara.leg.br" target="_blank" rel="noopener">Dados Abertos da Câmara</a>: votações, proposições, discursos, eventos e despesas da cota parlamentar.</li>
+    <li>Página oficial de cada deputado em <a href="https://www.camara.leg.br/deputados" target="_blank" rel="noopener">camara.leg.br/deputados</a>: presença, totais do ano, verba de gabinete, assessores, moradia e viagens.</li>
+    <li>Notícias: links diretos para o veículo que publicou.</li>
+    <li>Retratos: feitos por programa a partir da foto oficial da Câmara, reduzidos para pixel art.</li>
+  </ul>
+  <p><b>Isto é um retrato, não um painel ao vivo.</b> Os números são de 02/12/2026 e a presença no plenário é a da sessão de 25/11/2026. Quando a atualização diária entrar no ar, esta página vai dizer.</p>
+</div>
+
+<h2>Como os números são calculados</h2>
+<div class="win">
+  <ul>
+    <li><b>Presença em %</b>: presenças divididas pela soma de presenças, faltas justificadas e faltas sem justificativa no ano.</li>
+    <li><b>Posição na bancada</b> (por exemplo, “12º de 70”): ordem do maior para o menor número entre os deputados de SP que têm esse dado. Ser o 1º não é bom nem ruim por si só: em faltas ou gastos, 1º é quem tem mais.</li>
+    <li><b>Médias do partido e da bancada</b>: média simples entre os deputados de SP de cada partido. Partidos com um ou dois deputados variam muito.</li>
+    <li><b>Destaque dourado no Comparar</b>: o melhor número da linha quando dá para dizer o que é melhor (mais presença, menos faltas, mais projetos). Em gastos e assessores não há destaque, porque gastar mais ou menos depende do mandato.</li>
+    <li><b>Conquistas</b>: medalhas com regra fixa, escrita em cada uma, calculadas só com números oficiais.</li>
+  </ul>
+</div>
+
+<h2>Reações, seguir e privacidade</h2>
+<div class="win">
+  <p>As reações com emoji são só deste site e não contam em nenhuma consulta oficial. Para evitar spam, cada navegador recebe um id anônimo na primeira reação: dá uma reação por item e uma a cada 3 segundos. Não pedimos nome, e-mail nem telefone.</p>
+  <p>A lista de quem você segue e a sua comparação ficam guardadas só neste navegador. Os botões “Opinar na enquete oficial” levam à consulta pública da própria Câmara.</p>
+</div>
+
+<h2 id="glossario">Glossário</h2>
+<dl>
+  <div id="presenca"><dt>Presença no plenário</dt><dd>Dias de sessão deliberativa do plenário em que o deputado registrou presença no ano, como mostra a página oficial. Ao lado, as faltas justificadas e as sem justificativa.</dd></div>
+  <div id="faltas"><dt>Falta justificada e sem justificativa</dt><dd>A falta é justificada quando o deputado apresenta um motivo aceito pela Câmara, como licença médica ou missão oficial. A falta sem justificativa pode ser descontada do salário.</dd></div>
+  <div id="comissoes"><dt>Presença em comissões</dt><dd>Reuniões das comissões de que o deputado é membro. É nas comissões que a maior parte dos projetos é discutida e votada antes de chegar ao plenário.</dd></div>
+  <div id="cota"><dt>Cota parlamentar (CEAP)</dt><dd>Dinheiro para as despesas do mandato, como passagens, combustível, aluguel de escritório no estado e divulgação. O deputado gasta e a Câmara reembolsa contra nota fiscal, até um teto mensal que muda conforme o estado. A porcentagem mostra quanto do teto do ano já foi usado.</dd></div>
+  <div id="verba"><dt>Verba de gabinete</dt><dd>Dinheiro para pagar os secretários parlamentares, os assessores do gabinete em Brasília e no estado. A porcentagem mostra quanto da verba do ano já foi usado.</dd></div>
+  <div id="gabinete"><dt>Assessores no gabinete</dt><dd>Secretários parlamentares pagos com a verba de gabinete. “Ativos” são os que estão no cargo agora. O total do ano conta todos que passaram pelo gabinete.</dd></div>
+  <div id="autoria"><dt>Projetos de autoria</dt><dd>Propostas em que o deputado aparece como autor ou coautor, segundo a página oficial. Inclui projetos de lei, requerimentos e emendas, então um número alto não quer dizer só leis novas.</dd></div>
+  <div id="relatoria"><dt>Projetos relatados</dt><dd>Propostas em que o deputado foi o relator: quem estuda o texto e dá o parecer, a favor ou contra, numa comissão ou no plenário.</dd></div>
+  <div id="discursos"><dt>Discursos</dt><dd>Pronunciamentos registrados nas sessões do plenário.</dd></div>
+  <div id="votacoes"><dt>Votações nominais</dt><dd>Votações em que o voto de cada deputado fica registrado no painel, com o nome. O número mostra de quantas o deputado participou.</dd></div>
+  <div id="votos"><dt>Sim, Não, Abstenção, Obstrução, Artigo 17</dt><dd>Abstenção é marcar presença sem votar a favor nem contra. Obstrução é uma tática para atrasar ou impedir a votação. Artigo 17 aparece para quem preside a sessão, que pelo regimento não vota.</dd></div>
+  <div id="siglas"><dt>Siglas das propostas</dt><dd>
+    <div class="sig">
+      <div><b>PL</b> Projeto de lei</div>
+      <div><b>PLP</b> Projeto de lei complementar</div>
+      <div><b>PEC</b> Proposta de emenda à Constituição</div>
+      <div><b>MPV</b> Medida provisória</div>
+      <div><b>PDL</b> Projeto de decreto legislativo</div>
+      <div><b>REQ</b> Requerimento</div>
+      <div><b>EMP</b> Emenda de plenário</div>
+      <div><b>PRL</b> Parecer do relator</div>
+      <div><b>SBT</b> Substitutivo</div>
+      <div><b>REC</b> Recurso</div>
+      <div><b>RPD</b> Requerimento de retirada de pauta</div>
+    </div></dd></div>
+  <div id="enquete"><dt>Enquete oficial</dt><dd>Consulta pública da Câmara em que qualquer pessoa vota a favor ou contra uma proposta. É separada das reações deste site.</dd></div>
+</dl>
+
+<footer>
+  <p>Achou um número errado? Confira na fonte oficial ligada a cada dado. Os números aqui são copiados da Câmara, sem ajuste nosso, a não ser quando a própria ficha avisa.</p>
+  <p><a href="/">Voltar ao plenário</a></p>
+</footer>
+</div>
+</body>
+</html>
