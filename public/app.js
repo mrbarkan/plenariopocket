@@ -70,23 +70,23 @@ function card(d){
   let h=`<div class="head">${d.img?`<img class="portrait px" src="${d.img}" alt="Retrato em pixel art de ${esc(d.nome)}, feito da foto oficial">`:`<span class="portrait none">sem foto</span>`}
   <div><h2>${esc(d.nome)}</h2><p class="who"><span class="sw" style="background:${d.cor}"></span> ${esc(d.partido)} · SP${d.sit?" · "+esc(d.sit):""}</p>
   <span class="badge ${d.sessao?"on":"off"}">${d.sessao?"Presente":"Ausente"} em ${esc(dt(META.sessao))}</span>
-  <div style="margin-top:8px"><button class="btn small" id="fbtn" aria-pressed="${f}">${f?"Seguindo ✓":"Seguir"}</button></div></div></div>`;
+  <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><button class="btn small" id="fbtn" aria-pressed="${f}">${f?"Seguindo ✓":"Seguir"}</button><button class="btn small" id="cbtn" aria-pressed="${cmp.includes(d.id)}">${cmp.includes(d.id)?"Comparando ✓":"Comparar"}</button><button class="btn small" id="sbtn">Compartilhar</button><span class="sharemsg" id="smsg" role="status"></span></div></div></div>`;
   const m=medalsOf(d);
   if(m.length)h+=`<div class="medals">${m.map(a=>`<span class="medal" title="${esc(a.regra)}"><img class="px" src="${a.img}" alt="">${esc(a.nome)}</span>`).join("")}</div>`;
   if(d.plenP==null){h+=`<p class="note">${esc(d.flag||"Ficha incompleta.")}</p>`}
   else{
-    h+=`<div class="stat"><div class="l"><span>Presença no plenário em 2026</span><span>${d.plenP} dias</span></div>${meter(pct(d.plenP,tP))}<div class="l"><span class="empty">Faltas justificadas ${d.plenAJ}, sem justificativa ${d.plenANJ}</span></div></div>
-    <div class="stat"><div class="l"><span>Presença em comissões</span><span>${d.comP} reuniões</span></div>${meter(pct(d.comP,tC))}<div class="l"><span class="empty">Faltas justificadas ${d.comAJ}, sem justificativa ${d.comANJ}</span></div></div>
-    <div class="stat"><div class="l"><span>Cota parlamentar usada</span><span>${brl(d.cota)}</span></div>${d.cotaPct==null?"":meter(d.cotaPct,true)}<div class="l"><span class="empty">${d.cotaPct==null?(d.cotaObs?esc(d.cotaObs):""):num(d.cotaPct)+"% do teto do ano"}</span></div></div>
-    <div class="stat"><div class="l"><span>Verba de gabinete usada</span><span>${brl(d.verba)}</span></div>${d.verbaPct==null?"":meter(d.verbaPct,true)}</div>
+    h+=`<div class="stat"><div class="l"><span>Presença no plenário em 2026${gl("presenca")}</span><span>${d.plenP} dias${rk(d,"pres")}</span></div>${meter(pct(d.plenP,tP))}<div class="l"><span class="empty">Faltas justificadas ${d.plenAJ}, sem justificativa ${d.plenANJ}</span></div></div>
+    <div class="stat"><div class="l"><span>Presença em comissões${gl("comissoes")}</span><span>${d.comP} reuniões${rk(d,"com")}</span></div>${meter(pct(d.comP,tC))}<div class="l"><span class="empty">Faltas justificadas ${d.comAJ}, sem justificativa ${d.comANJ}</span></div></div>
+    <div class="stat"><div class="l"><span>Cota parlamentar usada${gl("cota")}</span><span>${brl(d.cota)}${rk(d,"cotaPct")}</span></div>${d.cotaPct==null?"":meter(d.cotaPct,true)}<div class="l"><span class="empty">${d.cotaPct==null?(d.cotaObs?esc(d.cotaObs):""):num(d.cotaPct)+"% do teto do ano"}</span></div></div>
+    <div class="stat"><div class="l"><span>Verba de gabinete usada${gl("verba")}</span><span>${brl(d.verba)}${rk(d,"verbaPct")}</span></div>${d.verbaPct==null?"":meter(d.verbaPct,true)}</div>
     ${d.despNov?`<div class="tile" style="margin-top:8px"><small>Gastos lançados em novembro (cota)</small><strong>${brl(d.despNov.total)}</strong> <span class="empty">em ${num(d.despNov.n)} notas</span></div>`:""}
     <div class="grid2">
-      <div class="tile"><small>Projetos de autoria</small><strong>${num(d.autoria)}</strong></div>
-      <div class="tile"><small>Projetos relatados</small><strong>${num(d.relatadas)}</strong></div>
-      <div class="tile"><small>Votações nominais</small><strong>${num(d.votacoes)}</strong></div>
-      <div class="tile"><small>Discursos</small><strong>${num(d.discursos)}</strong></div>
+      <div class="tile"><small>Projetos de autoria${gl("autoria")}</small><strong>${num(d.autoria)}</strong>${rk(d,"autoria")}</div>
+      <div class="tile"><small>Projetos relatados${gl("relatoria")}</small><strong>${num(d.relatadas)}</strong>${rk(d,"relatadas")}</div>
+      <div class="tile"><small>Votações nominais${gl("votacoes")}</small><strong>${num(d.votacoes)}</strong>${rk(d,"votacoes")}</div>
+      <div class="tile"><small>Discursos${gl("discursos")}</small><strong>${num(d.discursos)}</strong>${rk(d,"discursos")}</div>
     </div>
-    <div class="tile" style="margin-top:8px"><small>Assessores no gabinete</small><strong>${num(d.gabAtivos)} ativos</strong> <span class="empty">de ${num(d.gabTotal)} no ano</span><div class="crew" aria-hidden="true">${crew}</div></div>
+    <div class="tile" style="margin-top:8px"><small>Assessores no gabinete${gl("gabinete")}</small><strong>${num(d.gabAtivos)} ativos</strong> <span class="empty">de ${num(d.gabTotal)} no ano</span><div class="crew" aria-hidden="true">${crew}</div></div>
     <div class="grid2">
       <div class="tile"><small>Moradia em Brasília</small>${esc(d.moradia)}</div>
       <div class="tile"><small>Viagens oficiais</small><strong>${num(d.viagens)}</strong></div>
@@ -99,9 +99,11 @@ function card(d){
   <p style="margin:12px 0 0;display:flex;gap:10px;flex-wrap:wrap"><a href="https://www.camara.leg.br/deputados/${Number(d.id)}" target="_blank" rel="noopener">Página oficial na Câmara</a><button class="btn small" id="onlyFeed">Ver no bem-te-vi</button></p>`;
   el.innerHTML=h;
   document.getElementById("fbtn").onclick=()=>toggleFollow(d.id);
+  document.getElementById("cbtn").onclick=()=>{toggleCmp(d.id);card(d)};
+  document.getElementById("sbtn").onclick=()=>share(`${d.nome} (${d.partido}-SP) no Plenário de bolso`,location.origin+"/d/"+d.id,"smsg");
   document.getElementById("onlyFeed").onclick=()=>{tab="dep";renderTabs();renderFeed();document.getElementById("feed").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})};
 }
-function pick(d,scroll){if(!d)return;sel=d;card(d);renderList();renderTabs();if(tab==="dep")renderFeed();draw();if(scroll)document.getElementById("stage").scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"})}
+function pick(d,scroll,quiet){if(!d)return;sel=d;if(!quiet)setHash("d="+d.id);card(d);renderList();renderTabs();if(tab==="dep")renderFeed();draw();if(scroll)document.getElementById("stage").scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"})}
 
 function at(e){const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*SCENE.W/r.width,y=(e.clientY-r.top)*SCENE.H/r.height;let best=null,bd=110;for(const d of deps){const dx=d.seat.x-x,dy=d.seat.y-8-y,q=dx*dx+dy*dy;if(q<bd){bd=q;best=d}}return best}
 const tip=document.getElementById("tip");
@@ -195,14 +197,133 @@ document.getElementById("goSP").onclick=()=>document.getElementById("stage").scr
 const parties=[...new Set(deps.map(d=>d.partido))].sort();
 const fl=document.getElementById("filters");
 fl.innerHTML=`<button data-p="" aria-pressed="true">Todos</button>`+parties.map(p=>`<button data-p="${esc(p)}" aria-pressed="false"><span class="sw" style="background:${PC[p]||"#888"}"></span>${esc(p)} ${deps.filter(d=>d.partido===p).length}</button>`).join("");
-fl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;party=b.dataset.p||null;for(const x of fl.children)x.setAttribute("aria-pressed",String((x.dataset.p||null)===party));renderList();draw()});
+function setParty(p){party=p||null;for(const x of fl.children)x.setAttribute("aria-pressed",String((x.dataset.p||null)===party));renderList();draw()}
+fl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;setParty(b.dataset.p)});
 const q=document.getElementById("q");q.addEventListener("input",renderList);
 function renderList(){const t=q.value.trim().toLocaleLowerCase("pt-BR");
   const L=deps.filter(d=>(!party||d.partido===party)&&(!t||d.nome.toLocaleLowerCase("pt-BR").includes(t))).sort((a,b)=>a.nome.localeCompare(b.nome));
   document.getElementById("list").innerHTML=L.length?L.map(d=>`<button data-id="${d.id}" class="${d===sel?"sel":""}">${d.img?`<img class="px" src="${d.img}" alt="">`:""}${esc(d.nome)} <span class="empty">${esc(d.partido)}</span></button>`).join(""):`<p class="empty">Ninguém com esse nome na bancada.</p>`}
-document.getElementById("foot").innerHTML=META.rodape.map(p=>`<p>${p}</p>`).join("");
+document.getElementById("foot").innerHTML=META.rodape.map(p=>`<p>${p}</p>`).join("")+`<p><a href="/sobre">Sobre o site, como os números são calculados e glossário</a></p>`;
 
-renderTabs();renderFeed();renderScore();renderFollow();renderList();draw();
+/* métricas usadas no ranking da ficha, no comparar e no raio-x */
+const METRICS=[
+ {k:"pres",nome:"Presença no plenário",g:"presenca",best:1,pctv:1,f:d=>d.plenP==null?null:pct(d.plenP,d.plenP+(d.plenAJ??0)+(d.plenANJ??0))},
+ {k:"anj",nome:"Faltas sem justificativa no plenário",g:"faltas",best:-1,f:d=>d.plenANJ??null},
+ {k:"com",nome:"Presença em comissões",g:"comissoes",best:1,pctv:1,f:d=>d.comP==null?null:pct(d.comP,d.comP+(d.comAJ??0)+(d.comANJ??0))},
+ {k:"cotaPct",nome:"Cota parlamentar usada",g:"cota",best:0,pctv:1,f:d=>d.cotaPct??null},
+ {k:"verbaPct",nome:"Verba de gabinete usada",g:"verba",best:0,pctv:1,f:d=>d.verbaPct??null},
+ {k:"autoria",nome:"Projetos de autoria",g:"autoria",best:1,f:d=>d.autoria??null},
+ {k:"relatadas",nome:"Projetos relatados",g:"relatoria",best:1,f:d=>d.relatadas??null},
+ {k:"discursos",nome:"Discursos",g:"discursos",best:1,f:d=>d.discursos??null},
+ {k:"votacoes",nome:"Votações nominais",g:"votacoes",best:1,f:d=>d.votacoes??null},
+ {k:"gabAtivos",nome:"Assessores ativos",g:"gabinete",best:0,f:d=>d.gabAtivos??null},
+];
+const MK=Object.fromEntries(METRICS.map(m=>[m.k,m]));
+const fmtM=(m,v)=>v==null?"–":m.pctv?num(Math.round(v))+"%":num(Math.round(v*10)/10);
+const vals=(m,arr)=>arr.map(m.f).filter(v=>v!=null);
+const avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null;
+/* posição na bancada: 1º = maior número, empates dividem a posição */
+function rk(d,k){const m=MK[k],v=m.f(d);if(v==null)return"";const all=vals(m,deps);const r=1+all.filter(x=>x>v).length;return `<span class="rk" title="Posição na bancada de SP, do maior para o menor número">${r}º de ${all.length}</span>`}
+const gl=k=>`<a class="qm" href="/sobre#${k}" title="O que é isso? Abre o glossário" aria-label="O que é isso?">?</a>`;
+
+/* endereço da página: #d=id abre uma ficha, #c=id,id compara */
+function setHash(h){try{history.replaceState(null,"",location.pathname+location.search+"#"+h)}catch(e){}}
+async function share(title,url,msgId){const m=document.getElementById(msgId);
+  try{if(navigator.share){await navigator.share({title,url});return}
+    await navigator.clipboard.writeText(url);if(m)m.textContent="Link copiado"}
+  catch(e){if(e&&e.name==="AbortError")return;if(m)m.textContent=url}
+  if(m)setTimeout(()=>{m.textContent=""},4000)}
+
+/* comparar (até 3, fica neste navegador) */
+let cmp=store.get("pb-cmp",[]).filter(id=>byId.has(id)).slice(0,3);
+function toggleCmp(id){if(cmp.includes(id))cmp=cmp.filter(x=>x!==id);else{cmp.push(id);if(cmp.length>3)cmp.shift()}store.set("pb-cmp",cmp);renderCmp()}
+function renderCmp(){
+  const L=cmp.map(id=>byId.get(id));
+  const opts=[...deps].sort((a,b)=>a.nome.localeCompare(b.nome)).filter(d=>!cmp.includes(d.id)).map(d=>`<option value="${d.id}">${esc(d.nome)} (${esc(d.partido)})</option>`).join("");
+  document.getElementById("cmpbar").innerHTML=L.map(d=>`<span class="cmpchip"><span class="sw" style="background:${d.cor}"></span>${esc(d.nome)}<button data-rm="${d.id}" aria-label="Tirar ${esc(d.nome)} da comparação">×</button></span>`).join("")
+    +(L.length<3?`<select id="cmpAdd" aria-label="Adicionar deputado à comparação"><option value="">${L.length?"Adicionar mais um…":"Escolha um deputado…"}</option>${opts}</select>`:"")
+    +(L.length>=2?`<button class="btn small" id="cmpShare">Compartilhar comparação</button><span class="sharemsg" id="cmsg" role="status"></span>`:"");
+  const add=document.getElementById("cmpAdd");if(add)add.onchange=()=>{if(add.value){toggleCmp(Number(add.value));if(sel)card(sel)}};
+  const sh=document.getElementById("cmpShare");if(sh)sh.onclick=()=>{const u=location.origin+location.pathname+"#c="+cmp.join(",");setHash("c="+cmp.join(","));share("Comparação no Plenário de bolso",u,"cmsg")};
+  const el=document.getElementById("cmp");
+  if(!L.length){el.innerHTML=`<p class="empty">Escolha alguém acima ou toque em Comparar na ficha de um deputado.</p>`;return}
+  const row=m=>{const vs=L.map(m.f),ok=vs.filter(v=>v!=null);
+    const top=m.best&&ok.length>1?(m.best>0?Math.max(...ok):Math.min(...ok)):null;
+    const allSame=ok.length>1&&ok.every(v=>v===ok[0]);
+    return `<tr><th scope="row">${esc(m.nome)}${gl(m.g)}</th>${L.map((d,i)=>{const pa=avg(vals(m,deps.filter(x=>x.partido===d.partido)));
+      return `<td><span class="v${top!=null&&vs[i]===top&&!allSame?" best":""}">${fmtM(m,vs[i])}</span>${rk(d,m.k)}<small>média ${esc(d.partido)}: ${fmtM(m,pa)}</small></td>`}).join("")}<td><span class="v">${fmtM(m,avg(vals(m,deps)))}</span></td></tr>`};
+  let h=`<div class="tblw"><table class="cmp"><thead><tr><th scope="col">Número</th>${L.map(d=>`<th scope="col">${d.img?`<img class="px" src="${d.img}" alt="">`:""}<button data-id="${d.id}">${esc(d.nome)}</button><small style="display:block;font-family:'Old Standard TT',serif;font-weight:400;color:var(--mute)">${esc(d.partido)}</small></th>`).join("")}<th scope="col">Média da bancada</th></tr></thead><tbody>`;
+  h+=METRICS.map(row).join("");
+  if(VOTE)h+=`<tr><th scope="row">Voto em ${esc(VOTE.curto)}</th>${L.map(d=>`<td><span class="v">${esc(d.voto||"sem registro")}</span></td>`).join("")}<td><small>Sim ${num((VOTE.totais||{}).sim)} · Não ${num((VOTE.totais||{}).nao)} no plenário</small></td></tr>`;
+  h+=`<tr><th scope="row">Conquistas</th>${L.map(d=>`<td>${medalsOf(d).map(a=>esc(a.nome)).join(", ")||'<small>nenhuma</small>'}</td>`).join("")}<td></td></tr>`;
+  el.innerHTML=h+`</tbody></table></div>`;
+}
+document.getElementById("cmpbar").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(b){toggleCmp(Number(b.dataset.rm));if(sel)card(sel)}});
+
+/* raio-x dos partidos */
+const RCOLS=[["n","Deputados"],["pres","Presença no plenário"],["anj","Faltas sem justificativa"],["cotaPct","Cota usada"],["autoria","Projetos de autoria"],["discursos","Discursos"],["voto","Voto em "+(VOTE?VOTE.curto:"")]];
+let rsort="n";
+const PARTY=parties0().map(p=>{const m=deps.filter(d=>d.partido===p),r={p,n:m.length};for(const k of ["pres","anj","cotaPct","autoria","discursos"])r[k]=avg(vals(MK[k],m));
+  if(VOTE){const c={};m.forEach(d=>{if(d.voto)c[d.voto]=(c[d.voto]||0)+1});const top=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];r.voto=top?top[0]:null;r.votoN=top?top[1]:0;r.votoT=Object.values(c).reduce((s,v)=>s+v,0)}
+  return r});
+function parties0(){return [...new Set(deps.map(d=>d.partido))].sort()}
+function renderRaio(){
+  const L=[...PARTY].sort((a,b)=>rsort==="voto"?String(a.voto).localeCompare(String(b.voto)):((b[rsort]??-1)-(a[rsort]??-1))||a.p.localeCompare(b.p));
+  const cell=(r,k)=>k==="n"?num(r.n):k==="voto"?(r.voto?`${esc(r.voto)} <small>${r.votoN} de ${r.votoT}</small>`:"–"):fmtM(MK[k],r[k]);
+  document.getElementById("raio").innerHTML=`<table class="cmp"><thead><tr><th scope="col">Partido</th>${RCOLS.filter(c=>c[0]!=="voto"||VOTE).map(([k,l])=>`<th scope="col"><button data-sort="${k}" ${rsort===k?'aria-sort="descending"':""}>${esc(l)}</button></th>`).join("")}</tr></thead><tbody>
+  ${L.map(r=>`<tr><th scope="row"><button data-party="${esc(r.p)}"><span class="sw" style="background:${PC[r.p]||"#888"}"></span> ${esc(r.p)}</button></th>${RCOLS.filter(c=>c[0]!=="voto"||VOTE).map(([k])=>`<td><span class="v">${cell(r,k)}</span></td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+document.getElementById("raio").addEventListener("click",e=>{const s=e.target.closest("[data-sort]");if(s){rsort=s.dataset.sort;renderRaio();return}
+  const p=e.target.closest("[data-party]");if(p){setParty(p.dataset.party);document.getElementById("stage").scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"})}});
+function renderDestaques(){const out=[];
+  const topBy=(k,dir=1)=>{const m=MK[k];return deps.filter(d=>m.f(d)!=null).sort((a,b)=>dir*(m.f(b)-m.f(a))||a.nome.localeCompare(b.nome))[0]};
+  const line=(t,d,v)=>d?out.push(`<div class="alert">${t}: <button class="btn small" data-id="${d.id}">${esc(d.nome)} (${esc(d.partido)})</button> <span class="empty">${v}</span></div>`):0;
+  let d=topBy("autoria");line("Mais projetos de autoria",d,num(d.autoria));
+  d=topBy("discursos");line("Mais discursos no plenário",d,num(d.discursos));
+  d=topBy("relatadas");line("Mais projetos relatados",d,num(d.relatadas));
+  d=topBy("cotaPct",-1);line("Menor parte da cota usada",d,fmtM(MK.cotaPct,d.cotaPct));
+  const ferro=deps.filter(x=>x.plenP!=null&&x.plenAJ===0&&x.plenANJ===0).length;
+  out.push(`<div class="alert"><b>${ferro} de ${deps.length}</b> não faltaram nenhuma vez ao plenário em 2026. A média de presença da bancada é <b>${fmtM(MK.pres,avg(vals(MK.pres,deps)))}</b>.</div>`);
+  const big=[...PARTY].filter(r=>r.n>=3).sort((a,b)=>b.pres-a.pres);
+  if(big.length>1)out.push(`<div class="alert">Entre os partidos com 3 ou mais deputados, o mais presente no plenário é o <b>${esc(big[0].p)}</b> (${fmtM(MK.pres,big[0].pres)}) e o menos presente é o <b>${esc(big.at(-1).p)}</b> (${fmtM(MK.pres,big.at(-1).pres)}).</div>`);
+  document.getElementById("destaques").innerHTML=out.join("");
+}
+
+/* busca geral: deputados, projetos, gastos e posts do bem-te-vi */
+const norm=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const hayN=s=>norm(s).replace(/[^a-z0-9]+/g," ");
+const IDX=(()=>{const deps1=deps.map(d=>({d,h:hayN(`${d.nome} ${d.partido} ${d.sit||""}`)}));
+  const seen=new Set(),bills=[];
+  const addBill=(b,dep)=>{const key=b.idProp||b.sigla+dep;if(seen.has(key))return;seen.add(key);bills.push({b,dep,h:hayN(`${b.sigla||b.titulo} ${b.ementa||b.texto}`)})};
+  deps.forEach(d=>(d.bills||[]).forEach(b=>addBill(b,d)));
+  FEED.filter(p=>p.tipo==="proposicao").forEach(p=>addBill({sigla:p.titulo,ementa:p.texto,data:p.data,url:p.url,idProp:p.idProp},byId.get(p.dep)));
+  const gastos=deps.filter(d=>d.despNov&&d.despNov.maior).map(d=>({d,h:hayN(`${d.despNov.maior.tipo} ${d.nome} gasto cota despesa nota`)}));
+  const posts=FEED.filter(p=>p.tipo!=="proposicao").map(p=>({p,h:hayN(`${p.titulo||""} ${p.texto||""} ${p.fonte||""} ${KIND[p.tipo]||""}`)}));
+  return{deps1,bills,gastos,posts}})();
+const gq=document.getElementById("gq"),gres=document.getElementById("gres");
+function hl(text,q){const s=esc(text);if(!q)return s;const i=norm(s).indexOf(norm(esc(q)));return i<0?s:s.slice(0,i)+"<mark>"+s.slice(i,i+q.length)+"</mark>"+s.slice(i+q.length)}
+const cut=(s,n=110)=>{s=String(s||"");return s.length>n?s.slice(0,n-1)+"…":s};
+function runSearch(){const raw=gq.value.trim();if(raw.length<2){gres.innerHTML="";return}
+  const toks=norm(raw).split(/\s+/).filter(Boolean),hit=h=>toks.every(t=>(" "+h).includes(" "+t));
+  const grp=(title,arr,f)=>{if(!arr.length)return"";return `<div class="grp"><h3>${title} · ${arr.length}</h3>${arr.slice(0,6).map(f).join("")}${arr.length>6?`<p class="none">e mais ${arr.length-6}. Refine a busca.</p>`:""}</div>`};
+  const D1=IDX.deps1.filter(x=>hit(x.h)),B=IDX.bills.filter(x=>hit(x.h)),G=IDX.gastos.filter(x=>hit(x.h)),P=IDX.posts.filter(x=>hit(x.h));
+  let h=grp("Deputados",D1,({d})=>`<button class="hit" data-id="${d.id}">${hl(d.nome,raw)} <small>${esc(d.partido)} · ${esc(d.sit||"")}</small></button>`)
+   +grp("Projetos",B,({b,dep})=>{const u=safeUrl(b.url);const inner=`<b>${esc(b.sigla)}</b>${b.data?` <small style="display:inline">· ${esc(dt(b.data))}</small>`:""}<br>${hl(cut(b.ementa),raw)}${dep?`<small>${esc(dep.nome)} (${esc(dep.partido)})</small>`:""}`;
+      return u?`<a class="hit" href="${esc(u)}" target="_blank" rel="noopener">${inner}</a>`:`<button class="hit" ${dep?`data-id="${dep.id}"`:""}>${inner}</button>`})
+   +grp("Gastos de novembro",G,({d})=>`<button class="hit" data-id="${d.id}"><b>${brl(d.despNov.maior.valor)}</b> ${hl(d.despNov.maior.tipo,raw)}<small>maior nota de ${esc(d.nome)} · ${esc(dt(d.despNov.maior.data))}</small></button>`)
+   +grp("No bem-te-vi",P,({p})=>{const d=p.dep?byId.get(p.dep):null,u=safeUrl(p.url);const inner=`<b>${KIND[p.tipo]||"POST"}</b> ${hl(cut(p.titulo||p.texto,90),raw)}<small>${d?esc(d.nome)+" · ":""}${esc(dt(p.data))} · ${esc(p.fonte)}</small>`;
+      return d?`<button class="hit" data-id="${d.id}">${inner}</button>`:u?`<a class="hit" href="${esc(u)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="hit">${inner}</div>`});
+  gres.innerHTML=h||`<div class="grp"><p class="none">Nada encontrado para “${esc(raw)}” nos dados desta página.</p></div>`}
+gq.addEventListener("input",runSearch);
+gq.addEventListener("keydown",e=>{if(e.key==="Escape"){gq.value="";runSearch()}});
+
+renderTabs();renderFeed();renderScore();renderFollow();renderList();renderCmp();renderRaio();renderDestaques();draw();
 if(!reduce)setInterval(()=>{tick++;draw()},360);
-pick(deps.find(d=>d.id===META.inicial)||[...deps].sort((a,b)=>a.nome.localeCompare(b.nome))[0]);
+function fromHash(first){const h=location.hash;let m=h.match(/[#&]d=(\d+)/);
+  if(m&&byId.has(Number(m[1]))){pick(byId.get(Number(m[1])),false,true);document.getElementById("stage").scrollIntoView({block:"start"});return true}
+  m=h.match(/[#&]c=([\d,]+)/);
+  if(m){const ids=m[1].split(",").map(Number).filter(id=>byId.has(id)).slice(0,3);if(ids.length){cmp=ids;store.set("pb-cmp",cmp);renderCmp();if(sel)card(sel);document.getElementById("comparar").scrollIntoView({block:"start"})}}
+  return false}
+if(!fromHash(true))pick(deps.find(d=>d.id===META.inicial)||[...deps].sort((a,b)=>a.nome.localeCompare(b.nome))[0],false,true);
+addEventListener("hashchange",()=>fromHash(false));
 }

@@ -10,6 +10,8 @@ Retrato de 02/12/2026 (presença da sessão de 25/11/2026). Ainda não é ao viv
 ## Pastas
 
 - `public/` o site publicado no Firebase Hosting (HTML, JS, fontes e SDK do Firebase servidos pelo próprio site).
+- `public/sobre.html` página Sobre: fontes, como os números são calculados e glossário (escrita à mão, não é gerada).
+- `public/d/` e `public/og/` páginas e imagens de compartilhamento por deputado (geradas por `tools/share_pages.py`). O link `/d/{id}` mostra a prévia no WhatsApp e no X e abre a ficha em `/#d={id}`.
 - `public/reacoes.js` reações; `public/firebase-config.js` onde vai o ID da chave do reCAPTCHA.
 - `.firebaserc` liga a pasta ao projeto `plenariopocket` (não precisa de `firebase use`).
 - `firestore.rules` regras anti-spam: uma reação por id anônimo por item, contagem só muda de 1 em 1, uma ação a cada 3 s, todo o resto fechado.
@@ -37,9 +39,11 @@ Abra http://localhost:5002. No localhost o site fala com os emuladores, então d
 python3 -I fonte-v2/scripts/portrait.py        # só se mudar as fotos: gera dados/portraits.json
 python3 -I fonte-v2/scripts/build.py           # gera prototipos/v2/index.html
 python3 -I tools/port_v2.py prototipos/v2/index.html public/
+python3 -I tools/share_pages.py prototipos/v2/index.html public/   # páginas /d/{id} e imagens og/
 ```
 
 O `build.py` junta `dados/` com `fonte-v2/template.html` e `fonte-v2/scene.js`.
+O `share_pages.py` precisa de Pillow e usa as fontes de `public/fonts`.
 O `port_v2.py` tira os scripts embutidos, troca as fontes externas pelas locais e liga as reações ao Firestore.
 
 ## Publicar
