@@ -41,8 +41,11 @@
   function frase() {
     const s = seg(), fr = s.frases[st.j], g = ++st.ger;
     legenda();
+    let feito = false;
     const fim = () => {
-      if (g !== st.ger || !st.tocando) return;
+      // onend e a rede de segurança podem chegar os dois: só o primeiro conta
+      if (feito || g !== st.ger || !st.tocando) return;
+      feito = true; clearTimeout(st.timer);
       st.falando = false;
       if (st.j + 1 < s.frases.length) { st.j++; st.timer = setTimeout(() => g === st.ger && frase(), 220); }
       else if (st.i + 1 < st.ed.segmentos.length) { st.timer = setTimeout(() => { if (g !== st.ger) return; st.i++; st.j = 0; mostra(); frase(); }, 1100); }
