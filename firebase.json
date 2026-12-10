@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "plenariopocket",
     "public": "public",
     "ignore": [
       "firebase.json",
