@@ -22,7 +22,7 @@ const KEYEMO=Object.fromEntries(Object.entries(EMOKEY).map(([e,k])=>[k,e]));
 let rxMod=null,rxBusy=false;
 const MYRX_KEY="pdb.minhasReacoes";
 myRx=store.get(MYRX_KEY,{});
-function rxMsg(t){const h=document.querySelectorAll(".react .hint");h.forEach(x=>x.textContent=t);setTimeout(renderFeed,2500)}
+function rxMsg(t){const h=document.querySelectorAll("#rxhint");h.forEach(x=>x.textContent=t);setTimeout(renderFeed,2500)}
 document.getElementById("feed").addEventListener("click",async e=>{const b=e.target.closest(".react button");if(!b||!rxOn||rxBusy)return;
   const k=b.closest(".react").dataset.k,em=b.dataset.e;rxBusy=true;
   const prev=myRx[k];
