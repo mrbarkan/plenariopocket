@@ -55,53 +55,73 @@ let sel=null,party=null,hover=null,tick=0;
 function draw(){SCENE.draw(fb,deps,{tick,sel,hover,anim:!reduce,dim:party?d=>d.partido!==party:null,follow});img.data.set(fb.d);g.putImageData(img,0,0)}
 const pres=deps.filter(d=>d.sessao).length;
 document.getElementById("sesDate").textContent=dt(META.sessao);
-document.getElementById("ledL").innerHTML=`<span>PRESENTES ${pres}</span><span class="a">AUSENTES ${deps.length-pres}</span><small>SESSÃO ${esc(dt(META.sessao))}</small>`;
-if(VOTE){const t=VOTE.totais||{};document.getElementById("ledR").innerHTML=`<span>SIM ${num(t.sim)}</span><span class="a">NÃO ${num(t.nao)}</span><small>${esc(VOTE.curto||"")}</small>`}
-document.getElementById("hud").innerHTML=`<span class="chip">Retrato de <b>${esc(dt(META.gerado))}</b></span><span class="chip">Bancada <b>SP</b> · ${deps.length} deputados</span><span class="chip">Seguindo <b id="nf">${follow.size}</b></span>`;
+{const L=`<span>PRESENTES ${pres}</span><span class="a">AUSENTES ${deps.length-pres}</span><small>SESSÃO ${esc(dt(META.sessao))}</small>`;
+  let R="";if(VOTE){const t=VOTE.totais||{};R=`<span>SIM ${num(t.sim)}</span><span class="a">NÃO ${num(t.nao)}</span><small>${esc(VOTE.curto||"")}</small>`}
+  document.getElementById("ledL").innerHTML=L;document.getElementById("ledR").innerHTML=R;
+  document.getElementById("ledS").innerHTML=`<div>${L}</div>${R?`<div>${R}</div>`:""}`}
+document.getElementById("hud").innerHTML=`Retrato de <b>${esc(dt(META.gerado))}</b> · Bancada SP · ${deps.length} deputados · ainda não é ao vivo`;
+/* passador: no celular as mesas ficam pequenas demais para o dedo */
+const alpha=[...deps].sort((a,b)=>a.nome.localeCompare(b.nome));
+function step(n){const i=sel?alpha.indexOf(sel):0;pick(alpha[(i+n+alpha.length)%alpha.length])}
+document.getElementById("prev").onclick=()=>step(-1);
+document.getElementById("next").onclick=()=>step(1);
 
 function pct(a,b){return b?Math.round(100*a/b):0}
 function meter(p,warn){return `<div class="meter${warn?" warn":""}"><i style="width:${Math.max(0,Math.min(100,p))}%"></i></div>`}
-const enqueteBtn=b=>b.idProp?`<a class="btn small gold" href="https://www.camara.leg.br/enquetes/${Number(b.idProp)}" target="_blank" rel="noopener">Opinar na enquete oficial</a>`:"";
-function card(d){
+const enqueteBtn=b=>b.idProp?`<a class="btn small" href="https://www.camara.leg.br/enquetes/${Number(b.idProp)}" target="_blank" rel="noopener">Opinar na enquete oficial</a>`:"";
+let ctab="resumo";
+const CT=[["resumo","Resumo"],["presenca","Presença"],["gastos","Gastos"],["trabalho","Trabalho"]];
+const big=(lab,val,sub,cls)=>`<div class="tile"><small>${lab}</small><strong class="big${cls?" "+cls:""}">${val}</strong>${sub||""}</div>`;
+function card(d,focusTab){
   const el=document.getElementById("card");
   const tP=(d.plenP??0)+(d.plenAJ??0)+(d.plenANJ??0),tC=(d.comP??0)+(d.comAJ??0)+(d.comANJ??0);
   const crew=d.gabTotal==null?"":Array.from({length:Math.min(d.gabTotal,48)},(_,i)=>`<i class="${i<d.gabAtivos?"":"x"}"></i>`).join("");
-  const f=follow.has(d.id);
+  const f=follow.has(d.id),inC=cmp.includes(d.id),m=medalsOf(d);
   let h=`<div class="head">${d.img?`<img class="portrait px" src="${d.img}" alt="Retrato em pixel art de ${esc(d.nome)}, feito da foto oficial">`:`<span class="portrait none">sem foto</span>`}
   <div><h2>${esc(d.nome)}</h2><p class="who"><span class="sw" style="background:${d.cor}"></span> ${esc(d.partido)} · SP${d.sit?" · "+esc(d.sit):""}</p>
   <span class="badge ${d.sessao?"on":"off"}">${d.sessao?"Presente":"Ausente"} em ${esc(dt(META.sessao))}</span>
-  <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><button class="btn small" id="fbtn" aria-pressed="${f}">${f?"Seguindo ✓":"Seguir"}</button><button class="btn small" id="cbtn" aria-pressed="${cmp.includes(d.id)}">${cmp.includes(d.id)?"Comparando ✓":"Comparar"}</button><button class="btn small" id="sbtn">Compartilhar</button><span class="sharemsg" id="smsg" role="status"></span></div></div></div>`;
-  const m=medalsOf(d);
-  if(m.length)h+=`<div class="medals">${m.map(a=>`<span class="medal" title="${esc(a.regra)}"><img class="px" src="${a.img}" alt="">${esc(a.nome)}</span>`).join("")}</div>`;
-  if(d.plenP==null){h+=`<p class="note">${esc(d.flag||"Ficha incompleta.")}</p>`}
+  ${m.length?`<div class="medals">${m.map(a=>`<span class="medal" title="${esc(a.regra)}"><img class="px" src="${a.img}" alt="">${esc(a.nome)}</span>`).join("")}</div>`:""}</div></div>
+  <div class="actions"><button class="btn${f?"":" gold"}" id="fbtn" aria-pressed="${f}">${f?"Seguindo ✓":"Seguir"}</button><button class="btn" id="cbtn" aria-pressed="${inC}">${inC?"Comparando ✓":"Comparar"}</button><button class="btn" id="sbtn">Compartilhar</button><span class="sharemsg" id="smsg" role="status"></span></div>`;
+  const voto=VOTE&&d.voto?`<div class="tile"><small>Voto em ${esc(VOTE.curto)}</small><strong class="big">${esc(d.voto)}</strong><span class="rk">${esc(dt(VOTE.data))}</span></div>`:"";
+  if(d.plenP==null){h+=`<p class="note">${esc(d.flag||"Ficha incompleta.")}</p>${voto}`}
   else{
-    h+=`<div class="stat"><div class="l"><span>Presença no plenário em 2026${gl("presenca")}</span><span>${d.plenP} dias${rk(d,"pres")}</span></div>${meter(pct(d.plenP,tP))}<div class="l"><span class="empty">Faltas justificadas ${d.plenAJ}, sem justificativa ${d.plenANJ}</span></div></div>
+    h+=`<div class="ctabs" role="group" aria-label="Partes da ficha">${CT.map(([k,l])=>`<button data-ct="${k}" aria-pressed="${ctab===k}">${l}</button>`).join("")}</div><div class="panel">`;
+    if(ctab==="resumo")h+=`<div class="grid2">
+      ${big("Presença no plenário"+gl("presenca"),pct(d.plenP,tP)+"%",rk(d,"pres"),"ok")}
+      ${big("Cota parlamentar usada"+gl("cota"),d.cotaPct==null?brl(d.cota):num(Math.round(d.cotaPct))+"%",rk(d,"cotaPct"),"gold")}
+      ${big("Projetos de autoria"+gl("autoria"),num(d.autoria),rk(d,"autoria"))}
+      ${voto||big("Discursos"+gl("discursos"),num(d.discursos),rk(d,"discursos"))}
+    </div><p class="hint">A posição vai do maior para o menor número entre os ${deps.length} da bancada. <a href="/sobre">Como os números são calculados</a></p>`;
+    else if(ctab==="presenca")h+=`<div class="stat"><div class="l"><span>Presença no plenário em 2026${gl("presenca")}</span><span>${d.plenP} dias${rk(d,"pres")}</span></div>${meter(pct(d.plenP,tP))}<div class="l"><span class="empty">Faltas justificadas ${d.plenAJ}, sem justificativa ${d.plenANJ}</span></div></div>
     <div class="stat"><div class="l"><span>Presença em comissões${gl("comissoes")}</span><span>${d.comP} reuniões${rk(d,"com")}</span></div>${meter(pct(d.comP,tC))}<div class="l"><span class="empty">Faltas justificadas ${d.comAJ}, sem justificativa ${d.comANJ}</span></div></div>
-    <div class="stat"><div class="l"><span>Cota parlamentar usada${gl("cota")}</span><span>${brl(d.cota)}${rk(d,"cotaPct")}</span></div>${d.cotaPct==null?"":meter(d.cotaPct,true)}<div class="l"><span class="empty">${d.cotaPct==null?(d.cotaObs?esc(d.cotaObs):""):num(d.cotaPct)+"% do teto do ano"}</span></div></div>
-    <div class="stat"><div class="l"><span>Verba de gabinete usada${gl("verba")}</span><span>${brl(d.verba)}${rk(d,"verbaPct")}</span></div>${d.verbaPct==null?"":meter(d.verbaPct,true)}</div>
-    ${d.despNov?`<div class="tile" style="margin-top:8px"><small>Gastos lançados em novembro (cota)</small><strong>${brl(d.despNov.total)}</strong> <span class="empty">em ${num(d.despNov.n)} notas</span></div>`:""}
+    <div class="tile"><small>Votações nominais${gl("votacoes")}</small><strong>${num(d.votacoes)}</strong>${rk(d,"votacoes")}</div>`;
+    else if(ctab==="gastos")h+=`<div class="stat"><div class="l"><span>Cota parlamentar usada${gl("cota")}</span><span>${brl(d.cota)}${rk(d,"cotaPct")}</span></div>${d.cotaPct==null?"":meter(d.cotaPct,true)}<div class="l"><span class="empty">${d.cotaPct==null?(d.cotaObs?esc(d.cotaObs):""):num(d.cotaPct)+"% do teto do ano"}</span></div></div>
+    <div class="stat"><div class="l"><span>Verba de gabinete usada${gl("verba")}</span><span>${brl(d.verba)}${rk(d,"verbaPct")}</span></div>${d.verbaPct==null?"":meter(d.verbaPct,true)+`<div class="l"><span class="empty">${num(d.verbaPct)}% da verba do ano</span></div>`}</div>
     <div class="grid2">
+      ${d.despNov?`<div class="tile"><small>Gastos lançados em novembro (cota)</small><strong>${brl(d.despNov.total)}</strong><small>em ${num(d.despNov.n)} notas</small></div>`:""}
+      <div class="tile"><small>Assessores no gabinete${gl("gabinete")}</small><strong>${num(d.gabAtivos)} ativos</strong><small>de ${num(d.gabTotal)} no ano</small><div class="crew" aria-hidden="true">${crew}</div></div>
+      <div class="tile"><small>Moradia em Brasília</small>${esc(d.moradia)}</div>
+      <div class="tile"><small>Viagens oficiais</small><strong>${num(d.viagens)}</strong></div>
+    </div>
+    <p class="lock"><b>Em breve:</b> bens declarados ao TSE (casas, veículos, empresas).</p>`;
+    else{h+=`<div class="grid2">
       <div class="tile"><small>Projetos de autoria${gl("autoria")}</small><strong>${num(d.autoria)}</strong>${rk(d,"autoria")}</div>
       <div class="tile"><small>Projetos relatados${gl("relatoria")}</small><strong>${num(d.relatadas)}</strong>${rk(d,"relatadas")}</div>
       <div class="tile"><small>Votações nominais${gl("votacoes")}</small><strong>${num(d.votacoes)}</strong>${rk(d,"votacoes")}</div>
       <div class="tile"><small>Discursos${gl("discursos")}</small><strong>${num(d.discursos)}</strong>${rk(d,"discursos")}</div>
-    </div>
-    <div class="tile" style="margin-top:8px"><small>Assessores no gabinete${gl("gabinete")}</small><strong>${num(d.gabAtivos)} ativos</strong> <span class="empty">de ${num(d.gabTotal)} no ano</span><div class="crew" aria-hidden="true">${crew}</div></div>
-    <div class="grid2">
-      <div class="tile"><small>Moradia em Brasília</small>${esc(d.moradia)}</div>
-      <div class="tile"><small>Viagens oficiais</small><strong>${num(d.viagens)}</strong></div>
-    </div>`;
+    </div>${voto}`;
+      if(d.bills&&d.bills.length)h+=`<h3>Projetos recentes</h3><div class="bills">${d.bills.map(b=>`<div class="bill"><b>${esc(b.sigla)}</b>${b.data?` <span class="empty">· ${esc(dt(b.data))}</span>`:""}<br>${esc(b.ementa)}<div class="acts" style="margin-top:6px">${enqueteBtn(b)}${safeUrl(b.url)?`<a class="btn small" href="${esc(b.url)}" target="_blank" rel="noopener">Ficha do projeto</a>`:""}</div></div>`).join("")}</div>`}
+    h+=`</div>`;
     if(d.flag)h+=`<p class="note">${esc(d.flag)}</p>`;
   }
-  if(VOTE&&d.voto)h+=`<div class="tile" style="margin-top:8px"><small>Voto em ${esc(VOTE.curto)} (${esc(dt(VOTE.data))})</small><strong>${esc(d.voto)}</strong></div>`;
-  if(d.bills&&d.bills.length)h+=`<h3 style="margin-top:14px">Projetos recentes</h3><div class="bills">${d.bills.map(b=>`<div class="bill"><b>${esc(b.sigla)}</b>${b.data?` <span class="empty">· ${esc(dt(b.data))}</span>`:""}<br>${esc(b.ementa)}<div class="acts" style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">${enqueteBtn(b)}${safeUrl(b.url)?`<a class="btn small" href="${esc(b.url)}" target="_blank" rel="noopener">Ficha do projeto</a>`:""}</div></div>`).join("")}</div>`;
-  h+=`<div class="lock"><b>Bens declarados: casas, veículos, empresas.</b><br>Ainda trancado. Vem da declaração de bens ao TSE, que não consegui baixar daqui.</div>
-  <p style="margin:12px 0 0;display:flex;gap:10px;flex-wrap:wrap"><a href="https://www.camara.leg.br/deputados/${Number(d.id)}" target="_blank" rel="noopener">Página oficial na Câmara</a><button class="btn small" id="onlyFeed">Ver no bem-te-vi</button></p>`;
+  h+=`<p class="cardft"><button class="linkbtn" id="onlyFeed">Ver no bem-te-vi</button><a href="https://www.camara.leg.br/deputados/${Number(d.id)}" target="_blank" rel="noopener">Página oficial na Câmara</a></p>`;
   el.innerHTML=h;
   document.getElementById("fbtn").onclick=()=>toggleFollow(d.id);
   document.getElementById("cbtn").onclick=()=>{toggleCmp(d.id);card(d)};
   document.getElementById("sbtn").onclick=()=>share(`${d.nome} (${d.partido}-SP) no Plenário de bolso`,location.origin+"/d/"+d.id,"smsg");
-  document.getElementById("onlyFeed").onclick=()=>{tab="dep";renderTabs();renderFeed();document.getElementById("feed").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})};
+  document.getElementById("onlyFeed").onclick=()=>{tab="dep";feedN=8;renderTabs();renderFeed();document.getElementById("bemtevi").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})};
+  el.querySelectorAll("[data-ct]").forEach(b=>b.onclick=()=>{ctab=b.dataset.ct;card(d,true)});
+  if(focusTab){const b=el.querySelector(`[data-ct="${ctab}"]`);if(b)b.focus()}
 }
 function pick(d,scroll,quiet){if(!d)return;sel=d;if(!quiet)setHash("d="+d.id);card(d);renderList();renderTabs();if(tab==="dep")renderFeed();draw();if(scroll)document.getElementById("stage").scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"})}
 
@@ -123,7 +143,7 @@ function alertsFor(d){const a=[];
 function renderFollow(){
   document.getElementById("nf").textContent=follow.size;
   const fl=[...follow].map(id=>byId.get(id)).filter(Boolean);
-  document.getElementById("followNote").textContent=fl.length?"Avisos tirados dos dados desta página. A lista de quem você segue fica guardada só neste navegador.":"Abra a ficha de um deputado e toque em Seguir. Aqui aparecem as faltas, os votos e os gastos de quem você acompanha.";
+  document.getElementById("followNote").innerHTML=fl.length?"Avisos tirados dos dados desta página. A lista de quem você segue fica guardada só neste navegador.":"Ninguém ainda. Toque em <b>Seguir</b> na ficha de um deputado e as faltas, os votos e os gastos dessa pessoa aparecem aqui.";
   document.getElementById("alerts").innerHTML=fl.flatMap(d=>alertsFor(d).map(x=>({d,...x}))).sort((a,b)=>String(b.data).localeCompare(String(a.data))).map(x=>`<div class="alert"><b>${esc(x.d.nome)}</b> ${esc(x.t)} <span class="empty">· ${esc(dt(x.data))}</span></div>`).join("");
 }
 
@@ -132,24 +152,27 @@ let tab="all";
 const KIND={discurso:"DISCURSO",proposicao:"PROJETO",noticia:"NOTÍCIA",voto:"VOTAÇÃO",despesa:"GASTO",geral:"CÂMARA"};
 function renderTabs(){const t=[["all","Tudo"],["follow",`Seguindo (${follow.size})`]];if(sel)t.push(["dep",sel.nome]);t.push(["noticia","Só notícias"],["proposicao","Só projetos"]);
   document.getElementById("tabs").innerHTML=t.map(([k,l])=>`<button data-t="${k}" aria-pressed="${tab===k}">${esc(l)}</button>`).join("")}
-document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tab=b.dataset.t;renderTabs();renderFeed()});
+document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tab=b.dataset.t;feedN=8;renderTabs();renderFeed()});
 const EMO=["👍","❤️","👀","👎","🔥","💤"];
 let RX={},myRx={},rxOn=false,myId=null,rxDb=null;
-function rxHtml(p){const c=RX[p.k]||{},mine=myRx[p.k];return `<div class="react" data-k="${esc(p.k)}">${EMO.map(e=>`<button data-e="${e}" aria-pressed="${mine===e}" ${rxOn?"":"disabled"} aria-label="Reagir com ${e}">${e} ${c[e]||""}</button>`).join("")}<span class="hint">${rxOn?"reações do site, não é a consulta oficial":"reações do site, indisponíveis nesta visualização"}</span></div>`}
+let feedN=8;
+function rxHtml(p){const c=RX[p.k]||{},mine=myRx[p.k];return `<div class="react" data-k="${esc(p.k)}" role="group" aria-label="Reações">${EMO.map(e=>`<button data-e="${e}" aria-pressed="${mine===e}" ${rxOn?"":"disabled"} aria-label="Reagir com ${e}">${e} ${c[e]||""}</button>`).join("")}</div>`}
 function renderFeed(){
   let L=FEED;
   if(tab==="follow")L=L.filter(p=>p.dep&&follow.has(p.dep));
   else if(tab==="dep")L=L.filter(p=>sel&&p.dep===sel.id);
   else if(tab==="noticia"||tab==="proposicao")L=L.filter(p=>p.tipo===tab);
   const el=document.getElementById("feed");
+  document.getElementById("rxhint").textContent=(rxOn?"As reações são só deste site.":"Reações indisponíveis nesta visualização.")+" Para opinar de verdade, use a enquete oficial da Câmara nos projetos.";
   if(!L.length){el.innerHTML=`<p class="empty">${tab==="follow"?"Siga alguém para montar o seu feed.":"Nada nesta aba por enquanto."}</p>`;return}
-  el.innerHTML=L.slice(0,160).map(p=>{const d=p.dep?byId.get(p.dep):null,u=safeUrl(p.url);
+  el.innerHTML=L.slice(0,feedN).map(p=>{const d=p.dep?byId.get(p.dep):null,u=safeUrl(p.url);
     return `<article class="post">${d?(d.img?`<img class="av px" src="${d.img}" alt="">`:`<span class="av"></span>`):`<img class="av bird px" src="${birdURL}" alt="">`}
     <div><div class="meta"><b>${d?esc(d.nome):"Câmara dos Deputados"}</b>${d?`<span class="src">${esc(d.partido)}</span>`:""}<span class="kind">${KIND[p.tipo]||"POST"}</span><span class="src">${esc(dt(p.data))} · via ${esc(p.fonte)}</span></div>
     ${p.titulo?`<p><b>${esc(p.titulo)}</b></p>`:""}<p>${esc(p.texto)}</p>
-    <div class="acts">${u?`<a href="${esc(u)}" target="_blank" rel="noopener">Ver na fonte</a>`:""}${d?`<button class="btn small" data-id="${d.id}">Abrir ficha</button>`:""}${p.idProp?enqueteBtn(p):""}</div>
-    ${p.idProp?"":rxHtml(p)}</div></article>`}).join("");
+    <div class="postft"><div class="acts">${u?`<a href="${esc(u)}" target="_blank" rel="noopener">Ver na fonte</a>`:""}${d?`<button class="linkbtn" data-id="${d.id}">Abrir ficha</button>`:""}${p.idProp?enqueteBtn(p):""}</div>
+    ${p.idProp?"":rxHtml(p)}</div></div></article>`}).join("")+(L.length>feedN?`<button class="btn" data-more="1">Carregar mais posts <span class="rk">${feedN} de ${L.length}</span></button>`:"");
 }
+document.getElementById("feed").addEventListener("click",e=>{if(e.target.closest("[data-more]")){feedN+=12;renderFeed()}});
 /* reações do site no Firestore (reacoes.js). Ler as contagens não pede login
    nem reCAPTCHA; o id anônimo e o reCAPTCHA só entram na primeira reação. */
 const EMOKEY={"👍":"joinha","❤️":"coracao","👀":"olhos","👎":"deslike","🔥":"fogo","💤":"sono"};
@@ -157,7 +180,7 @@ const KEYEMO=Object.fromEntries(Object.entries(EMOKEY).map(([e,k])=>[k,e]));
 let rxMod=null,rxBusy=false;
 const MYRX_KEY="pdb.minhasReacoes";
 myRx=store.get(MYRX_KEY,{});
-function rxMsg(t){const h=document.querySelectorAll(".react .hint");h.forEach(x=>x.textContent=t);setTimeout(renderFeed,2500)}
+function rxMsg(t){const h=document.querySelectorAll("#rxhint");h.forEach(x=>x.textContent=t);setTimeout(renderFeed,2500)}
 document.getElementById("feed").addEventListener("click",async e=>{const b=e.target.closest(".react button");if(!b||!rxOn||rxBusy)return;
   const k=b.closest(".react").dataset.k,em=b.dataset.e;rxBusy=true;
   const prev=myRx[k];
@@ -172,38 +195,51 @@ document.getElementById("feed").addEventListener("click",async e=>{const b=e.tar
   RX=agg;rxOn=true;renderFeed()}catch(e){rxOn=false;renderFeed()}})();
 
 /* placar da semana */
-function rankList(t,arr,f){return `<div><h3>${t}</h3><ol>${arr.map(d=>`<li><button data-id="${d.id}"><span>${esc(d.nome)}</span><span>${f(d)}</span></button></li>`).join("")||'<li class="empty">sem dados</li>'}</ol></div>`}
+let voteOpen=false;
+const VC={"Sim":"#5fd38d","Não":"#d94a4a","Abstenção":"#7fb2ff","Obstrução":"#ffcc4d","Artigo 17":"#b48cff","não votou":"#6f8f99","sem registro":"#46606a"};
+const rowBtn=(d,v)=>`<li><button data-id="${d.id}">${d.img?`<img class="px" src="${d.img}" alt="">`:""}<span class="nm">${esc(d.nome)} <small>${esc(d.partido)}</small></span><span class="val">${v}</span></button></li>`;
+function rankList(t,arr,f,vazio){return `<div><h3>${t}</h3><ol>${arr.map(d=>rowBtn(d,f(d))).join("")||`<li class="empty">${vazio||"sem dados"}</li>`}</ol></div>`}
 function renderScore(){
   document.getElementById("weekNote").textContent="Faltas contadas pela Câmara no ano, gastos de novembro lançados até 02/12 e a votação mais quente da semana.";
   const faltas=deps.filter(d=>(d.plenANJ??0)>0).sort((a,b)=>b.plenANJ-a.plenANJ||a.nome.localeCompare(b.nome)).slice(0,5);
   const gastos=deps.filter(d=>d.despNov).sort((a,b)=>b.despNov.total-a.despNov.total).slice(0,5);
-  let h=`<div><h3>Mais faltas sem justificativa em 2026</h3><ol>${faltas.map(d=>`<li><button data-id="${d.id}"><span>${esc(d.nome)}</span><span>${d.plenANJ} ${d.plenANJ===1?"falta":"faltas"}</span></button></li>`).join("")||'<li class="empty">Ninguém da bancada tem falta sem justificativa.</li>'}</ol></div>`;
+  let h=rankList("Mais faltas sem justificativa em 2026",faltas,d=>`${d.plenANJ} ${d.plenANJ===1?"falta":"faltas"}`,"Ninguém da bancada tem falta sem justificativa.");
   h+=rankList("Mais gastos lançados em novembro",gastos,d=>brl(d.despNov.total));
   if(VOTE){const grp={};deps.forEach(d=>{const v=d.voto||"sem registro";(grp[v]=grp[v]||[]).push(d)});
     const order=["Sim","Não","Abstenção","Obstrução","Artigo 17","não votou","sem registro"];
     const keys=Object.keys(grp).sort((a,b)=>(order.indexOf(a)+99)%106-(order.indexOf(b)+99)%106);
-    h+=`<div><h3>Como a bancada votou</h3><p style="margin:4px 0 0;font-size:15px">${esc(VOTE.titulo)} · ${esc(dt(VOTE.data))}${safeUrl(VOTE.url)?` · <a href="${esc(VOTE.url)}" target="_blank" rel="noopener">fonte</a>`:""}</p>${VOTE.ementa?`<p class="empty" style="margin:2px 0 0;font-size:14px">${esc(VOTE.ementa)}</p>`:""}
-    <div class="votegrid">${keys.map(k=>`<div class="vg"><span class="lab">${esc(k)} · ${grp[k].length}</span>${grp[k].map(d=>`<button data-id="${d.id}" title="${esc(d.nome)}" aria-label="${esc(d.nome)}">${d.img?`<img class="px" src="${d.img}" alt="">`:""}</button>`).join("")}</div>`).join("")}</div>
-    ${VOTE.idProp?`<div style="margin-top:8px">${enqueteBtn(VOTE)}</div>`:""}</div>`}
+    const cor=k=>VC[k]||"#6f8f99";
+    h+=`<div><h3>Como a bancada votou</h3><div class="tile votecard"><p>${esc(VOTE.titulo)} · ${esc(dt(VOTE.data))}</p>
+    <div class="vbar" role="img" aria-label="${esc(keys.map(k=>`${k} ${grp[k].length}`).join(", "))}">${keys.map(k=>`<i style="width:${100*grp[k].length/deps.length}%;background:${cor(k)}"></i>`).join("")}</div>
+    <div class="vleg">${keys.map(k=>`<span><i style="background:${cor(k)}"></i> ${esc(k)} ${grp[k].length}</span>`).join("")}</div>
+    ${VOTE.ementa||safeUrl(VOTE.url)?`<p class="empty">${esc(VOTE.ementa||"")}${safeUrl(VOTE.url)?` <a href="${esc(VOTE.url)}" target="_blank" rel="noopener">fonte</a>`:""}</p>`:""}
+    <div class="acts"><button class="btn small" id="voteTgl" aria-expanded="${voteOpen}">${voteOpen?"Esconder quem votou":"Ver quem votou o quê"}</button>${VOTE.idProp?enqueteBtn(VOTE):""}</div>
+    ${voteOpen?`<div class="votegrid">${keys.map(k=>`<div class="vg"><span class="lab">${esc(k)} · ${grp[k].length}</span>${grp[k].map(d=>`<button data-id="${d.id}" title="${esc(d.nome)}" aria-label="${esc(d.nome)}">${d.img?`<img class="px" src="${d.img}" alt="">`:""}</button>`).join("")}</div>`).join("")}</div>`:""}</div></div>`}
   document.getElementById("score").innerHTML=h;
+  const tg=document.getElementById("voteTgl");if(tg)tg.onclick=()=>{voteOpen=!voteOpen;renderScore();document.getElementById("voteTgl").focus()};
 }
 /* conquistas */
-document.getElementById("ach").innerHTML=ACH.map(a=>`<div class="card"><img class="px" src="${a.img}" alt=""><div><h3>${esc(a.nome)}</h3><p>${esc(a.regra)}</p><div class="who2">${a.quem.length?a.quem.slice(0,12).map(d=>`<button data-id="${d.id}">${esc(d.nome)}</button>`).join("")+(a.quem.length>12?`<span class="empty">+${a.quem.length-12}</span>`:""):'<span class="empty">ninguém da bancada, por enquanto</span>'}</div></div></div>`).join("");
-/* mapa */
-const UF=[["RR",2,0],["AP",4,0],["AM",1,1],["PA",3,1],["MA",5,1],["CE",6,1],["RN",7,1],["AC",0,2],["RO",2,2],["MT",3,2],["TO",4,2],["PI",5,2],["PE",6,2],["PB",7,2],["MS",3,3],["GO",4,3],["BA",5,3],["AL",6,3],["SE",7,3],["DF",4,4],["MG",5,4],["ES",6,4],["SP",4,5],["RJ",5,5],["PR",3,6],["SC",3,7],["RS",3,8]];
-document.getElementById("map").innerHTML=UF.map(([u,c,r])=>`<button style="grid-column:${c+1};grid-row:${r+1}" class="${u==="SP"?"live":""}" ${u==="SP"?'id="goSP"':'aria-disabled="true" title="Em breve"'}>${u}</button>`).join("");
-document.getElementById("goSP").onclick=()=>document.getElementById("stage").scrollIntoView({behavior:reduce?"auto":"smooth"});
+document.getElementById("ach").innerHTML=ACH.map(a=>`<details class="achv"><summary><img class="px" src="${a.img}" alt=""><span class="nm"><b>${esc(a.nome)}</b><small>${esc(a.regra)}</small></span><span class="cnt" title="Deputados com esta medalha">${a.quem.length}</span></summary><div class="who2">${a.quem.length?a.quem.map(d=>`<button data-id="${d.id}">${esc(d.nome)}</button>`).join(""):'<span class="empty">ninguém da bancada, por enquanto</span>'}</div></details>`).join("");
 /* filtros e lista */
 const parties=[...new Set(deps.map(d=>d.partido))].sort();
+const pn=p=>deps.filter(d=>d.partido===p).length;
+const pOrd=[...parties].sort((a,b)=>pn(b)-pn(a)||a.localeCompare(b)),PSHOW=5;
 const fl=document.getElementById("filters");
-fl.innerHTML=`<button data-p="" aria-pressed="true">Todos</button>`+parties.map(p=>`<button data-p="${esc(p)}" aria-pressed="false"><span class="sw" style="background:${PC[p]||"#888"}"></span>${esc(p)} ${deps.filter(d=>d.partido===p).length}</button>`).join("");
-function setParty(p){party=p||null;for(const x of fl.children)x.setAttribute("aria-pressed",String((x.dataset.p||null)===party));renderList();draw()}
-fl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;setParty(b.dataset.p)});
+fl.innerHTML=`<button data-p="" aria-pressed="true">Todos <small>${deps.length}</small></button>`+pOrd.map((p,i)=>`<button data-p="${esc(p)}" aria-pressed="false"${i>=PSHOW?' class="more"':""}><span class="sw" style="background:${PC[p]||"#888"}"></span>${esc(p)} <small>${pn(p)}</small></button>`).join("")+(pOrd.length>PSHOW?`<button data-more="1" aria-expanded="false">+ ${pOrd.length-PSHOW} partidos</button>`:"");
+function openParties(o){fl.classList.toggle("open",o);const m=fl.querySelector("[data-more]");if(m){m.setAttribute("aria-expanded",String(o));m.textContent=o?"Menos partidos":`+ ${pOrd.length-PSHOW} partidos`}}
+function setParty(p){party=p||null;for(const x of fl.children)if(!x.dataset.more)x.setAttribute("aria-pressed",String((x.dataset.p||null)===party));
+  if(party&&pOrd.indexOf(party)>=PSHOW)openParties(true);renderList();draw()}
+fl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.more){openParties(!fl.classList.contains("open"));return}setParty(b.dataset.p)});
 const q=document.getElementById("q");q.addEventListener("input",renderList);
+let listAll=false;const LSHOW=12;
 function renderList(){const t=q.value.trim().toLocaleLowerCase("pt-BR");
   const L=deps.filter(d=>(!party||d.partido===party)&&(!t||d.nome.toLocaleLowerCase("pt-BR").includes(t))).sort((a,b)=>a.nome.localeCompare(b.nome));
-  document.getElementById("list").innerHTML=L.length?L.map(d=>`<button data-id="${d.id}" class="${d===sel?"sel":""}">${d.img?`<img class="px" src="${d.img}" alt="">`:""}${esc(d.nome)} <span class="empty">${esc(d.partido)}</span></button>`).join(""):`<p class="empty">Ninguém com esse nome na bancada.</p>`}
-document.getElementById("foot").innerHTML=META.rodape.map(p=>`<p>${p}</p>`).join("")+`<p><a href="/sobre">Sobre o site, como os números são calculados e glossário</a></p>`;
+  const canCut=!t&&!party&&L.length>LSHOW;
+  document.getElementById("list").innerHTML=L.length?(canCut&&!listAll?L.slice(0,LSHOW):L).map(d=>`<button data-id="${d.id}" class="${d===sel?"sel":""}">${d.img?`<img class="px" src="${d.img}" alt="">`:""}<span class="nm">${esc(d.nome)}</span><small>${esc(d.partido)}</small></button>`).join(""):`<p class="empty">Ninguém com esse nome na bancada.</p>`;
+  const mb=document.getElementById("listMore");mb.hidden=!canCut;mb.textContent=listAll?"Mostrar menos":`Mostrar os ${L.length} deputados`}
+document.getElementById("listMore").onclick=()=>{listAll=!listAll;renderList()};
+{const FT=["De onde vêm os dados","O que isto é","Enquetes e reações"];
+  document.getElementById("foot").innerHTML=META.rodape.slice(0,FT.length).map((p,i)=>`<div><h3>${FT[i]}</h3><p>${p}</p></div>`).join("")+`<p class="more"><a href="/sobre">Sobre o site, como os números são calculados e glossário</a></p>`}
 
 /* métricas usadas no ranking da ficha, no comparar e no raio-x */
 const METRICS=[
@@ -252,7 +288,7 @@ function renderCmp(){
     const allSame=ok.length>1&&ok.every(v=>v===ok[0]);
     return `<tr><th scope="row">${esc(m.nome)}${gl(m.g)}</th>${L.map((d,i)=>{const pa=avg(vals(m,deps.filter(x=>x.partido===d.partido)));
       return `<td><span class="v${top!=null&&vs[i]===top&&!allSame?" best":""}">${fmtM(m,vs[i])}</span>${rk(d,m.k)}<small>média ${esc(d.partido)}: ${fmtM(m,pa)}</small></td>`}).join("")}<td><span class="v">${fmtM(m,avg(vals(m,deps)))}</span></td></tr>`};
-  let h=`<div class="tblw"><table class="cmp"><thead><tr><th scope="col">Número</th>${L.map(d=>`<th scope="col">${d.img?`<img class="px" src="${d.img}" alt="">`:""}<button data-id="${d.id}">${esc(d.nome)}</button><small style="display:block;font-family:'Old Standard TT',serif;font-weight:400;color:var(--mute)">${esc(d.partido)}</small></th>`).join("")}<th scope="col">Média da bancada</th></tr></thead><tbody>`;
+  let h=`<div class="tblw"><table class="cmp"><thead><tr><th scope="col">Número</th>${L.map(d=>`<th scope="col">${d.img?`<img class="px" src="${d.img}" alt="">`:""}<button data-id="${d.id}">${esc(d.nome)}</button><small style="display:block;font-weight:400;color:var(--mute)">${esc(d.partido)}</small></th>`).join("")}<th scope="col">Média da bancada</th></tr></thead><tbody>`;
   h+=METRICS.map(row).join("");
   if(VOTE)h+=`<tr><th scope="row">Voto em ${esc(VOTE.curto)}</th>${L.map(d=>`<td><span class="v">${esc(d.voto||"sem registro")}</span></td>`).join("")}<td><small>Sim ${num((VOTE.totais||{}).sim)} · Não ${num((VOTE.totais||{}).nao)} no plenário</small></td></tr>`;
   h+=`<tr><th scope="row">Conquistas</th>${L.map(d=>`<td>${medalsOf(d).map(a=>esc(a.nome)).join(", ")||'<small>nenhuma</small>'}</td>`).join("")}<td></td></tr>`;
@@ -267,25 +303,31 @@ const PARTY=parties0().map(p=>{const m=deps.filter(d=>d.partido===p),r={p,n:m.le
   if(VOTE){const c={};m.forEach(d=>{if(d.voto)c[d.voto]=(c[d.voto]||0)+1});const top=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];r.voto=top?top[0]:null;r.votoN=top?top[1]:0;r.votoT=Object.values(c).reduce((s,v)=>s+v,0)}
   return r});
 function parties0(){return [...new Set(deps.map(d=>d.partido))].sort()}
+let raioAll=false;const RSHOW=6;
 function renderRaio(){
-  const L=[...PARTY].sort((a,b)=>rsort==="voto"?String(a.voto).localeCompare(String(b.voto)):((b[rsort]??-1)-(a[rsort]??-1))||a.p.localeCompare(b.p));
+  const L0=[...PARTY].sort((a,b)=>rsort==="voto"?String(a.voto).localeCompare(String(b.voto)):((b[rsort]??-1)-(a[rsort]??-1))||a.p.localeCompare(b.p));
+  const L=raioAll?L0:L0.slice(0,RSHOW);
   const cell=(r,k)=>k==="n"?num(r.n):k==="voto"?(r.voto?`${esc(r.voto)} <small>${r.votoN} de ${r.votoT}</small>`:"–"):fmtM(MK[k],r[k]);
   document.getElementById("raio").innerHTML=`<table class="cmp"><thead><tr><th scope="col">Partido</th>${RCOLS.filter(c=>c[0]!=="voto"||VOTE).map(([k,l])=>`<th scope="col"><button data-sort="${k}" ${rsort===k?'aria-sort="descending"':""}>${esc(l)}</button></th>`).join("")}</tr></thead><tbody>
   ${L.map(r=>`<tr><th scope="row"><button data-party="${esc(r.p)}"><span class="sw" style="background:${PC[r.p]||"#888"}"></span> ${esc(r.p)}</button></th>${RCOLS.filter(c=>c[0]!=="voto"||VOTE).map(([k])=>`<td><span class="v">${cell(r,k)}</span></td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  const mb=document.getElementById("raioMore");mb.hidden=L0.length<=RSHOW;mb.textContent=raioAll?"Mostrar menos":`Mostrar os ${L0.length} partidos`;
 }
+document.getElementById("raioMore").onclick=()=>{raioAll=!raioAll;renderRaio()};
 document.getElementById("raio").addEventListener("click",e=>{const s=e.target.closest("[data-sort]");if(s){rsort=s.dataset.sort;renderRaio();return}
   const p=e.target.closest("[data-party]");if(p){setParty(p.dataset.party);document.getElementById("stage").scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"})}});
 function renderDestaques(){const out=[];
   const topBy=(k,dir=1)=>{const m=MK[k];return deps.filter(d=>m.f(d)!=null).sort((a,b)=>dir*(m.f(b)-m.f(a))||a.nome.localeCompare(b.nome))[0]};
-  const line=(t,d,v)=>d?out.push(`<div class="alert">${t}: <button class="btn small" data-id="${d.id}">${esc(d.nome)} (${esc(d.partido)})</button> <span class="empty">${v}</span></div>`):0;
+  const line=(t,d,v)=>d?out.push(`<div class="tile"><strong class="big gold">${v}</strong><small>${t}: <button class="linkbtn" data-id="${d.id}">${esc(d.nome)} (${esc(d.partido)})</button></small></div>`):0;
+  const ferro=deps.filter(x=>x.plenP!=null&&x.plenAJ===0&&x.plenANJ===0).length;
+  out.push(`<div class="tile"><strong class="big gold">${ferro} de ${deps.length}</strong><small>não faltaram nenhuma vez ao plenário em 2026</small></div>`);
+  out.push(`<div class="tile"><strong class="big gold">${fmtM(MK.pres,avg(vals(MK.pres,deps)))}</strong><small>é a média de presença da bancada no plenário</small></div>`);
   let d=topBy("autoria");line("Mais projetos de autoria",d,num(d.autoria));
   d=topBy("discursos");line("Mais discursos no plenário",d,num(d.discursos));
   d=topBy("relatadas");line("Mais projetos relatados",d,num(d.relatadas));
   d=topBy("cotaPct",-1);line("Menor parte da cota usada",d,fmtM(MK.cotaPct,d.cotaPct));
-  const ferro=deps.filter(x=>x.plenP!=null&&x.plenAJ===0&&x.plenANJ===0).length;
-  out.push(`<div class="alert"><b>${ferro} de ${deps.length}</b> não faltaram nenhuma vez ao plenário em 2026. A média de presença da bancada é <b>${fmtM(MK.pres,avg(vals(MK.pres,deps)))}</b>.</div>`);
-  const big=[...PARTY].filter(r=>r.n>=3).sort((a,b)=>b.pres-a.pres);
-  if(big.length>1)out.push(`<div class="alert">Entre os partidos com 3 ou mais deputados, o mais presente no plenário é o <b>${esc(big[0].p)}</b> (${fmtM(MK.pres,big[0].pres)}) e o menos presente é o <b>${esc(big.at(-1).p)}</b> (${fmtM(MK.pres,big.at(-1).pres)}).</div>`);
+  const bigP=[...PARTY].filter(r=>r.n>=3).sort((a,b)=>b.pres-a.pres);
+  if(bigP.length>1){out.push(`<div class="tile"><strong class="big gold">${esc(bigP[0].p)} ${fmtM(MK.pres,bigP[0].pres)}</strong><small>partido mais presente no plenário, entre os com 3 ou mais deputados</small></div>`);
+    out.push(`<div class="tile"><strong class="big gold">${esc(bigP.at(-1).p)} ${fmtM(MK.pres,bigP.at(-1).pres)}</strong><small>partido menos presente no plenário, entre os com 3 ou mais deputados</small></div>`)}
   document.getElementById("destaques").innerHTML=out.join("");
 }
 
