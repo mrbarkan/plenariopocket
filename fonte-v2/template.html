@@ -16,260 +16,360 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&family=IBM+Plex+Sans:ital,wght@0,400;0,700;1,400&family=Pixelify+Sans:wght@700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: jogo de gestão em pixel art, com números sérios e sempre com fonte e data.
    IDEA: o painel do plenário virou um jogo de bolso; cada mesa é um deputado.
-   COLOUR and TYPE: noite azul-petróleo, carpete verde da Câmara, madeira, dourado; Pixelify Sans nos títulos, Old Standard TT no texto, Courier Prime em números e etiquetas.
-   LAYOUT: cena e ficha no topo, feed bem-te-vi ao lado do placar, conquistas e mapa embaixo. */
-:root{color-scheme:dark;--bg:#0f1f27;--panel:#17323d;--panel2:#1f4150;--ink:#f4efe2;--mute:#a9c1c7;--gold:#ffcc4d;--red:#ff6b6b;--green:#5fd38d;--line:#0a151a;--blue:#7fb2ff}
+   COLOUR and TYPE: noite azul-petróleo, carpete verde da Câmara, madeira, dourado; Pixelify Sans nos títulos, IBM Plex Sans no texto, Courier Prime em números e etiquetas.
+   LAYOUT: plenário e ficha no topo (no celular a ficha vem logo depois do plenário), placar da semana, bem-te-vi ao lado das conquistas, comparar, partidos e bancada.
+   REGRAS: um só botão dourado por tela (Seguir); todo controle com 44px de altura; bordas de 3px. */
+:root{color-scheme:dark;--bg:#0f1f27;--panel:#17323d;--panel2:#1f4150;--deep:#0b1a20;--ink:#f4efe2;--mute:#a9c1c7;--gold:#ffcc4d;--red:#ff6b6b;--green:#5fd38d;--line:#0a151a;--edge:#3f7384;--blue:#7fb2ff}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Old Standard TT",Georgia,serif;overflow-x:clip}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Pixelify Sans",monospace;font-weight:700;line-height:1.1;margin:0}
-h1{font-size:clamp(24px,4vw,38px)}
-h2{font-size:20px}
-h3{font-size:15px}
+h1{font-size:clamp(24px,3vw,28px)}
+h2{font-size:24px}
+h3{font-size:17px}
 a{color:var(--gold)}
+a:hover{color:#ffe08a}
+small{font-size:14px;color:var(--mute)}
 img.px,canvas.px{image-rendering:pixelated}
-.wrap{max-width:1280px;margin:0 auto;padding:clamp(16px,3vw,28px) max(4vw,16px)}
-header.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:16px}
-.brand{display:flex;gap:14px;align-items:center}
-.brand canvas{width:120px;height:50px;flex:none}
-.sub{color:var(--mute);margin:4px 0 0;max-width:62ch}
-.hud{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font-family:"Courier Prime",monospace;font-weight:700;font-size:12px;background:var(--panel);border:3px solid var(--line);box-shadow:inset 0 -3px 0 #0003;padding:6px 10px;white-space:nowrap}
-.chip b{color:var(--gold)}
-.game{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start}
-.stage{position:relative;border:4px solid var(--line);box-shadow:0 0 0 3px #335c6b,8px 8px 0 #0006;background:#0d1d25}
-.stage canvas{display:block;width:100%;height:auto;cursor:pointer;touch-action:manipulation}
-.led{position:absolute;top:2.6%;width:19.3%;height:11%;display:flex;flex-direction:column;justify-content:center;align-items:center;font-family:"Courier Prime",monospace;font-weight:700;font-size:clamp(7px,1.15vw,13px);line-height:1.15;color:#7dff9b;text-shadow:0 0 6px #4f4;pointer-events:none;text-align:center}
-.led.l{left:5.2%}.led.r{left:75.5%}
-.led .a{color:#ff7b7b;text-shadow:0 0 6px #f44}
-.led small{font-size:.75em;color:#ffd77a;text-shadow:none}
-.tip{position:absolute;pointer-events:none;background:#081014;border:2px solid var(--gold);padding:2px 8px;font-size:14px;white-space:nowrap;transform:translate(-50%,-140%);display:none;z-index:2}
-.legend{display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px 10px;font-size:14px;color:var(--mute);background:#0b1a20;border-top:3px solid var(--line)}
-.win{background:var(--panel);border:4px solid var(--line);box-shadow:inset 0 0 0 3px #3f7384,8px 8px 0 #0006;padding:16px}
-.head{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start}
-.portrait{width:96px;height:120px;border:3px solid var(--line);box-shadow:0 0 0 3px #3f7384;background:#0b1a20;display:block}
-.portrait.none{display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:12px;text-align:center}
-.badge{font-family:"Courier Prime",monospace;font-weight:700;font-size:11px;padding:3px 7px;border:2px solid var(--line);white-space:nowrap;display:inline-block}
-.on{background:#1f6b45;color:#dfffe9}.off{background:#7a2a2a;color:#ffe3e3}
-.who{color:var(--mute);margin:4px 0 8px;font-size:15px}
-.btn{font:inherit;font-size:15px;color:var(--ink);background:var(--panel2);border:3px solid var(--line);min-height:40px;padding:4px 12px;cursor:pointer;box-shadow:inset 0 -3px 0 #0004}
-.btn:hover{background:#2a5466}
-.btn.gold{background:#7a5a12;color:#fff4d1}
-.btn.small{min-height:34px;font-size:14px;padding:2px 10px}
-.stat{margin:10px 0}
-.stat .l{display:flex;justify-content:space-between;gap:10px;font-size:15px}
-.stat .l span:last-child{font-family:"Courier Prime",monospace;font-weight:700;font-size:12px;white-space:nowrap;text-align:right}
-.meter{height:12px;background:#0b1a20;border:2px solid var(--line);margin-top:4px}
-.meter i{display:block;height:100%;background:var(--green);box-shadow:inset 0 -3px 0 #0003}
-.meter.warn i{background:var(--gold)}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
-.tile{background:var(--panel2);border:3px solid var(--line);padding:7px 10px}
-.tile small{display:block;color:var(--mute);font-size:13px}
-.tile strong{font-family:"Courier Prime",monospace;font-weight:700;font-size:17px}
-.crew{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
-.crew i{width:8px;height:12px;background:linear-gradient(#e9b98f 0 40%,#4a7fd6 40%);display:block}
-.crew i.x{opacity:.3}
-.lock{margin-top:12px;background:#0b1a20;border:3px dashed #3f7384;padding:10px;color:var(--mute);font-size:15px}
-.lock b{color:var(--ink)}
-.note{color:var(--gold);font-size:14px;margin-top:10px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:20px max(4vw,16px) 40px}
 .empty{color:var(--mute)}
-.medals{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.medal{display:flex;align-items:center;gap:6px;background:#0b1a20;border:2px solid var(--line);padding:3px 8px 3px 4px;font-size:13px}
-.medal img{width:20px;height:20px}
-.bills{margin-top:10px;display:grid;gap:6px}
-.bill{background:#0b1a20;border:2px solid var(--line);padding:8px 10px;font-size:14px}
-.bill b{font-family:"Courier Prime",monospace;font-weight:700;font-size:12px;color:var(--gold)}
-.band{margin-top:28px}
-.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
-/* feed bem-te-vi */
-.feedhd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.feedhd canvas{width:36px;height:36px}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.tabs button{font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:3px solid var(--line);min-height:40px;padding:2px 10px;cursor:pointer}
-.tabs button[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:-3px}
-.feed{display:grid;gap:8px;max-height:980px;overflow:auto;padding-right:4px}
-.post{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;background:var(--panel);border:3px solid var(--line);padding:10px}
-.post .av{width:44px;height:55px;border:2px solid var(--line);background:#0b1a20;display:block}
-.post .av.bird{height:44px}
-.post .meta{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;font-size:14px}
-.post .meta b{font-size:15px}
-.post .meta .src{color:var(--mute)}
-.post .kind{font-family:"Courier Prime",monospace;font-weight:700;font-size:10px;padding:1px 5px;border:2px solid var(--line);background:#0b1a20}
-.post p{margin:4px 0 6px;font-size:15px;overflow-wrap:anywhere}
-.post .acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
-.react{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
-.react button{font:inherit;font-size:14px;background:#0b1a20;color:var(--ink);border:2px solid var(--line);min-height:34px;min-width:44px;padding:0 6px;cursor:pointer}
-.react button[aria-pressed=true]{border-color:var(--gold);background:#3a2f10}
-.react .hint{font-size:12px;color:var(--mute)}
-/* placar */
-.score{display:grid;gap:12px}
-.score ol{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
-.score li button{width:100%;display:flex;justify-content:space-between;gap:8px;font:inherit;font-size:15px;text-align:left;color:var(--ink);background:var(--panel2);border:3px solid var(--line);min-height:40px;padding:4px 10px;cursor:pointer}
-.score li button span:last-child{font-family:"Courier Prime",monospace;font-weight:700;font-size:12px;white-space:nowrap}
-.votegrid{display:grid;gap:8px;margin-top:8px}
-.vg{display:flex;flex-wrap:wrap;gap:3px;align-items:center}
-.vg .lab{font-family:"Courier Prime",monospace;font-weight:700;font-size:12px;width:100%}
-.vg button{padding:0;border:2px solid var(--line);background:#0b1a20;cursor:pointer;width:30px;height:37px}
-.vg button img{width:26px;height:33px;display:block}
-/* conquistas */
-.ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
-.ach .card{background:var(--panel);border:3px solid var(--line);padding:10px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px}
-.ach .card img{width:40px;height:40px}
-.ach .card p{margin:2px 0 6px;color:var(--mute);font-size:14px}
-.ach .who2{display:flex;flex-wrap:wrap;gap:4px}
-.ach .who2 button{font:inherit;font-size:13px;color:var(--ink);background:#0b1a20;border:2px solid var(--line);min-height:32px;padding:0 6px;cursor:pointer}
-/* mapa */
-.mapw{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:20px;align-items:start}
-.map{display:grid;grid-template-columns:repeat(8,44px);grid-auto-rows:44px;gap:4px}
-.map button{font-family:"Courier Prime",monospace;font-weight:700;font-size:12px;border:3px solid var(--line);background:#16303a;color:#6f8f99;cursor:not-allowed;padding:0}
-.map button.live{background:#2f7d4e;color:#fff;cursor:pointer;box-shadow:inset 0 -4px 0 #0004;outline:3px solid var(--gold);outline-offset:-3px}
-/* filtros e lista */
-.filters{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.filters button,.list button{font:inherit;color:var(--ink);background:var(--panel);border:3px solid var(--line);min-height:44px;padding:4px 10px;cursor:pointer}
-.filters button{font-size:15px;display:flex;align-items:center;gap:6px}
-.filters button[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:-3px}
+.hint{color:var(--mute);font-size:15px;margin:0}
+.lab{font-family:"Courier Prime",monospace;font-weight:700;font-size:13px;color:var(--mute);text-transform:uppercase;margin:0}
+.lab b{color:var(--gold)}
 .sw{width:12px;height:12px;border:2px solid var(--line);display:inline-block;flex:none}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.search{font:inherit;font-size:16px;width:min(100%,360px);min-height:44px;background:#0b1a20;color:var(--ink);border:3px solid var(--line);padding:6px 10px}
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;margin-top:10px}
-.list button{text-align:left;display:flex;gap:8px;align-items:center;font-size:15px}
-.list button.sel{outline:3px solid var(--gold);outline-offset:-3px}
-.list img{width:24px;height:30px;flex:none;border:2px solid var(--line)}
-.alerts{display:grid;gap:6px;margin-top:8px}
-.alert{background:#0b1a20;border:2px solid var(--line);border-left:6px solid var(--gold);padding:6px 10px;font-size:14px}
-footer{margin-top:34px;color:var(--mute);font-size:14px;border-top:3px solid var(--panel);padding-top:14px}
-footer p{margin:6px 0;max-width:95ch}
-/* navegação e busca geral */
-.nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.nav a{font-family:"Courier Prime",monospace;font-weight:700;font-size:13px;color:var(--ink);text-decoration:none;background:var(--panel2);border:3px solid var(--line);padding:4px 10px;min-height:34px;display:inline-flex;align-items:center}
-.nav a:hover{background:#2a5466}
-.gsearch{margin:0 0 18px}
-.gsearch .search{width:100%;max-width:none}
-.gres{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:8px}
+/* cabeçalho */
+header.top{display:grid;gap:12px;margin-bottom:24px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink)}
+.brand:hover{color:var(--ink)}
+.brand canvas{width:96px;height:40px;flex:none}
+.gsearch{flex:999 1 300px;display:flex}
+.search{font:inherit;font-size:16px;width:100%;min-height:44px;background:var(--deep);color:var(--ink);border:3px solid var(--line);box-shadow:inset 0 0 0 2px #335c6b;padding:6px 12px}
+.nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-family:"Courier Prime",monospace;font-weight:700;font-size:14px}
+.nav a{min-height:44px;display:inline-flex;align-items:center}
+.intro{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;justify-content:space-between;border-top:3px solid var(--panel);padding-top:10px}
+.sub{margin:0;font-size:clamp(17px,2vw,19px)}
+.status{margin:0;font-family:"Courier Prime",monospace;font-weight:700;font-size:13px;color:var(--mute)}
+.status b{color:var(--gold)}
+.gres{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
 .gres:empty{display:none}
 .gres .grp{background:var(--panel);border:3px solid var(--line);padding:10px}
 .gres .grp h3{margin-bottom:6px}
-.gres button.hit,.gres a.hit{display:block;width:100%;text-align:left;font:inherit;font-size:14px;color:var(--ink);background:#0b1a20;border:2px solid var(--line);padding:6px 8px;margin-top:4px;cursor:pointer;text-decoration:none}
+.gres button.hit,.gres a.hit,.gres div.hit{display:block;width:100%;min-height:44px;text-align:left;font:inherit;font-size:15px;color:var(--ink);background:var(--deep);border:2px solid var(--line);padding:6px 8px;margin-top:4px;cursor:pointer;text-decoration:none}
 .gres .hit b{font-family:"Courier Prime",monospace;font-weight:700;font-size:12px;color:var(--gold)}
-.gres .hit small{display:block;color:var(--mute);font-size:12px}
+.gres .hit small{display:block;font-size:13px}
 .gres mark{background:#7a5a12;color:#fff4d1}
 .gres .none{color:var(--mute);margin:0}
-/* ranking dentro da ficha */
-.rk{font-family:"Courier Prime",monospace;font-weight:700;font-size:11px;color:var(--mute);margin-left:6px;white-space:nowrap}
-.qm{font-family:"Courier Prime",monospace;font-weight:700;font-size:11px;color:var(--mute);text-decoration:none;border:2px solid #3f7384;padding:0 4px;margin-left:4px}
-.sharemsg{font-size:13px;color:var(--green)}
-/* comparar */
-.cmpbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
-.cmpbar select{font:inherit;font-size:15px;min-height:44px;background:#0b1a20;color:var(--ink);border:3px solid var(--line);padding:4px 8px;max-width:100%}
-.cmpchip{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:3px solid var(--line);padding:2px 4px 2px 8px;font-size:15px}
-.cmpchip button{font:inherit;background:#0b1a20;color:var(--ink);border:2px solid var(--line);min-width:32px;min-height:32px;cursor:pointer}
-.tblw{overflow-x:auto;border:4px solid var(--line);background:var(--panel)}
-table.cmp{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
-table.cmp th,table.cmp td{border-bottom:2px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-table.cmp thead th{background:var(--panel2);font-family:"Pixelify Sans",monospace;font-size:15px}
+/* botões */
+.btn{font:inherit;font-size:16px;color:var(--ink);background:var(--panel2);border:3px solid var(--line);min-height:44px;padding:4px 14px;cursor:pointer;box-shadow:inset 0 -3px 0 #0004;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn:hover{background:#2a5466;color:var(--ink)}
+.btn.gold{background:var(--gold);color:#1a1405;font-weight:700}
+.btn.gold:hover{background:#ffe08a;color:#1a1405}
+.btn.small{font-size:15px}
+.btn[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:-3px;background:var(--panel)}
+.linkbtn{font:inherit;color:var(--gold);background:none;border:0;padding:0;min-height:44px;cursor:pointer;text-decoration:underline;display:inline-flex;align-items:center;text-align:left}
+.linkbtn:hover{color:#ffe08a}
+/* plenário e ficha */
+.game{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.left{flex:999 1 560px;display:flex;flex-direction:column;gap:16px}
+.stagebox{border:3px solid var(--line);box-shadow:0 0 0 3px #335c6b,6px 6px 0 #0006;background:#0d1d25}
+.stage{position:relative}
+.stage canvas{display:block;width:100%;height:auto;cursor:pointer;touch-action:manipulation}
+.led{position:absolute;top:2.6%;width:19.3%;height:11%;display:flex;flex-direction:column;justify-content:center;align-items:center;font-family:"Courier Prime",monospace;font-weight:700;font-size:clamp(7px,1.05vw,13px);line-height:1.15;color:#7dff9b;pointer-events:none;text-align:center}
+.led.l{left:5.2%}.led.r{left:75.5%}
+.led .a,.leds .a{color:#ff8f8f}
+.led small,.leds small{font-size:.75em;color:#ffd77a}
+.leds{display:none;grid-template-columns:repeat(2,minmax(0,1fr));font-family:"Courier Prime",monospace;font-weight:700;font-size:12px;line-height:1.4;background:#081014;border-top:3px solid var(--line);color:#7dff9b}
+.leds div{padding:8px 10px;display:flex;flex-direction:column}
+.leds div+div{border-left:3px solid var(--line)}
+.leds small{font-size:1em}
+.tip{position:absolute;pointer-events:none;background:#081014;border:2px solid var(--gold);padding:2px 8px;font-size:14px;white-space:nowrap;transform:translate(-50%,-140%);display:none;z-index:2}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;padding:10px 12px;font-size:15px;color:var(--mute);background:var(--deep);border-top:3px solid var(--line)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{flex:none;width:14px;height:10px}
+.legend .k1{background:#c9a36b;border-bottom:4px solid #2d5bd1}
+.legend .k2{background:#1f5a3a;border-top:4px solid var(--red)}
+.legend .k3{width:10px;background:var(--gold)}
+.stepper{display:none;gap:8px;align-items:center}
+.stepper p{flex:1;margin:0;text-align:center;font-size:15px;line-height:1.3;color:var(--mute)}
+.stepper .btn{min-width:48px;padding:4px}
+.pfilter{display:grid;gap:8px}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.filters button{font:inherit;font-size:16px;color:var(--ink);background:var(--panel2);border:3px solid var(--line);box-shadow:inset 0 -3px 0 #0004;min-height:44px;padding:4px 12px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.filters button:hover{background:#2a5466}
+.filters button small{font-family:"Courier Prime",monospace;font-weight:700;font-size:13px}
+.filters button[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:-3px;background:var(--panel)}
+.filters .more{display:none}
+.filters.open .more{display:flex}
+.follow{background:var(--deep);border:3px dashed var(--edge);padding:16px 18px;display:grid;gap:10px}
+.follow .fhd{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between}
+.follow h2{font-size:20px}
+.follow p{margin:0}
+.follow p b{color:var(--ink)}
+.alerts{display:grid;gap:6px}
+.alerts:empty{display:none}
+.alert{background:var(--panel2);border:3px solid var(--line);padding:8px 12px}
+.win{flex:1 1 440px;background:var(--panel);border:3px solid var(--line);box-shadow:inset 0 0 0 3px var(--edge),6px 6px 0 #0006;padding:20px;display:flex;flex-direction:column;gap:16px}
+.head{display:flex;gap:14px;align-items:flex-start}
+.head>div{display:grid;gap:6px;justify-items:start}
+.portrait{width:96px;height:120px;flex:none;border:3px solid var(--line);box-shadow:0 0 0 3px var(--edge);background:var(--deep);display:block}
+.portrait.none{display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:12px;text-align:center}
+.who{color:var(--mute);margin:0}
+.badge{font-family:"Courier Prime",monospace;font-weight:700;font-size:12px;padding:4px 8px;border:2px solid var(--line);white-space:nowrap;display:inline-block;text-transform:uppercase}
+.on{background:#1f6b45;color:#dfffe9}.off{background:#7a2a2a;color:#ffe3e3}
+.medals{display:flex;flex-wrap:wrap;gap:4px 12px}
+.medal{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mute)}
+.medal img{width:20px;height:20px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.actions .btn{flex:1 1 120px}
+.sharemsg{font-size:14px;color:var(--green);flex-basis:100%}
+.sharemsg:empty{display:none}
+.ctabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:3px solid var(--line);background:var(--deep)}
+.ctabs button{font:inherit;font-size:15px;min-height:44px;padding:2px 4px;border:0;cursor:pointer;color:var(--ink);background:none}
+.ctabs button:hover{background:var(--panel2)}
+.ctabs button[aria-pressed=true]{background:var(--gold);color:#1a1405;font-weight:700}
+.panel{display:grid;gap:14px}
+.stat{display:grid;gap:4px}
+.stat .l{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.stat .l span:last-child{font-family:"Courier Prime",monospace;font-weight:700;font-size:13px;white-space:nowrap;text-align:right}
+.stat .l .empty{font-family:inherit!important;font-weight:400!important;font-size:15px!important;white-space:normal!important;text-align:left!important}
+.meter{height:14px;background:var(--deep);border:2px solid var(--line)}
+.meter i{display:block;height:100%;background:var(--green)}
+.meter.warn i{background:var(--gold)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tile{background:var(--panel2);border:3px solid var(--line);padding:10px 12px}
+.tile small{display:block}
+.tile strong{font-family:"Courier Prime",monospace;font-weight:700;font-size:20px}
+.tile .big{display:block;font-size:26px;line-height:1.2}
+.tile .big.ok{color:var(--green)}
+.tile .big.gold{color:var(--gold)}
+.tile .big+.rk{display:block;margin-left:0}
+.crew{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
+.crew i{width:8px;height:12px;background:linear-gradient(#e9b98f 0 40%,#4a7fd6 40%);display:block}
+.crew i.x{opacity:.3}
+.lock{background:var(--deep);border:3px dashed var(--edge);padding:8px 12px;color:var(--mute);font-size:15px;margin:0}
+.lock b{color:var(--ink)}
+.note{color:var(--gold);font-size:15px;margin:0}
+.bills{display:grid;gap:6px}
+.bill{background:var(--deep);border:2px solid var(--line);padding:8px 10px;font-size:15px}
+.bill b{font-family:"Courier Prime",monospace;font-weight:700;font-size:13px;color:var(--gold)}
+.cardft{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center;border-top:3px solid var(--line);padding-top:12px;margin:0}
+.cardft a{min-height:44px;display:inline-flex;align-items:center}
+.rk{font-family:"Courier Prime",monospace;font-weight:700;font-size:12px;color:var(--mute);margin-left:6px;white-space:nowrap}
+.qm{font-family:"Courier Prime",monospace;font-weight:700;font-size:12px;color:var(--mute);text-decoration:none;border:2px solid var(--edge);padding:0 5px;margin-left:6px;display:inline-block}
+/* seções */
+.band{margin-top:44px;display:grid;gap:12px}
+.bhd{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+.bhd p{margin:0}
+/* placar */
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;align-items:start}
+.score>div{display:grid;gap:8px}
+.score ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.score li button,.list button{width:100%;display:flex;align-items:center;gap:10px;font:inherit;font-size:16px;text-align:left;color:var(--ink);background:var(--panel2);border:3px solid var(--line);min-height:48px;padding:4px 10px;cursor:pointer}
+.score li button:hover,.list button:hover{background:#2a5466}
+.score li img,.list img{width:28px;height:35px;flex:none}
+.score .nm,.list .nm{flex:1}
+.score .val{font-family:"Courier Prime",monospace;font-weight:700;font-size:13px;white-space:nowrap}
+.votecard{display:grid;gap:10px;padding:14px}
+.votecard p{margin:0}
+.votecard p.empty{font-size:15px}
+.vbar{display:flex;height:24px;border:2px solid var(--line);background:var(--deep)}
+.vbar i{display:block;height:100%}
+.vleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-family:"Courier Prime",monospace;font-weight:700;font-size:13px}
+.vleg i{display:inline-block;width:10px;height:10px}
+.acts{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.acts a:not(.btn){min-height:44px;display:inline-flex;align-items:center}
+.votegrid{display:grid;gap:8px}
+.vg{display:flex;flex-wrap:wrap;gap:3px;align-items:center}
+.vg .lab{width:100%;text-transform:none;color:var(--ink)}
+.vg button{padding:0;border:2px solid var(--line);background:var(--deep);cursor:pointer;width:44px;height:53px}
+.vg button img{width:40px;height:49px;display:block}
+/* bem-te-vi e conquistas */
+.cols{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.cols>div{display:grid;gap:12px}
+.cols>div:first-child{flex:999 1 520px}
+.cols>div:last-child{flex:1 1 400px}
+.feedhd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.feedhd canvas{width:36px;height:36px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font:inherit;font-size:16px;color:var(--ink);background:var(--panel2);border:3px solid var(--line);box-shadow:inset 0 -3px 0 #0004;min-height:44px;padding:4px 14px;cursor:pointer}
+.tabs button:hover{background:#2a5466}
+.tabs button[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:-3px;background:var(--panel)}
+.feed{display:grid;gap:12px;justify-items:start}
+.post{width:100%;display:flex;gap:12px;background:var(--panel);border:3px solid var(--line);padding:14px}
+.post>div{flex:1;display:grid;gap:6px}
+.post .av{width:44px;height:55px;flex:none;border:2px solid var(--line);background:var(--deep);display:block}
+.post .av.bird{height:44px}
+.post .meta{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;font-size:15px}
+.post .meta b{font-size:16px}
+.post .meta .src{color:var(--mute)}
+.post .kind{font-family:"Courier Prime",monospace;font-weight:700;font-size:11px;padding:1px 6px;border:2px solid var(--line);background:var(--deep)}
+.post p{margin:0;max-width:70ch;overflow-wrap:anywhere}
+.postft{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between}
+.react{display:flex;flex-wrap:wrap;gap:2px}
+.react button{font:inherit;font-size:16px;background:var(--deep);color:var(--ink);border:2px solid var(--line);min-height:44px;min-width:44px;padding:0 6px;cursor:pointer}
+.react button[aria-pressed=true]{border-color:var(--gold);background:#3a2f10}
+.react button:disabled{opacity:.5;cursor:default}
+.ach{display:grid;gap:4px}
+.achv{background:var(--panel2);border:3px solid var(--line)}
+.achv summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 10px;cursor:pointer}
+.achv summary::-webkit-details-marker{display:none}
+.achv summary:hover{background:#2a5466}
+.achv summary img{width:36px;height:36px;flex:none}
+.achv .nm{flex:1;display:grid;line-height:1.3}
+.achv .cnt{font-family:"Courier Prime",monospace;font-weight:700;color:var(--gold)}
+.who2{display:flex;flex-wrap:wrap;gap:4px;padding:0 10px 10px}
+.who2 button{font:inherit;font-size:15px;color:var(--ink);background:var(--deep);border:2px solid var(--line);min-height:44px;padding:0 10px;cursor:pointer}
+/* comparar e raio-x */
+.cmpbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cmpbar select,.ufsel{font:inherit;font-size:16px;min-height:44px;background:var(--deep);color:var(--ink);border:3px solid var(--line);padding:4px 8px;max-width:100%}
+.cmpchip{display:inline-flex;align-items:center;gap:8px;background:var(--panel2);border:3px solid var(--line);min-height:44px;padding:2px 4px 2px 12px}
+.cmpchip button{font:inherit;background:var(--deep);color:var(--ink);border:2px solid var(--line);min-width:34px;min-height:34px;cursor:pointer}
+#cmpShare{margin-left:auto}
+.tblw{overflow-x:auto;border:3px solid var(--line);background:var(--panel)}
+table.cmp{border-collapse:separate;border-spacing:0;width:100%;min-width:680px}
+table.cmp th,table.cmp td{border-bottom:2px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+table.cmp tbody tr:last-child th,table.cmp tbody tr:last-child td{border-bottom:0}
+table.cmp thead th{background:var(--panel2);font-family:"Pixelify Sans",monospace;vertical-align:bottom}
 table.cmp thead img{width:32px;height:40px;display:block;margin-bottom:4px;border:2px solid var(--line)}
-table.cmp td .v{font-family:"Courier Prime",monospace;font-weight:700;font-size:15px}
+table.cmp td .v{font-family:"Courier Prime",monospace;font-weight:700}
 table.cmp td .v.best{color:var(--gold)}
-table.cmp td small{display:block;color:var(--mute);font-size:12px}
-table.cmp th[scope=row]{font-weight:400;color:var(--ink);background:#0b1a20;width:24%}
-table.cmp th button{font:inherit;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-align:left}
-table.cmp th button[aria-sort]::after{content:" ▾";color:var(--gold)}
-@media(max-width:900px){.game,.cols,.mapw{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:420px){.grid2{grid-template-columns:minmax(0,1fr)}.map{grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-rows:36px}.head{grid-template-columns:72px minmax(0,1fr)}.portrait{width:72px;height:90px}}
+table.cmp td small{display:block;font-size:13px}
+table.cmp th[scope=row]{font-weight:400;color:var(--ink);background:var(--deep);width:26%}
+table.cmp th button{font:inherit;color:var(--ink);background:none;border:0;padding:0;min-height:28px;cursor:pointer;text-align:left}
+table.cmp th button[aria-sort]{color:var(--gold)}
+table.cmp th button[aria-sort]::after{content:" ▾"}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.tiles .tile .big{font-size:22px}
+.tiles .tile small{font-size:15px}
+.tiles .linkbtn{min-height:0;display:inline}
+/* bancada */
+.bhd.split{justify-content:space-between;align-items:center}
+.bhd .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bhd .tools .search{width:260px;box-shadow:none}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px}
+.list button.sel{outline:3px solid var(--gold);outline-offset:-3px}
+.band>.btn{justify-self:start}
+footer{margin-top:44px;color:var(--mute);font-size:15px;border-top:3px solid var(--panel);padding-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px 32px}
+footer h3{color:var(--ink);margin-bottom:6px}
+footer p{margin:0}
+footer .more{grid-column:1/-1}
+footer .more a{min-height:44px;display:inline-flex;align-items:center;font-size:16px}
+/* celular: a ficha vem logo depois do plenário; mesas pequenas ganham o passador */
+@media(max-width:900px){
+  .game{flex-direction:column;flex-wrap:nowrap;gap:16px;align-items:stretch}
+  .left{display:contents}
+  .stagebox{order:1}.stepper{order:2;display:flex}.win{order:3;flex:none}.pfilter{order:4}.follow{order:5}
+  .band{margin-top:36px}
+  table.cmp th[scope=row],table.cmp thead th:first-child{position:sticky;left:0;z-index:1}
+}
+@media(max-width:600px){
+  .led{display:none}.leds{display:grid}
+  .tip{font-size:12px;padding:1px 6px}
+  .win{padding:16px}
+  .actions .btn:first-child{flex-basis:100%}
+  .post{gap:10px;padding:12px}
+  .post .av{width:40px;height:50px}.post .av.bird{height:40px}
+  .bhd .tools .search{width:auto;flex:1}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="top">
-  <div class="brand">
-    <canvas id="logo" class="px" width="60" height="25" aria-hidden="true"></canvas>
-    <div>
-      <h1>Plenário de bolso</h1>
-      <p class="sub">A bancada de São Paulo na Câmara, mesa por mesa. Toque num deputado para abrir a ficha, siga quem você quer acompanhar e veja tudo no bem-te-vi.</p>
-    </div>
+  <div class="bar">
+    <a class="brand" href="/"><canvas id="logo" class="px" width="60" height="25" aria-hidden="true"></canvas><h1>Plenário de bolso</h1></a>
+    <div class="gsearch" role="search"><input class="search" id="gq" type="search" placeholder="Buscar deputado, partido, projeto, gasto ou notícia" aria-label="Busca geral: deputados, projetos, gastos e notícias" autocomplete="off"></div>
+    <nav class="nav" aria-label="Seções"><a href="#bemtevi">bem-te-vi</a><a href="#comparar">Comparar</a><a href="#raiox">Partidos</a><a href="#bancada">Bancada</a><a href="/jornal">Jornal</a><a href="/sobre">Sobre</a></nav>
   </div>
-  <div>
-    <div class="hud" id="hud"></div>
-    <nav class="nav" aria-label="Seções"><a href="#comparar">Comparar</a><a href="#raiox">Raio-X dos partidos</a><a href="#bancada">Toda a bancada</a><a href="/jornal">Jornal do Plenário</a><a href="/sobre">Sobre e glossário</a></nav>
+  <div class="gres" id="gres" aria-live="polite"></div>
+  <div class="intro">
+    <p class="sub">A bancada de São Paulo na Câmara, mesa por mesa. Toque num deputado para abrir a ficha.</p>
+    <p class="status" id="hud"></p>
   </div>
 </header>
-<div class="gsearch" role="search">
-  <input class="search" id="gq" type="search" placeholder="Buscar deputado, partido, projeto, gasto ou notícia" aria-label="Busca geral: deputados, projetos, gastos e notícias" autocomplete="off">
-  <div class="gres" id="gres" aria-live="polite"></div>
-</div>
 
 <div class="game">
-  <div>
-    <div class="stage" id="stage">
-      <canvas id="cv" class="px" width="384" height="256" aria-label="Plenário da Câmara em pixel art com os deputados de São Paulo"></canvas>
-      <div class="led l" id="ledL"></div>
-      <div class="led r" id="ledR"></div>
-      <div class="tip" id="tip"></div>
+  <div class="left">
+    <div class="stagebox">
+      <div class="stage" id="stage">
+        <canvas id="cv" class="px" width="384" height="256" aria-label="Plenário da Câmara em pixel art com os deputados de São Paulo"></canvas>
+        <div class="led l" id="ledL"></div>
+        <div class="led r" id="ledR"></div>
+        <div class="tip" id="tip"></div>
+      </div>
+      <div class="leds" id="ledS"></div>
+      <div class="legend"><span><i class="k1" aria-hidden="true"></i>Mesa ocupada: presente em <b id="sesDate"></b></span><span><i class="k2" aria-hidden="true"></i>Cadeira vazia com luz vermelha: ausente</span><span><i class="k3" aria-hidden="true"></i>Quadradinho dourado: você segue</span></div>
     </div>
-    <div class="legend"><span>Mesa ocupada: presente na sessão de <b id="sesDate"></b></span><span>Cadeira vazia com luz vermelha: ausente</span><span>Quadradinho dourado: você segue</span></div>
+    <div class="stepper">
+      <button class="btn" id="prev" aria-label="Deputado anterior"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 2 4 7l5 5"/></svg></button>
+      <p>Toque numa mesa ou passe de um em um</p>
+      <button class="btn" id="next" aria-label="Próximo deputado"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 2l5 5-5 5"/></svg></button>
+    </div>
+    <div class="pfilter">
+      <p class="lab" id="pflab">Acender um partido no plenário</p>
+      <div class="filters" id="filters" role="group" aria-labelledby="pflab"></div>
+    </div>
+    <section class="follow" id="seguindo">
+      <div class="fhd"><h2>Quem você segue</h2><span class="lab">Seguindo <b id="nf">0</b></span></div>
+      <p class="empty" id="followNote"></p>
+      <div class="alerts" id="alerts"></div>
+    </section>
   </div>
   <aside class="win" id="card" aria-live="polite"><p class="empty">Escolha um deputado no plenário ou na lista.</p></aside>
 </div>
 
-<section class="band" id="seguindo">
-  <h2>Quem você segue</h2>
-  <p class="empty" id="followNote" style="margin:6px 0 0"></p>
-  <div class="alerts" id="alerts"></div>
+<section class="band">
+  <div class="bhd"><h2>Placar da semana</h2><p class="empty" id="weekNote"></p></div>
+  <div class="score" id="score"></div>
+</section>
+
+<section class="band cols" id="bemtevi">
+  <div>
+    <div class="feedhd"><canvas id="bird" class="px" width="12" height="12" aria-hidden="true"></canvas><h2>bem-te-vi</h2><span class="empty">o que saiu sobre a bancada, sempre com fonte e data</span></div>
+    <div class="tabs" id="tabs"></div>
+    <p class="hint" id="rxhint" role="status"></p>
+    <div class="feed" id="feed"></div>
+  </div>
+  <div>
+    <h2>Conquistas</h2>
+    <p class="empty" style="margin:0">Medalhas calculadas só com os números oficiais da Câmara. Cada uma diz a regra.</p>
+    <div class="ach" id="ach"></div>
+    <p class="hint">O número é quantos deputados da bancada têm a medalha. Toque para ver quem.</p>
+  </div>
 </section>
 
 <section class="band" id="comparar">
-  <h2>Comparar</h2>
-  <p class="empty" style="margin:6px 0 0">Até três deputados lado a lado, com a média do partido de cada um e a da bancada. Em dourado, o melhor número da linha.</p>
+  <div class="bhd"><h2>Comparar</h2><p class="empty">Até três deputados lado a lado, com a média do partido de cada um e a da bancada. Em dourado, o melhor número da linha.</p></div>
   <div class="cmpbar" id="cmpbar"></div>
   <div id="cmp"></div>
 </section>
 
-<section class="band cols">
-  <div>
-    <div class="feedhd"><canvas id="bird" class="px" width="12" height="12" aria-hidden="true"></canvas><h2>bem-te-vi</h2><span class="empty">o que saiu sobre a bancada, sempre com fonte e data</span></div>
-    <div class="tabs" id="tabs"></div>
-    <div class="feed" id="feed"></div>
-  </div>
-  <div>
-    <h2>Placar da semana</h2>
-    <p class="empty" id="weekNote" style="margin:6px 0 0"></p>
-    <div class="score" id="score"></div>
-  </div>
-</section>
-
 <section class="band" id="raiox">
-  <h2>Raio-X dos partidos</h2>
-  <p class="empty" style="margin:6px 0 0">Médias de cada partido na bancada de SP. Toque no título de uma coluna para ordenar e num partido para acender só ele no plenário.</p>
-  <div class="tblw" style="margin-top:10px" id="raio"></div>
-  <div id="destaques" class="alerts"></div>
-</section>
-
-<section class="band">
-  <h2>Conquistas</h2>
-  <p class="empty" style="margin:6px 0 0">Medalhas calculadas só com os números oficiais da Câmara. Cada uma diz a regra.</p>
-  <div class="ach" id="ach"></div>
-</section>
-
-<section class="band">
-  <h2>Meu estado</h2>
-  <div class="mapw" style="margin-top:10px">
-    <div class="map" id="map" role="group" aria-label="Mapa dos estados"></div>
-    <div>
-      <p style="margin:0">Por enquanto só a bancada de <b>São Paulo</b> está carregada. Os outros estados acendem quando a coleta deles rodar.</p>
-      <p class="empty">Toque em SP para voltar ao plenário.</p>
-    </div>
-  </div>
+  <div class="bhd"><h2>Raio-X dos partidos</h2><p class="empty">Médias de cada partido na bancada de SP. Toque no título de uma coluna para ordenar e num partido para acender só ele no plenário.</p></div>
+  <div id="destaques" class="tiles"></div>
+  <div class="tblw" id="raio"></div>
+  <button class="btn" id="raioMore" hidden></button>
 </section>
 
 <section class="band" id="bancada">
-  <h2>Toda a bancada</h2>
-  <div class="filters" id="filters"></div>
-  <input class="search" id="q" type="search" placeholder="Buscar pelo nome" aria-label="Buscar deputado pelo nome">
+  <div class="bhd split">
+    <h2>Toda a bancada</h2>
+    <div class="tools">
+      <select class="ufsel" aria-label="Estado"><option>SP</option><option disabled>Outros estados em breve</option></select>
+      <input class="search" id="q" type="search" placeholder="Buscar pelo nome" aria-label="Buscar deputado pelo nome">
+    </div>
+  </div>
+  <p class="empty" style="margin:0">Por enquanto só a bancada de <b style="color:var(--ink)">São Paulo</b> está carregada. Os outros 26 estados acendem quando a coleta deles rodar.</p>
   <div class="list" id="list"></div>
+  <button class="btn" id="listMore" hidden></button>
 </section>
 
 <footer id="foot"></footer>
@@ -336,53 +436,73 @@ let sel=null,party=null,hover=null,tick=0;
 function draw(){SCENE.draw(fb,deps,{tick,sel,hover,anim:!reduce,dim:party?d=>d.partido!==party:null,follow});img.data.set(fb.d);g.putImageData(img,0,0)}
 const pres=deps.filter(d=>d.sessao).length;
 document.getElementById("sesDate").textContent=dt(META.sessao);
-document.getElementById("ledL").innerHTML=`<span>PRESENTES ${pres}</span><span class="a">AUSENTES ${deps.length-pres}</span><small>SESSÃO ${esc(dt(META.sessao))}</small>`;
-if(VOTE){const t=VOTE.totais||{};document.getElementById("ledR").innerHTML=`<span>SIM ${num(t.sim)}</span><span class="a">NÃO ${num(t.nao)}</span><small>${esc(VOTE.curto||"")}</small>`}
-document.getElementById("hud").innerHTML=`<span class="chip">Retrato de <b>${esc(dt(META.gerado))}</b></span><span class="chip">Bancada <b>SP</b> · ${deps.length} deputados</span><span class="chip">Seguindo <b id="nf">${follow.size}</b></span>`;
+{const L=`<span>PRESENTES ${pres}</span><span class="a">AUSENTES ${deps.length-pres}</span><small>SESSÃO ${esc(dt(META.sessao))}</small>`;
+  let R="";if(VOTE){const t=VOTE.totais||{};R=`<span>SIM ${num(t.sim)}</span><span class="a">NÃO ${num(t.nao)}</span><small>${esc(VOTE.curto||"")}</small>`}
+  document.getElementById("ledL").innerHTML=L;document.getElementById("ledR").innerHTML=R;
+  document.getElementById("ledS").innerHTML=`<div>${L}</div>${R?`<div>${R}</div>`:""}`}
+document.getElementById("hud").innerHTML=`Retrato de <b>${esc(dt(META.gerado))}</b> · Bancada SP · ${deps.length} deputados · ainda não é ao vivo`;
+/* passador: no celular as mesas ficam pequenas demais para o dedo */
+const alpha=[...deps].sort((a,b)=>a.nome.localeCompare(b.nome));
+function step(n){const i=sel?alpha.indexOf(sel):0;pick(alpha[(i+n+alpha.length)%alpha.length])}
+document.getElementById("prev").onclick=()=>step(-1);
+document.getElementById("next").onclick=()=>step(1);
 
 function pct(a,b){return b?Math.round(100*a/b):0}
 function meter(p,warn){return `<div class="meter${warn?" warn":""}"><i style="width:${Math.max(0,Math.min(100,p))}%"></i></div>`}
-const enqueteBtn=b=>b.idProp?`<a class="btn small gold" href="https://www.camara.leg.br/enquetes/${Number(b.idProp)}" target="_blank" rel="noopener">Opinar na enquete oficial</a>`:"";
-function card(d){
+const enqueteBtn=b=>b.idProp?`<a class="btn small" href="https://www.camara.leg.br/enquetes/${Number(b.idProp)}" target="_blank" rel="noopener">Opinar na enquete oficial</a>`:"";
+let ctab="resumo";
+const CT=[["resumo","Resumo"],["presenca","Presença"],["gastos","Gastos"],["trabalho","Trabalho"]];
+const big=(lab,val,sub,cls)=>`<div class="tile"><small>${lab}</small><strong class="big${cls?" "+cls:""}">${val}</strong>${sub||""}</div>`;
+function card(d,focusTab){
   const el=document.getElementById("card");
   const tP=(d.plenP??0)+(d.plenAJ??0)+(d.plenANJ??0),tC=(d.comP??0)+(d.comAJ??0)+(d.comANJ??0);
   const crew=d.gabTotal==null?"":Array.from({length:Math.min(d.gabTotal,48)},(_,i)=>`<i class="${i<d.gabAtivos?"":"x"}"></i>`).join("");
-  const f=follow.has(d.id);
+  const f=follow.has(d.id),inC=cmp.includes(d.id),m=medalsOf(d);
   let h=`<div class="head">${d.img?`<img class="portrait px" src="${d.img}" alt="Retrato em pixel art de ${esc(d.nome)}, feito da foto oficial">`:`<span class="portrait none">sem foto</span>`}
   <div><h2>${esc(d.nome)}</h2><p class="who"><span class="sw" style="background:${d.cor}"></span> ${esc(d.partido)} · SP${d.sit?" · "+esc(d.sit):""}</p>
   <span class="badge ${d.sessao?"on":"off"}">${d.sessao?"Presente":"Ausente"} em ${esc(dt(META.sessao))}</span>
-  <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><button class="btn small" id="fbtn" aria-pressed="${f}">${f?"Seguindo ✓":"Seguir"}</button><button class="btn small" id="cbtn" aria-pressed="${cmp.includes(d.id)}">${cmp.includes(d.id)?"Comparando ✓":"Comparar"}</button><button class="btn small" id="sbtn">Compartilhar</button><span class="sharemsg" id="smsg" role="status"></span></div></div></div>`;
-  const m=medalsOf(d);
-  if(m.length)h+=`<div class="medals">${m.map(a=>`<span class="medal" title="${esc(a.regra)}"><img class="px" src="${a.img}" alt="">${esc(a.nome)}</span>`).join("")}</div>`;
-  if(d.plenP==null){h+=`<p class="note">${esc(d.flag||"Ficha incompleta.")}</p>`}
+  ${m.length?`<div class="medals">${m.map(a=>`<span class="medal" title="${esc(a.regra)}"><img class="px" src="${a.img}" alt="">${esc(a.nome)}</span>`).join("")}</div>`:""}</div></div>
+  <div class="actions"><button class="btn${f?"":" gold"}" id="fbtn" aria-pressed="${f}">${f?"Seguindo ✓":"Seguir"}</button><button class="btn" id="cbtn" aria-pressed="${inC}">${inC?"Comparando ✓":"Comparar"}</button><button class="btn" id="sbtn">Compartilhar</button><span class="sharemsg" id="smsg" role="status"></span></div>`;
+  const voto=VOTE&&d.voto?`<div class="tile"><small>Voto em ${esc(VOTE.curto)}</small><strong class="big">${esc(d.voto)}</strong><span class="rk">${esc(dt(VOTE.data))}</span></div>`:"";
+  if(d.plenP==null){h+=`<p class="note">${esc(d.flag||"Ficha incompleta.")}</p>${voto}`}
   else{
-    h+=`<div class="stat"><div class="l"><span>Presença no plenário em 2026${gl("presenca")}</span><span>${d.plenP} dias${rk(d,"pres")}</span></div>${meter(pct(d.plenP,tP))}<div class="l"><span class="empty">Faltas justificadas ${d.plenAJ}, sem justificativa ${d.plenANJ}</span></div></div>
+    h+=`<div class="ctabs" role="group" aria-label="Partes da ficha">${CT.map(([k,l])=>`<button data-ct="${k}" aria-pressed="${ctab===k}">${l}</button>`).join("")}</div><div class="panel">`;
+    if(ctab==="resumo")h+=`<div class="grid2">
+      ${big("Presença no plenário"+gl("presenca"),pct(d.plenP,tP)+"%",rk(d,"pres"),"ok")}
+      ${big("Cota parlamentar usada"+gl("cota"),d.cotaPct==null?brl(d.cota):num(Math.round(d.cotaPct))+"%",rk(d,"cotaPct"),"gold")}
+      ${big("Projetos de autoria"+gl("autoria"),num(d.autoria),rk(d,"autoria"))}
+      ${voto||big("Discursos"+gl("discursos"),num(d.discursos),rk(d,"discursos"))}
+    </div><p class="hint">A posição vai do maior para o menor número entre os ${deps.length} da bancada. <a href="/sobre">Como os números são calculados</a></p>`;
+    else if(ctab==="presenca")h+=`<div class="stat"><div class="l"><span>Presença no plenário em 2026${gl("presenca")}</span><span>${d.plenP} dias${rk(d,"pres")}</span></div>${meter(pct(d.plenP,tP))}<div class="l"><span class="empty">Faltas justificadas ${d.plenAJ}, sem justificativa ${d.plenANJ}</span></div></div>
     <div class="stat"><div class="l"><span>Presença em comissões${gl("comissoes")}</span><span>${d.comP} reuniões${rk(d,"com")}</span></div>${meter(pct(d.comP,tC))}<div class="l"><span class="empty">Faltas justificadas ${d.comAJ}, sem justificativa ${d.comANJ}</span></div></div>
-    <div class="stat"><div class="l"><span>Cota parlamentar usada${gl("cota")}</span><span>${brl(d.cota)}${rk(d,"cotaPct")}</span></div>${d.cotaPct==null?"":meter(d.cotaPct,true)}<div class="l"><span class="empty">${d.cotaPct==null?(d.cotaObs?esc(d.cotaObs):""):num(d.cotaPct)+"% do teto do ano"}</span></div></div>
-    <div class="stat"><div class="l"><span>Verba de gabinete usada${gl("verba")}</span><span>${brl(d.verba)}${rk(d,"verbaPct")}</span></div>${d.verbaPct==null?"":meter(d.verbaPct,true)}</div>
-    ${d.despNov?`<div class="tile" style="margin-top:8px"><small>Gastos lançados em novembro (cota)</small><strong>${brl(d.despNov.total)}</strong> <span class="empty">em ${num(d.despNov.n)} notas</span></div>`:""}
+    <div class="tile"><small>Votações nominais${gl("votacoes")}</small><strong>${num(d.votacoes)}</strong>${rk(d,"votacoes")}</div>`;
+    else if(ctab==="gastos")h+=`<div class="stat"><div class="l"><span>Cota parlamentar usada${gl("cota")}</span><span>${brl(d.cota)}${rk(d,"cotaPct")}</span></div>${d.cotaPct==null?"":meter(d.cotaPct,true)}<div class="l"><span class="empty">${d.cotaPct==null?(d.cotaObs?esc(d.cotaObs):""):num(d.cotaPct)+"% do teto do ano"}</span></div></div>
+    <div class="stat"><div class="l"><span>Verba de gabinete usada${gl("verba")}</span><span>${brl(d.verba)}${rk(d,"verbaPct")}</span></div>${d.verbaPct==null?"":meter(d.verbaPct,true)+`<div class="l"><span class="empty">${num(d.verbaPct)}% da verba do ano</span></div>`}</div>
     <div class="grid2">
+      ${d.despNov?`<div class="tile"><small>Gastos lançados em novembro (cota)</small><strong>${brl(d.despNov.total)}</strong><small>em ${num(d.despNov.n)} notas</small></div>`:""}
+      <div class="tile"><small>Assessores no gabinete${gl("gabinete")}</small><strong>${num(d.gabAtivos)} ativos</strong><small>de ${num(d.gabTotal)} no ano</small><div class="crew" aria-hidden="true">${crew}</div></div>
+      <div class="tile"><small>Moradia em Brasília</small>${esc(d.moradia)}</div>
+      <div class="tile"><small>Viagens oficiais</small><strong>${num(d.viagens)}</strong></div>
+    </div>
+    <p class="lock"><b>Em breve:</b> bens declarados ao TSE (casas, veículos, empresas).</p>`;
+    else{h+=`<div class="grid2">
       <div class="tile"><small>Projetos de autoria${gl("autoria")}</small><strong>${num(d.autoria)}</strong>${rk(d,"autoria")}</div>
       <div class="tile"><small>Projetos relatados${gl("relatoria")}</small><strong>${num(d.relatadas)}</strong>${rk(d,"relatadas")}</div>
       <div class="tile"><small>Votações nominais${gl("votacoes")}</small><strong>${num(d.votacoes)}</strong>${rk(d,"votacoes")}</div>
       <div class="tile"><small>Discursos${gl("discursos")}</small><strong>${num(d.discursos)}</strong>${rk(d,"discursos")}</div>
-    </div>
-    <div class="tile" style="margin-top:8px"><small>Assessores no gabinete${gl("gabinete")}</small><strong>${num(d.gabAtivos)} ativos</strong> <span class="empty">de ${num(d.gabTotal)} no ano</span><div class="crew" aria-hidden="true">${crew}</div></div>
-    <div class="grid2">
-      <div class="tile"><small>Moradia em Brasília</small>${esc(d.moradia)}</div>
-      <div class="tile"><small>Viagens oficiais</small><strong>${num(d.viagens)}</strong></div>
-    </div>`;
+    </div>${voto}`;
+      if(d.bills&&d.bills.length)h+=`<h3>Projetos recentes</h3><div class="bills">${d.bills.map(b=>`<div class="bill"><b>${esc(b.sigla)}</b>${b.data?` <span class="empty">· ${esc(dt(b.data))}</span>`:""}<br>${esc(b.ementa)}<div class="acts" style="margin-top:6px">${enqueteBtn(b)}${safeUrl(b.url)?`<a class="btn small" href="${esc(b.url)}" target="_blank" rel="noopener">Ficha do projeto</a>`:""}</div></div>`).join("")}</div>`}
+    h+=`</div>`;
     if(d.flag)h+=`<p class="note">${esc(d.flag)}</p>`;
   }
-  if(VOTE&&d.voto)h+=`<div class="tile" style="margin-top:8px"><small>Voto em ${esc(VOTE.curto)} (${esc(dt(VOTE.data))})</small><strong>${esc(d.voto)}</strong></div>`;
-  if(d.bills&&d.bills.length)h+=`<h3 style="margin-top:14px">Projetos recentes</h3><div class="bills">${d.bills.map(b=>`<div class="bill"><b>${esc(b.sigla)}</b>${b.data?` <span class="empty">· ${esc(dt(b.data))}</span>`:""}<br>${esc(b.ementa)}<div class="acts" style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">${enqueteBtn(b)}${safeUrl(b.url)?`<a class="btn small" href="${esc(b.url)}" target="_blank" rel="noopener">Ficha do projeto</a>`:""}</div></div>`).join("")}</div>`;
-  h+=`<div class="lock"><b>Bens declarados: casas, veículos, empresas.</b><br>Ainda trancado. Vem da declaração de bens ao TSE, que não consegui baixar daqui.</div>
-  <p style="margin:12px 0 0;display:flex;gap:10px;flex-wrap:wrap"><a href="https://www.camara.leg.br/deputados/${Number(d.id)}" target="_blank" rel="noopener">Página oficial na Câmara</a><button class="btn small" id="onlyFeed">Ver no bem-te-vi</button></p>`;
+  h+=`<p class="cardft"><button class="linkbtn" id="onlyFeed">Ver no bem-te-vi</button><a href="https://www.camara.leg.br/deputados/${Number(d.id)}" target="_blank" rel="noopener">Página oficial na Câmara</a></p>`;
   el.innerHTML=h;
   document.getElementById("fbtn").onclick=()=>toggleFollow(d.id);
   document.getElementById("cbtn").onclick=()=>{toggleCmp(d.id);card(d)};
   document.getElementById("sbtn").onclick=()=>share(`${d.nome} (${d.partido}-SP) no Plenário de bolso`,location.origin+"/d/"+d.id,"smsg");
-  document.getElementById("onlyFeed").onclick=()=>{tab="dep";renderTabs();renderFeed();document.getElementById("feed").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})};
+  document.getElementById("onlyFeed").onclick=()=>{tab="dep";feedN=8;renderTabs();renderFeed();document.getElementById("bemtevi").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})};
+  el.querySelectorAll("[data-ct]").forEach(b=>b.onclick=()=>{ctab=b.dataset.ct;card(d,true)});
+  if(focusTab){const b=el.querySelector(`[data-ct="${ctab}"]`);if(b)b.focus()}
 }
 function pick(d,scroll,quiet){if(!d)return;sel=d;if(!quiet)setHash("d="+d.id);card(d);renderList();renderTabs();if(tab==="dep")renderFeed();draw();if(scroll)document.getElementById("stage").scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"})}
 
@@ -404,7 +524,7 @@ function alertsFor(d){const a=[];
 function renderFollow(){
   document.getElementById("nf").textContent=follow.size;
   const fl=[...follow].map(id=>byId.get(id)).filter(Boolean);
-  document.getElementById("followNote").textContent=fl.length?"Avisos tirados dos dados desta página. A lista de quem você segue fica guardada só neste navegador.":"Abra a ficha de um deputado e toque em Seguir. Aqui aparecem as faltas, os votos e os gastos de quem você acompanha.";
+  document.getElementById("followNote").innerHTML=fl.length?"Avisos tirados dos dados desta página. A lista de quem você segue fica guardada só neste navegador.":"Ninguém ainda. Toque em <b>Seguir</b> na ficha de um deputado e as faltas, os votos e os gastos dessa pessoa aparecem aqui.";
   document.getElementById("alerts").innerHTML=fl.flatMap(d=>alertsFor(d).map(x=>({d,...x}))).sort((a,b)=>String(b.data).localeCompare(String(a.data))).map(x=>`<div class="alert"><b>${esc(x.d.nome)}</b> ${esc(x.t)} <span class="empty">· ${esc(dt(x.data))}</span></div>`).join("");
 }
 
@@ -413,24 +533,27 @@ let tab="all";
 const KIND={discurso:"DISCURSO",proposicao:"PROJETO",noticia:"NOTÍCIA",voto:"VOTAÇÃO",despesa:"GASTO",geral:"CÂMARA"};
 function renderTabs(){const t=[["all","Tudo"],["follow",`Seguindo (${follow.size})`]];if(sel)t.push(["dep",sel.nome]);t.push(["noticia","Só notícias"],["proposicao","Só projetos"]);
   document.getElementById("tabs").innerHTML=t.map(([k,l])=>`<button data-t="${k}" aria-pressed="${tab===k}">${esc(l)}</button>`).join("")}
-document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tab=b.dataset.t;renderTabs();renderFeed()});
+document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tab=b.dataset.t;feedN=8;renderTabs();renderFeed()});
 const EMO=["👍","❤️","👀","👎","🔥","💤"];
 let RX={},myRx={},rxOn=false,myId=null,rxDb=null;
-function rxHtml(p){const c=RX[p.k]||{},mine=myRx[p.k];return `<div class="react" data-k="${esc(p.k)}">${EMO.map(e=>`<button data-e="${e}" aria-pressed="${mine===e}" ${rxOn?"":"disabled"} aria-label="Reagir com ${e}">${e} ${c[e]||""}</button>`).join("")}<span class="hint">${rxOn?"reações do site, não é a consulta oficial":"reações do site, indisponíveis nesta visualização"}</span></div>`}
+let feedN=8;
+function rxHtml(p){const c=RX[p.k]||{},mine=myRx[p.k];return `<div class="react" data-k="${esc(p.k)}" role="group" aria-label="Reações">${EMO.map(e=>`<button data-e="${e}" aria-pressed="${mine===e}" ${rxOn?"":"disabled"} aria-label="Reagir com ${e}">${e} ${c[e]||""}</button>`).join("")}</div>`}
 function renderFeed(){
   let L=FEED;
   if(tab==="follow")L=L.filter(p=>p.dep&&follow.has(p.dep));
   else if(tab==="dep")L=L.filter(p=>sel&&p.dep===sel.id);
   else if(tab==="noticia"||tab==="proposicao")L=L.filter(p=>p.tipo===tab);
   const el=document.getElementById("feed");
+  document.getElementById("rxhint").textContent=(rxOn?"As reações são só deste site.":"Reações indisponíveis nesta visualização.")+" Para opinar de verdade, use a enquete oficial da Câmara nos projetos.";
   if(!L.length){el.innerHTML=`<p class="empty">${tab==="follow"?"Siga alguém para montar o seu feed.":"Nada nesta aba por enquanto."}</p>`;return}
-  el.innerHTML=L.slice(0,160).map(p=>{const d=p.dep?byId.get(p.dep):null,u=safeUrl(p.url);
+  el.innerHTML=L.slice(0,feedN).map(p=>{const d=p.dep?byId.get(p.dep):null,u=safeUrl(p.url);
     return `<article class="post">${d?(d.img?`<img class="av px" src="${d.img}" alt="">`:`<span class="av"></span>`):`<img class="av bird px" src="${birdURL}" alt="">`}
     <div><div class="meta"><b>${d?esc(d.nome):"Câmara dos Deputados"}</b>${d?`<span class="src">${esc(d.partido)}</span>`:""}<span class="kind">${KIND[p.tipo]||"POST"}</span><span class="src">${esc(dt(p.data))} · via ${esc(p.fonte)}</span></div>
     ${p.titulo?`<p><b>${esc(p.titulo)}</b></p>`:""}<p>${esc(p.texto)}</p>
-    <div class="acts">${u?`<a href="${esc(u)}" target="_blank" rel="noopener">Ver na fonte</a>`:""}${d?`<button class="btn small" data-id="${d.id}">Abrir ficha</button>`:""}${p.idProp?enqueteBtn(p):""}</div>
-    ${p.idProp?"":rxHtml(p)}</div></article>`}).join("");
+    <div class="postft"><div class="acts">${u?`<a href="${esc(u)}" target="_blank" rel="noopener">Ver na fonte</a>`:""}${d?`<button class="linkbtn" data-id="${d.id}">Abrir ficha</button>`:""}${p.idProp?enqueteBtn(p):""}</div>
+    ${p.idProp?"":rxHtml(p)}</div></div></article>`}).join("")+(L.length>feedN?`<button class="btn" data-more="1">Carregar mais posts <span class="rk">${feedN} de ${L.length}</span></button>`:"");
 }
+document.getElementById("feed").addEventListener("click",e=>{if(e.target.closest("[data-more]")){feedN+=12;renderFeed()}});
 document.getElementById("feed").addEventListener("click",async e=>{const b=e.target.closest(".react button");if(!b||!rxOn)return;const k=b.closest(".react").dataset.k,em=b.dataset.e;
   const prev=myRx[k];if(prev===em)delete myRx[k];else myRx[k]=em;
   try{await rxDb.collection("reacoes").doc(myId).set({m:myRx})}catch(err){if(prev)myRx[k]=prev;else delete myRx[k];rxOn=false}
@@ -444,38 +567,51 @@ document.getElementById("feed").addEventListener("click",async e=>{const b=e.tar
   renderFeed()}catch(e){}})();
 
 /* placar da semana */
-function rankList(t,arr,f){return `<div><h3>${t}</h3><ol>${arr.map(d=>`<li><button data-id="${d.id}"><span>${esc(d.nome)}</span><span>${f(d)}</span></button></li>`).join("")||'<li class="empty">sem dados</li>'}</ol></div>`}
+let voteOpen=false;
+const VC={"Sim":"#5fd38d","Não":"#d94a4a","Abstenção":"#7fb2ff","Obstrução":"#ffcc4d","Artigo 17":"#b48cff","não votou":"#6f8f99","sem registro":"#46606a"};
+const rowBtn=(d,v)=>`<li><button data-id="${d.id}">${d.img?`<img class="px" src="${d.img}" alt="">`:""}<span class="nm">${esc(d.nome)} <small>${esc(d.partido)}</small></span><span class="val">${v}</span></button></li>`;
+function rankList(t,arr,f,vazio){return `<div><h3>${t}</h3><ol>${arr.map(d=>rowBtn(d,f(d))).join("")||`<li class="empty">${vazio||"sem dados"}</li>`}</ol></div>`}
 function renderScore(){
   document.getElementById("weekNote").textContent="Faltas contadas pela Câmara no ano, gastos de novembro lançados até 02/12 e a votação mais quente da semana.";
   const faltas=deps.filter(d=>(d.plenANJ??0)>0).sort((a,b)=>b.plenANJ-a.plenANJ||a.nome.localeCompare(b.nome)).slice(0,5);
   const gastos=deps.filter(d=>d.despNov).sort((a,b)=>b.despNov.total-a.despNov.total).slice(0,5);
-  let h=`<div><h3>Mais faltas sem justificativa em 2026</h3><ol>${faltas.map(d=>`<li><button data-id="${d.id}"><span>${esc(d.nome)}</span><span>${d.plenANJ} ${d.plenANJ===1?"falta":"faltas"}</span></button></li>`).join("")||'<li class="empty">Ninguém da bancada tem falta sem justificativa.</li>'}</ol></div>`;
+  let h=rankList("Mais faltas sem justificativa em 2026",faltas,d=>`${d.plenANJ} ${d.plenANJ===1?"falta":"faltas"}`,"Ninguém da bancada tem falta sem justificativa.");
   h+=rankList("Mais gastos lançados em novembro",gastos,d=>brl(d.despNov.total));
   if(VOTE){const grp={};deps.forEach(d=>{const v=d.voto||"sem registro";(grp[v]=grp[v]||[]).push(d)});
     const order=["Sim","Não","Abstenção","Obstrução","Artigo 17","não votou","sem registro"];
     const keys=Object.keys(grp).sort((a,b)=>(order.indexOf(a)+99)%106-(order.indexOf(b)+99)%106);
-    h+=`<div><h3>Como a bancada votou</h3><p style="margin:4px 0 0;font-size:15px">${esc(VOTE.titulo)} · ${esc(dt(VOTE.data))}${safeUrl(VOTE.url)?` · <a href="${esc(VOTE.url)}" target="_blank" rel="noopener">fonte</a>`:""}</p>${VOTE.ementa?`<p class="empty" style="margin:2px 0 0;font-size:14px">${esc(VOTE.ementa)}</p>`:""}
-    <div class="votegrid">${keys.map(k=>`<div class="vg"><span class="lab">${esc(k)} · ${grp[k].length}</span>${grp[k].map(d=>`<button data-id="${d.id}" title="${esc(d.nome)}" aria-label="${esc(d.nome)}">${d.img?`<img class="px" src="${d.img}" alt="">`:""}</button>`).join("")}</div>`).join("")}</div>
-    ${VOTE.idProp?`<div style="margin-top:8px">${enqueteBtn(VOTE)}</div>`:""}</div>`}
+    const cor=k=>VC[k]||"#6f8f99";
+    h+=`<div><h3>Como a bancada votou</h3><div class="tile votecard"><p>${esc(VOTE.titulo)} · ${esc(dt(VOTE.data))}</p>
+    <div class="vbar" role="img" aria-label="${esc(keys.map(k=>`${k} ${grp[k].length}`).join(", "))}">${keys.map(k=>`<i style="width:${100*grp[k].length/deps.length}%;background:${cor(k)}"></i>`).join("")}</div>
+    <div class="vleg">${keys.map(k=>`<span><i style="background:${cor(k)}"></i> ${esc(k)} ${grp[k].length}</span>`).join("")}</div>
+    ${VOTE.ementa||safeUrl(VOTE.url)?`<p class="empty">${esc(VOTE.ementa||"")}${safeUrl(VOTE.url)?` <a href="${esc(VOTE.url)}" target="_blank" rel="noopener">fonte</a>`:""}</p>`:""}
+    <div class="acts"><button class="btn small" id="voteTgl" aria-expanded="${voteOpen}">${voteOpen?"Esconder quem votou":"Ver quem votou o quê"}</button>${VOTE.idProp?enqueteBtn(VOTE):""}</div>
+    ${voteOpen?`<div class="votegrid">${keys.map(k=>`<div class="vg"><span class="lab">${esc(k)} · ${grp[k].length}</span>${grp[k].map(d=>`<button data-id="${d.id}" title="${esc(d.nome)}" aria-label="${esc(d.nome)}">${d.img?`<img class="px" src="${d.img}" alt="">`:""}</button>`).join("")}</div>`).join("")}</div>`:""}</div></div>`}
   document.getElementById("score").innerHTML=h;
+  const tg=document.getElementById("voteTgl");if(tg)tg.onclick=()=>{voteOpen=!voteOpen;renderScore();document.getElementById("voteTgl").focus()};
 }
 /* conquistas */
-document.getElementById("ach").innerHTML=ACH.map(a=>`<div class="card"><img class="px" src="${a.img}" alt=""><div><h3>${esc(a.nome)}</h3><p>${esc(a.regra)}</p><div class="who2">${a.quem.length?a.quem.slice(0,12).map(d=>`<button data-id="${d.id}">${esc(d.nome)}</button>`).join("")+(a.quem.length>12?`<span class="empty">+${a.quem.length-12}</span>`:""):'<span class="empty">ninguém da bancada, por enquanto</span>'}</div></div></div>`).join("");
-/* mapa */
-const UF=[["RR",2,0],["AP",4,0],["AM",1,1],["PA",3,1],["MA",5,1],["CE",6,1],["RN",7,1],["AC",0,2],["RO",2,2],["MT",3,2],["TO",4,2],["PI",5,2],["PE",6,2],["PB",7,2],["MS",3,3],["GO",4,3],["BA",5,3],["AL",6,3],["SE",7,3],["DF",4,4],["MG",5,4],["ES",6,4],["SP",4,5],["RJ",5,5],["PR",3,6],["SC",3,7],["RS",3,8]];
-document.getElementById("map").innerHTML=UF.map(([u,c,r])=>`<button style="grid-column:${c+1};grid-row:${r+1}" class="${u==="SP"?"live":""}" ${u==="SP"?'id="goSP"':'aria-disabled="true" title="Em breve"'}>${u}</button>`).join("");
-document.getElementById("goSP").onclick=()=>document.getElementById("stage").scrollIntoView({behavior:reduce?"auto":"smooth"});
+document.getElementById("ach").innerHTML=ACH.map(a=>`<details class="achv"><summary><img class="px" src="${a.img}" alt=""><span class="nm"><b>${esc(a.nome)}</b><small>${esc(a.regra)}</small></span><span class="cnt" title="Deputados com esta medalha">${a.quem.length}</span></summary><div class="who2">${a.quem.length?a.quem.map(d=>`<button data-id="${d.id}">${esc(d.nome)}</button>`).join(""):'<span class="empty">ninguém da bancada, por enquanto</span>'}</div></details>`).join("");
 /* filtros e lista */
 const parties=[...new Set(deps.map(d=>d.partido))].sort();
+const pn=p=>deps.filter(d=>d.partido===p).length;
+const pOrd=[...parties].sort((a,b)=>pn(b)-pn(a)||a.localeCompare(b)),PSHOW=5;
 const fl=document.getElementById("filters");
-fl.innerHTML=`<button data-p="" aria-pressed="true">Todos</button>`+parties.map(p=>`<button data-p="${esc(p)}" aria-pressed="false"><span class="sw" style="background:${PC[p]||"#888"}"></span>${esc(p)} ${deps.filter(d=>d.partido===p).length}</button>`).join("");
-function setParty(p){party=p||null;for(const x of fl.children)x.setAttribute("aria-pressed",String((x.dataset.p||null)===party));renderList();draw()}
-fl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;setParty(b.dataset.p)});
+fl.innerHTML=`<button data-p="" aria-pressed="true">Todos <small>${deps.length}</small></button>`+pOrd.map((p,i)=>`<button data-p="${esc(p)}" aria-pressed="false"${i>=PSHOW?' class="more"':""}><span class="sw" style="background:${PC[p]||"#888"}"></span>${esc(p)} <small>${pn(p)}</small></button>`).join("")+(pOrd.length>PSHOW?`<button data-more="1" aria-expanded="false">+ ${pOrd.length-PSHOW} partidos</button>`:"");
+function openParties(o){fl.classList.toggle("open",o);const m=fl.querySelector("[data-more]");if(m){m.setAttribute("aria-expanded",String(o));m.textContent=o?"Menos partidos":`+ ${pOrd.length-PSHOW} partidos`}}
+function setParty(p){party=p||null;for(const x of fl.children)if(!x.dataset.more)x.setAttribute("aria-pressed",String((x.dataset.p||null)===party));
+  if(party&&pOrd.indexOf(party)>=PSHOW)openParties(true);renderList();draw()}
+fl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.more){openParties(!fl.classList.contains("open"));return}setParty(b.dataset.p)});
 const q=document.getElementById("q");q.addEventListener("input",renderList);
+let listAll=false;const LSHOW=12;
 function renderList(){const t=q.value.trim().toLocaleLowerCase("pt-BR");
   const L=deps.filter(d=>(!party||d.partido===party)&&(!t||d.nome.toLocaleLowerCase("pt-BR").includes(t))).sort((a,b)=>a.nome.localeCompare(b.nome));
-  document.getElementById("list").innerHTML=L.length?L.map(d=>`<button data-id="${d.id}" class="${d===sel?"sel":""}">${d.img?`<img class="px" src="${d.img}" alt="">`:""}${esc(d.nome)} <span class="empty">${esc(d.partido)}</span></button>`).join(""):`<p class="empty">Ninguém com esse nome na bancada.</p>`}
-document.getElementById("foot").innerHTML=META.rodape.map(p=>`<p>${p}</p>`).join("")+`<p><a href="/sobre">Sobre o site, como os números são calculados e glossário</a></p>`;
+  const canCut=!t&&!party&&L.length>LSHOW;
+  document.getElementById("list").innerHTML=L.length?(canCut&&!listAll?L.slice(0,LSHOW):L).map(d=>`<button data-id="${d.id}" class="${d===sel?"sel":""}">${d.img?`<img class="px" src="${d.img}" alt="">`:""}<span class="nm">${esc(d.nome)}</span><small>${esc(d.partido)}</small></button>`).join(""):`<p class="empty">Ninguém com esse nome na bancada.</p>`;
+  const mb=document.getElementById("listMore");mb.hidden=!canCut;mb.textContent=listAll?"Mostrar menos":`Mostrar os ${L.length} deputados`}
+document.getElementById("listMore").onclick=()=>{listAll=!listAll;renderList()};
+{const FT=["De onde vêm os dados","O que isto é","Enquetes e reações"];
+  document.getElementById("foot").innerHTML=META.rodape.slice(0,FT.length).map((p,i)=>`<div><h3>${FT[i]}</h3><p>${p}</p></div>`).join("")+`<p class="more"><a href="/sobre">Sobre o site, como os números são calculados e glossário</a></p>`}
 
 /* métricas usadas no ranking da ficha, no comparar e no raio-x */
 const METRICS=[
@@ -524,7 +660,7 @@ function renderCmp(){
     const allSame=ok.length>1&&ok.every(v=>v===ok[0]);
     return `<tr><th scope="row">${esc(m.nome)}${gl(m.g)}</th>${L.map((d,i)=>{const pa=avg(vals(m,deps.filter(x=>x.partido===d.partido)));
       return `<td><span class="v${top!=null&&vs[i]===top&&!allSame?" best":""}">${fmtM(m,vs[i])}</span>${rk(d,m.k)}<small>média ${esc(d.partido)}: ${fmtM(m,pa)}</small></td>`}).join("")}<td><span class="v">${fmtM(m,avg(vals(m,deps)))}</span></td></tr>`};
-  let h=`<div class="tblw"><table class="cmp"><thead><tr><th scope="col">Número</th>${L.map(d=>`<th scope="col">${d.img?`<img class="px" src="${d.img}" alt="">`:""}<button data-id="${d.id}">${esc(d.nome)}</button><small style="display:block;font-family:'Old Standard TT',serif;font-weight:400;color:var(--mute)">${esc(d.partido)}</small></th>`).join("")}<th scope="col">Média da bancada</th></tr></thead><tbody>`;
+  let h=`<div class="tblw"><table class="cmp"><thead><tr><th scope="col">Número</th>${L.map(d=>`<th scope="col">${d.img?`<img class="px" src="${d.img}" alt="">`:""}<button data-id="${d.id}">${esc(d.nome)}</button><small style="display:block;font-weight:400;color:var(--mute)">${esc(d.partido)}</small></th>`).join("")}<th scope="col">Média da bancada</th></tr></thead><tbody>`;
   h+=METRICS.map(row).join("");
   if(VOTE)h+=`<tr><th scope="row">Voto em ${esc(VOTE.curto)}</th>${L.map(d=>`<td><span class="v">${esc(d.voto||"sem registro")}</span></td>`).join("")}<td><small>Sim ${num((VOTE.totais||{}).sim)} · Não ${num((VOTE.totais||{}).nao)} no plenário</small></td></tr>`;
   h+=`<tr><th scope="row">Conquistas</th>${L.map(d=>`<td>${medalsOf(d).map(a=>esc(a.nome)).join(", ")||'<small>nenhuma</small>'}</td>`).join("")}<td></td></tr>`;
@@ -539,25 +675,31 @@ const PARTY=parties0().map(p=>{const m=deps.filter(d=>d.partido===p),r={p,n:m.le
   if(VOTE){const c={};m.forEach(d=>{if(d.voto)c[d.voto]=(c[d.voto]||0)+1});const top=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];r.voto=top?top[0]:null;r.votoN=top?top[1]:0;r.votoT=Object.values(c).reduce((s,v)=>s+v,0)}
   return r});
 function parties0(){return [...new Set(deps.map(d=>d.partido))].sort()}
+let raioAll=false;const RSHOW=6;
 function renderRaio(){
-  const L=[...PARTY].sort((a,b)=>rsort==="voto"?String(a.voto).localeCompare(String(b.voto)):((b[rsort]??-1)-(a[rsort]??-1))||a.p.localeCompare(b.p));
+  const L0=[...PARTY].sort((a,b)=>rsort==="voto"?String(a.voto).localeCompare(String(b.voto)):((b[rsort]??-1)-(a[rsort]??-1))||a.p.localeCompare(b.p));
+  const L=raioAll?L0:L0.slice(0,RSHOW);
   const cell=(r,k)=>k==="n"?num(r.n):k==="voto"?(r.voto?`${esc(r.voto)} <small>${r.votoN} de ${r.votoT}</small>`:"–"):fmtM(MK[k],r[k]);
   document.getElementById("raio").innerHTML=`<table class="cmp"><thead><tr><th scope="col">Partido</th>${RCOLS.filter(c=>c[0]!=="voto"||VOTE).map(([k,l])=>`<th scope="col"><button data-sort="${k}" ${rsort===k?'aria-sort="descending"':""}>${esc(l)}</button></th>`).join("")}</tr></thead><tbody>
   ${L.map(r=>`<tr><th scope="row"><button data-party="${esc(r.p)}"><span class="sw" style="background:${PC[r.p]||"#888"}"></span> ${esc(r.p)}</button></th>${RCOLS.filter(c=>c[0]!=="voto"||VOTE).map(([k])=>`<td><span class="v">${cell(r,k)}</span></td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  const mb=document.getElementById("raioMore");mb.hidden=L0.length<=RSHOW;mb.textContent=raioAll?"Mostrar menos":`Mostrar os ${L0.length} partidos`;
 }
+document.getElementById("raioMore").onclick=()=>{raioAll=!raioAll;renderRaio()};
 document.getElementById("raio").addEventListener("click",e=>{const s=e.target.closest("[data-sort]");if(s){rsort=s.dataset.sort;renderRaio();return}
   const p=e.target.closest("[data-party]");if(p){setParty(p.dataset.party);document.getElementById("stage").scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"})}});
 function renderDestaques(){const out=[];
   const topBy=(k,dir=1)=>{const m=MK[k];return deps.filter(d=>m.f(d)!=null).sort((a,b)=>dir*(m.f(b)-m.f(a))||a.nome.localeCompare(b.nome))[0]};
-  const line=(t,d,v)=>d?out.push(`<div class="alert">${t}: <button class="btn small" data-id="${d.id}">${esc(d.nome)} (${esc(d.partido)})</button> <span class="empty">${v}</span></div>`):0;
+  const line=(t,d,v)=>d?out.push(`<div class="tile"><strong class="big gold">${v}</strong><small>${t}: <button class="linkbtn" data-id="${d.id}">${esc(d.nome)} (${esc(d.partido)})</button></small></div>`):0;
+  const ferro=deps.filter(x=>x.plenP!=null&&x.plenAJ===0&&x.plenANJ===0).length;
+  out.push(`<div class="tile"><strong class="big gold">${ferro} de ${deps.length}</strong><small>não faltaram nenhuma vez ao plenário em 2026</small></div>`);
+  out.push(`<div class="tile"><strong class="big gold">${fmtM(MK.pres,avg(vals(MK.pres,deps)))}</strong><small>é a média de presença da bancada no plenário</small></div>`);
   let d=topBy("autoria");line("Mais projetos de autoria",d,num(d.autoria));
   d=topBy("discursos");line("Mais discursos no plenário",d,num(d.discursos));
   d=topBy("relatadas");line("Mais projetos relatados",d,num(d.relatadas));
   d=topBy("cotaPct",-1);line("Menor parte da cota usada",d,fmtM(MK.cotaPct,d.cotaPct));
-  const ferro=deps.filter(x=>x.plenP!=null&&x.plenAJ===0&&x.plenANJ===0).length;
-  out.push(`<div class="alert"><b>${ferro} de ${deps.length}</b> não faltaram nenhuma vez ao plenário em 2026. A média de presença da bancada é <b>${fmtM(MK.pres,avg(vals(MK.pres,deps)))}</b>.</div>`);
-  const big=[...PARTY].filter(r=>r.n>=3).sort((a,b)=>b.pres-a.pres);
-  if(big.length>1)out.push(`<div class="alert">Entre os partidos com 3 ou mais deputados, o mais presente no plenário é o <b>${esc(big[0].p)}</b> (${fmtM(MK.pres,big[0].pres)}) e o menos presente é o <b>${esc(big.at(-1).p)}</b> (${fmtM(MK.pres,big.at(-1).pres)}).</div>`);
+  const bigP=[...PARTY].filter(r=>r.n>=3).sort((a,b)=>b.pres-a.pres);
+  if(bigP.length>1){out.push(`<div class="tile"><strong class="big gold">${esc(bigP[0].p)} ${fmtM(MK.pres,bigP[0].pres)}</strong><small>partido mais presente no plenário, entre os com 3 ou mais deputados</small></div>`);
+    out.push(`<div class="tile"><strong class="big gold">${esc(bigP.at(-1).p)} ${fmtM(MK.pres,bigP.at(-1).pres)}</strong><small>partido menos presente no plenário, entre os com 3 ou mais deputados</small></div>`)}
   document.getElementById("destaques").innerHTML=out.join("");
 }
 

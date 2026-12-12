@@ -19,256 +19,356 @@
 <style>
 /* VOICE: jogo de gestão em pixel art, com números sérios e sempre com fonte e data.
    IDEA: o painel do plenário virou um jogo de bolso; cada mesa é um deputado.
-   COLOUR and TYPE: noite azul-petróleo, carpete verde da Câmara, madeira, dourado; Pixelify Sans nos títulos, Old Standard TT no texto, Courier Prime em números e etiquetas.
-   LAYOUT: cena e ficha no topo, feed bem-te-vi ao lado do placar, conquistas e mapa embaixo. */
-:root{color-scheme:dark;--bg:#0f1f27;--panel:#17323d;--panel2:#1f4150;--ink:#f4efe2;--mute:#a9c1c7;--gold:#ffcc4d;--red:#ff6b6b;--green:#5fd38d;--line:#0a151a;--blue:#7fb2ff}
+   COLOUR and TYPE: noite azul-petróleo, carpete verde da Câmara, madeira, dourado; Pixelify Sans nos títulos, IBM Plex Sans no texto, Courier Prime em números e etiquetas.
+   LAYOUT: plenário e ficha no topo (no celular a ficha vem logo depois do plenário), placar da semana, bem-te-vi ao lado das conquistas, comparar, partidos e bancada.
+   REGRAS: um só botão dourado por tela (Seguir); todo controle com 44px de altura; bordas de 3px. */
+:root{color-scheme:dark;--bg:#0f1f27;--panel:#17323d;--panel2:#1f4150;--deep:#0b1a20;--ink:#f4efe2;--mute:#a9c1c7;--gold:#ffcc4d;--red:#ff6b6b;--green:#5fd38d;--line:#0a151a;--edge:#3f7384;--blue:#7fb2ff}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Old Standard TT",Georgia,serif;overflow-x:clip}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Pixelify Sans",monospace;font-weight:700;line-height:1.1;margin:0}
-h1{font-size:clamp(24px,4vw,38px)}
-h2{font-size:20px}
-h3{font-size:15px}
+h1{font-size:clamp(24px,3vw,28px)}
+h2{font-size:24px}
+h3{font-size:17px}
 a{color:var(--gold)}
+a:hover{color:#ffe08a}
+small{font-size:14px;color:var(--mute)}
 img.px,canvas.px{image-rendering:pixelated}
-.wrap{max-width:1280px;margin:0 auto;padding:clamp(16px,3vw,28px) max(4vw,16px)}
-header.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:16px}
-.brand{display:flex;gap:14px;align-items:center}
-.brand canvas{width:120px;height:50px;flex:none}
-.sub{color:var(--mute);margin:4px 0 0;max-width:62ch}
-.hud{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font-family:"Courier Prime",monospace;font-weight:700;font-size:12px;background:var(--panel);border:3px solid var(--line);box-shadow:inset 0 -3px 0 #0003;padding:6px 10px;white-space:nowrap}
-.chip b{color:var(--gold)}
-.game{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start}
-.stage{position:relative;border:4px solid var(--line);box-shadow:0 0 0 3px #335c6b,8px 8px 0 #0006;background:#0d1d25}
-.stage canvas{display:block;width:100%;height:auto;cursor:pointer;touch-action:manipulation}
-.led{position:absolute;top:2.6%;width:19.3%;height:11%;display:flex;flex-direction:column;justify-content:center;align-items:center;font-family:"Courier Prime",monospace;font-weight:700;font-size:clamp(7px,1.15vw,13px);line-height:1.15;color:#7dff9b;text-shadow:0 0 6px #4f4;pointer-events:none;text-align:center}
-.led.l{left:5.2%}.led.r{left:75.5%}
-.led .a{color:#ff7b7b;text-shadow:0 0 6px #f44}
-.led small{font-size:.75em;color:#ffd77a;text-shadow:none}
-.tip{position:absolute;pointer-events:none;background:#081014;border:2px solid var(--gold);padding:2px 8px;font-size:14px;white-space:nowrap;transform:translate(-50%,-140%);display:none;z-index:2}
-.legend{display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px 10px;font-size:14px;color:var(--mute);background:#0b1a20;border-top:3px solid var(--line)}
-.win{background:var(--panel);border:4px solid var(--line);box-shadow:inset 0 0 0 3px #3f7384,8px 8px 0 #0006;padding:16px}
-.head{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start}
-.portrait{width:96px;height:120px;border:3px solid var(--line);box-shadow:0 0 0 3px #3f7384;background:#0b1a20;display:block}
-.portrait.none{display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:12px;text-align:center}
-.badge{font-family:"Courier Prime",monospace;font-weight:700;font-size:11px;padding:3px 7px;border:2px solid var(--line);white-space:nowrap;display:inline-block}
-.on{background:#1f6b45;color:#dfffe9}.off{background:#7a2a2a;color:#ffe3e3}
-.who{color:var(--mute);margin:4px 0 8px;font-size:15px}
-.btn{font:inherit;font-size:15px;color:var(--ink);background:var(--panel2);border:3px solid var(--line);min-height:40px;padding:4px 12px;cursor:pointer;box-shadow:inset 0 -3px 0 #0004}
-.btn:hover{background:#2a5466}
-.btn.gold{background:#7a5a12;color:#fff4d1}
-.btn.small{min-height:34px;font-size:14px;padding:2px 10px}
-.stat{margin:10px 0}
-.stat .l{display:flex;justify-content:space-between;gap:10px;font-size:15px}
-.stat .l span:last-child{font-family:"Courier Prime",monospace;font-weight:700;font-size:12px;white-space:nowrap;text-align:right}
-.meter{height:12px;background:#0b1a20;border:2px solid var(--line);margin-top:4px}
-.meter i{display:block;height:100%;background:var(--green);box-shadow:inset 0 -3px 0 #0003}
-.meter.warn i{background:var(--gold)}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
-.tile{background:var(--panel2);border:3px solid var(--line);padding:7px 10px}
-.tile small{display:block;color:var(--mute);font-size:13px}
-.tile strong{font-family:"Courier Prime",monospace;font-weight:700;font-size:17px}
-.crew{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
-.crew i{width:8px;height:12px;background:linear-gradient(#e9b98f 0 40%,#4a7fd6 40%);display:block}
-.crew i.x{opacity:.3}
-.lock{margin-top:12px;background:#0b1a20;border:3px dashed #3f7384;padding:10px;color:var(--mute);font-size:15px}
-.lock b{color:var(--ink)}
-.note{color:var(--gold);font-size:14px;margin-top:10px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:20px max(4vw,16px) 40px}
 .empty{color:var(--mute)}
-.medals{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.medal{display:flex;align-items:center;gap:6px;background:#0b1a20;border:2px solid var(--line);padding:3px 8px 3px 4px;font-size:13px}
-.medal img{width:20px;height:20px}
-.bills{margin-top:10px;display:grid;gap:6px}
-.bill{background:#0b1a20;border:2px solid var(--line);padding:8px 10px;font-size:14px}
-.bill b{font-family:"Courier Prime",monospace;font-weight:700;font-size:12px;color:var(--gold)}
-.band{margin-top:28px}
-.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
-/* feed bem-te-vi */
-.feedhd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.feedhd canvas{width:36px;height:36px}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.tabs button{font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:3px solid var(--line);min-height:40px;padding:2px 10px;cursor:pointer}
-.tabs button[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:-3px}
-.feed{display:grid;gap:8px;max-height:980px;overflow:auto;padding-right:4px}
-.post{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;background:var(--panel);border:3px solid var(--line);padding:10px}
-.post .av{width:44px;height:55px;border:2px solid var(--line);background:#0b1a20;display:block}
-.post .av.bird{height:44px}
-.post .meta{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;font-size:14px}
-.post .meta b{font-size:15px}
-.post .meta .src{color:var(--mute)}
-.post .kind{font-family:"Courier Prime",monospace;font-weight:700;font-size:10px;padding:1px 5px;border:2px solid var(--line);background:#0b1a20}
-.post p{margin:4px 0 6px;font-size:15px;overflow-wrap:anywhere}
-.post .acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
-.react{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
-.react button{font:inherit;font-size:14px;background:#0b1a20;color:var(--ink);border:2px solid var(--line);min-height:34px;min-width:44px;padding:0 6px;cursor:pointer}
-.react button[aria-pressed=true]{border-color:var(--gold);background:#3a2f10}
-.react .hint{font-size:12px;color:var(--mute)}
-/* placar */
-.score{display:grid;gap:12px}
-.score ol{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
-.score li button{width:100%;display:flex;justify-content:space-between;gap:8px;font:inherit;font-size:15px;text-align:left;color:var(--ink);background:var(--panel2);border:3px solid var(--line);min-height:40px;padding:4px 10px;cursor:pointer}
-.score li button span:last-child{font-family:"Courier Prime",monospace;font-weight:700;font-size:12px;white-space:nowrap}
-.votegrid{display:grid;gap:8px;margin-top:8px}
-.vg{display:flex;flex-wrap:wrap;gap:3px;align-items:center}
-.vg .lab{font-family:"Courier Prime",monospace;font-weight:700;font-size:12px;width:100%}
-.vg button{padding:0;border:2px solid var(--line);background:#0b1a20;cursor:pointer;width:30px;height:37px}
-.vg button img{width:26px;height:33px;display:block}
-/* conquistas */
-.ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
-.ach .card{background:var(--panel);border:3px solid var(--line);padding:10px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px}
-.ach .card img{width:40px;height:40px}
-.ach .card p{margin:2px 0 6px;color:var(--mute);font-size:14px}
-.ach .who2{display:flex;flex-wrap:wrap;gap:4px}
-.ach .who2 button{font:inherit;font-size:13px;color:var(--ink);background:#0b1a20;border:2px solid var(--line);min-height:32px;padding:0 6px;cursor:pointer}
-/* mapa */
-.mapw{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:20px;align-items:start}
-.map{display:grid;grid-template-columns:repeat(8,44px);grid-auto-rows:44px;gap:4px}
-.map button{font-family:"Courier Prime",monospace;font-weight:700;font-size:12px;border:3px solid var(--line);background:#16303a;color:#6f8f99;cursor:not-allowed;padding:0}
-.map button.live{background:#2f7d4e;color:#fff;cursor:pointer;box-shadow:inset 0 -4px 0 #0004;outline:3px solid var(--gold);outline-offset:-3px}
-/* filtros e lista */
-.filters{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.filters button,.list button{font:inherit;color:var(--ink);background:var(--panel);border:3px solid var(--line);min-height:44px;padding:4px 10px;cursor:pointer}
-.filters button{font-size:15px;display:flex;align-items:center;gap:6px}
-.filters button[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:-3px}
+.hint{color:var(--mute);font-size:15px;margin:0}
+.lab{font-family:"Courier Prime",monospace;font-weight:700;font-size:13px;color:var(--mute);text-transform:uppercase;margin:0}
+.lab b{color:var(--gold)}
 .sw{width:12px;height:12px;border:2px solid var(--line);display:inline-block;flex:none}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.search{font:inherit;font-size:16px;width:min(100%,360px);min-height:44px;background:#0b1a20;color:var(--ink);border:3px solid var(--line);padding:6px 10px}
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;margin-top:10px}
-.list button{text-align:left;display:flex;gap:8px;align-items:center;font-size:15px}
-.list button.sel{outline:3px solid var(--gold);outline-offset:-3px}
-.list img{width:24px;height:30px;flex:none;border:2px solid var(--line)}
-.alerts{display:grid;gap:6px;margin-top:8px}
-.alert{background:#0b1a20;border:2px solid var(--line);border-left:6px solid var(--gold);padding:6px 10px;font-size:14px}
-footer{margin-top:34px;color:var(--mute);font-size:14px;border-top:3px solid var(--panel);padding-top:14px}
-footer p{margin:6px 0;max-width:95ch}
-/* navegação e busca geral */
-.nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.nav a{font-family:"Courier Prime",monospace;font-weight:700;font-size:13px;color:var(--ink);text-decoration:none;background:var(--panel2);border:3px solid var(--line);padding:4px 10px;min-height:34px;display:inline-flex;align-items:center}
-.nav a:hover{background:#2a5466}
-.gsearch{margin:0 0 18px}
-.gsearch .search{width:100%;max-width:none}
-.gres{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:8px}
+/* cabeçalho */
+header.top{display:grid;gap:12px;margin-bottom:24px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink)}
+.brand:hover{color:var(--ink)}
+.brand canvas{width:96px;height:40px;flex:none}
+.gsearch{flex:999 1 300px;display:flex}
+.search{font:inherit;font-size:16px;width:100%;min-height:44px;background:var(--deep);color:var(--ink);border:3px solid var(--line);box-shadow:inset 0 0 0 2px #335c6b;padding:6px 12px}
+.nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-family:"Courier Prime",monospace;font-weight:700;font-size:14px}
+.nav a{min-height:44px;display:inline-flex;align-items:center}
+.intro{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;justify-content:space-between;border-top:3px solid var(--panel);padding-top:10px}
+.sub{margin:0;font-size:clamp(17px,2vw,19px)}
+.status{margin:0;font-family:"Courier Prime",monospace;font-weight:700;font-size:13px;color:var(--mute)}
+.status b{color:var(--gold)}
+.gres{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
 .gres:empty{display:none}
 .gres .grp{background:var(--panel);border:3px solid var(--line);padding:10px}
 .gres .grp h3{margin-bottom:6px}
-.gres button.hit,.gres a.hit{display:block;width:100%;text-align:left;font:inherit;font-size:14px;color:var(--ink);background:#0b1a20;border:2px solid var(--line);padding:6px 8px;margin-top:4px;cursor:pointer;text-decoration:none}
+.gres button.hit,.gres a.hit,.gres div.hit{display:block;width:100%;min-height:44px;text-align:left;font:inherit;font-size:15px;color:var(--ink);background:var(--deep);border:2px solid var(--line);padding:6px 8px;margin-top:4px;cursor:pointer;text-decoration:none}
 .gres .hit b{font-family:"Courier Prime",monospace;font-weight:700;font-size:12px;color:var(--gold)}
-.gres .hit small{display:block;color:var(--mute);font-size:12px}
+.gres .hit small{display:block;font-size:13px}
 .gres mark{background:#7a5a12;color:#fff4d1}
 .gres .none{color:var(--mute);margin:0}
-/* ranking dentro da ficha */
-.rk{font-family:"Courier Prime",monospace;font-weight:700;font-size:11px;color:var(--mute);margin-left:6px;white-space:nowrap}
-.qm{font-family:"Courier Prime",monospace;font-weight:700;font-size:11px;color:var(--mute);text-decoration:none;border:2px solid #3f7384;padding:0 4px;margin-left:4px}
-.sharemsg{font-size:13px;color:var(--green)}
-/* comparar */
-.cmpbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
-.cmpbar select{font:inherit;font-size:15px;min-height:44px;background:#0b1a20;color:var(--ink);border:3px solid var(--line);padding:4px 8px;max-width:100%}
-.cmpchip{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:3px solid var(--line);padding:2px 4px 2px 8px;font-size:15px}
-.cmpchip button{font:inherit;background:#0b1a20;color:var(--ink);border:2px solid var(--line);min-width:32px;min-height:32px;cursor:pointer}
-.tblw{overflow-x:auto;border:4px solid var(--line);background:var(--panel)}
-table.cmp{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
-table.cmp th,table.cmp td{border-bottom:2px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-table.cmp thead th{background:var(--panel2);font-family:"Pixelify Sans",monospace;font-size:15px}
+/* botões */
+.btn{font:inherit;font-size:16px;color:var(--ink);background:var(--panel2);border:3px solid var(--line);min-height:44px;padding:4px 14px;cursor:pointer;box-shadow:inset 0 -3px 0 #0004;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn:hover{background:#2a5466;color:var(--ink)}
+.btn.gold{background:var(--gold);color:#1a1405;font-weight:700}
+.btn.gold:hover{background:#ffe08a;color:#1a1405}
+.btn.small{font-size:15px}
+.btn[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:-3px;background:var(--panel)}
+.linkbtn{font:inherit;color:var(--gold);background:none;border:0;padding:0;min-height:44px;cursor:pointer;text-decoration:underline;display:inline-flex;align-items:center;text-align:left}
+.linkbtn:hover{color:#ffe08a}
+/* plenário e ficha */
+.game{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.left{flex:999 1 560px;display:flex;flex-direction:column;gap:16px}
+.stagebox{border:3px solid var(--line);box-shadow:0 0 0 3px #335c6b,6px 6px 0 #0006;background:#0d1d25}
+.stage{position:relative}
+.stage canvas{display:block;width:100%;height:auto;cursor:pointer;touch-action:manipulation}
+.led{position:absolute;top:2.6%;width:19.3%;height:11%;display:flex;flex-direction:column;justify-content:center;align-items:center;font-family:"Courier Prime",monospace;font-weight:700;font-size:clamp(7px,1.05vw,13px);line-height:1.15;color:#7dff9b;pointer-events:none;text-align:center}
+.led.l{left:5.2%}.led.r{left:75.5%}
+.led .a,.leds .a{color:#ff8f8f}
+.led small,.leds small{font-size:.75em;color:#ffd77a}
+.leds{display:none;grid-template-columns:repeat(2,minmax(0,1fr));font-family:"Courier Prime",monospace;font-weight:700;font-size:12px;line-height:1.4;background:#081014;border-top:3px solid var(--line);color:#7dff9b}
+.leds div{padding:8px 10px;display:flex;flex-direction:column}
+.leds div+div{border-left:3px solid var(--line)}
+.leds small{font-size:1em}
+.tip{position:absolute;pointer-events:none;background:#081014;border:2px solid var(--gold);padding:2px 8px;font-size:14px;white-space:nowrap;transform:translate(-50%,-140%);display:none;z-index:2}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;padding:10px 12px;font-size:15px;color:var(--mute);background:var(--deep);border-top:3px solid var(--line)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{flex:none;width:14px;height:10px}
+.legend .k1{background:#c9a36b;border-bottom:4px solid #2d5bd1}
+.legend .k2{background:#1f5a3a;border-top:4px solid var(--red)}
+.legend .k3{width:10px;background:var(--gold)}
+.stepper{display:none;gap:8px;align-items:center}
+.stepper p{flex:1;margin:0;text-align:center;font-size:15px;line-height:1.3;color:var(--mute)}
+.stepper .btn{min-width:48px;padding:4px}
+.pfilter{display:grid;gap:8px}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.filters button{font:inherit;font-size:16px;color:var(--ink);background:var(--panel2);border:3px solid var(--line);box-shadow:inset 0 -3px 0 #0004;min-height:44px;padding:4px 12px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.filters button:hover{background:#2a5466}
+.filters button small{font-family:"Courier Prime",monospace;font-weight:700;font-size:13px}
+.filters button[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:-3px;background:var(--panel)}
+.filters .more{display:none}
+.filters.open .more{display:flex}
+.follow{background:var(--deep);border:3px dashed var(--edge);padding:16px 18px;display:grid;gap:10px}
+.follow .fhd{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between}
+.follow h2{font-size:20px}
+.follow p{margin:0}
+.follow p b{color:var(--ink)}
+.alerts{display:grid;gap:6px}
+.alerts:empty{display:none}
+.alert{background:var(--panel2);border:3px solid var(--line);padding:8px 12px}
+.win{flex:1 1 440px;background:var(--panel);border:3px solid var(--line);box-shadow:inset 0 0 0 3px var(--edge),6px 6px 0 #0006;padding:20px;display:flex;flex-direction:column;gap:16px}
+.head{display:flex;gap:14px;align-items:flex-start}
+.head>div{display:grid;gap:6px;justify-items:start}
+.portrait{width:96px;height:120px;flex:none;border:3px solid var(--line);box-shadow:0 0 0 3px var(--edge);background:var(--deep);display:block}
+.portrait.none{display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:12px;text-align:center}
+.who{color:var(--mute);margin:0}
+.badge{font-family:"Courier Prime",monospace;font-weight:700;font-size:12px;padding:4px 8px;border:2px solid var(--line);white-space:nowrap;display:inline-block;text-transform:uppercase}
+.on{background:#1f6b45;color:#dfffe9}.off{background:#7a2a2a;color:#ffe3e3}
+.medals{display:flex;flex-wrap:wrap;gap:4px 12px}
+.medal{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mute)}
+.medal img{width:20px;height:20px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.actions .btn{flex:1 1 120px}
+.sharemsg{font-size:14px;color:var(--green);flex-basis:100%}
+.sharemsg:empty{display:none}
+.ctabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:3px solid var(--line);background:var(--deep)}
+.ctabs button{font:inherit;font-size:15px;min-height:44px;padding:2px 4px;border:0;cursor:pointer;color:var(--ink);background:none}
+.ctabs button:hover{background:var(--panel2)}
+.ctabs button[aria-pressed=true]{background:var(--gold);color:#1a1405;font-weight:700}
+.panel{display:grid;gap:14px}
+.stat{display:grid;gap:4px}
+.stat .l{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.stat .l span:last-child{font-family:"Courier Prime",monospace;font-weight:700;font-size:13px;white-space:nowrap;text-align:right}
+.stat .l .empty{font-family:inherit!important;font-weight:400!important;font-size:15px!important;white-space:normal!important;text-align:left!important}
+.meter{height:14px;background:var(--deep);border:2px solid var(--line)}
+.meter i{display:block;height:100%;background:var(--green)}
+.meter.warn i{background:var(--gold)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tile{background:var(--panel2);border:3px solid var(--line);padding:10px 12px}
+.tile small{display:block}
+.tile strong{font-family:"Courier Prime",monospace;font-weight:700;font-size:20px}
+.tile .big{display:block;font-size:26px;line-height:1.2}
+.tile .big.ok{color:var(--green)}
+.tile .big.gold{color:var(--gold)}
+.tile .big+.rk{display:block;margin-left:0}
+.crew{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
+.crew i{width:8px;height:12px;background:linear-gradient(#e9b98f 0 40%,#4a7fd6 40%);display:block}
+.crew i.x{opacity:.3}
+.lock{background:var(--deep);border:3px dashed var(--edge);padding:8px 12px;color:var(--mute);font-size:15px;margin:0}
+.lock b{color:var(--ink)}
+.note{color:var(--gold);font-size:15px;margin:0}
+.bills{display:grid;gap:6px}
+.bill{background:var(--deep);border:2px solid var(--line);padding:8px 10px;font-size:15px}
+.bill b{font-family:"Courier Prime",monospace;font-weight:700;font-size:13px;color:var(--gold)}
+.cardft{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center;border-top:3px solid var(--line);padding-top:12px;margin:0}
+.cardft a{min-height:44px;display:inline-flex;align-items:center}
+.rk{font-family:"Courier Prime",monospace;font-weight:700;font-size:12px;color:var(--mute);margin-left:6px;white-space:nowrap}
+.qm{font-family:"Courier Prime",monospace;font-weight:700;font-size:12px;color:var(--mute);text-decoration:none;border:2px solid var(--edge);padding:0 5px;margin-left:6px;display:inline-block}
+/* seções */
+.band{margin-top:44px;display:grid;gap:12px}
+.bhd{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+.bhd p{margin:0}
+/* placar */
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;align-items:start}
+.score>div{display:grid;gap:8px}
+.score ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.score li button,.list button{width:100%;display:flex;align-items:center;gap:10px;font:inherit;font-size:16px;text-align:left;color:var(--ink);background:var(--panel2);border:3px solid var(--line);min-height:48px;padding:4px 10px;cursor:pointer}
+.score li button:hover,.list button:hover{background:#2a5466}
+.score li img,.list img{width:28px;height:35px;flex:none}
+.score .nm,.list .nm{flex:1}
+.score .val{font-family:"Courier Prime",monospace;font-weight:700;font-size:13px;white-space:nowrap}
+.votecard{display:grid;gap:10px;padding:14px}
+.votecard p{margin:0}
+.votecard p.empty{font-size:15px}
+.vbar{display:flex;height:24px;border:2px solid var(--line);background:var(--deep)}
+.vbar i{display:block;height:100%}
+.vleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-family:"Courier Prime",monospace;font-weight:700;font-size:13px}
+.vleg i{display:inline-block;width:10px;height:10px}
+.acts{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.acts a:not(.btn){min-height:44px;display:inline-flex;align-items:center}
+.votegrid{display:grid;gap:8px}
+.vg{display:flex;flex-wrap:wrap;gap:3px;align-items:center}
+.vg .lab{width:100%;text-transform:none;color:var(--ink)}
+.vg button{padding:0;border:2px solid var(--line);background:var(--deep);cursor:pointer;width:44px;height:53px}
+.vg button img{width:40px;height:49px;display:block}
+/* bem-te-vi e conquistas */
+.cols{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.cols>div{display:grid;gap:12px}
+.cols>div:first-child{flex:999 1 520px}
+.cols>div:last-child{flex:1 1 400px}
+.feedhd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.feedhd canvas{width:36px;height:36px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font:inherit;font-size:16px;color:var(--ink);background:var(--panel2);border:3px solid var(--line);box-shadow:inset 0 -3px 0 #0004;min-height:44px;padding:4px 14px;cursor:pointer}
+.tabs button:hover{background:#2a5466}
+.tabs button[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:-3px;background:var(--panel)}
+.feed{display:grid;gap:12px;justify-items:start}
+.post{width:100%;display:flex;gap:12px;background:var(--panel);border:3px solid var(--line);padding:14px}
+.post>div{flex:1;display:grid;gap:6px}
+.post .av{width:44px;height:55px;flex:none;border:2px solid var(--line);background:var(--deep);display:block}
+.post .av.bird{height:44px}
+.post .meta{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;font-size:15px}
+.post .meta b{font-size:16px}
+.post .meta .src{color:var(--mute)}
+.post .kind{font-family:"Courier Prime",monospace;font-weight:700;font-size:11px;padding:1px 6px;border:2px solid var(--line);background:var(--deep)}
+.post p{margin:0;max-width:70ch;overflow-wrap:anywhere}
+.postft{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between}
+.react{display:flex;flex-wrap:wrap;gap:2px}
+.react button{font:inherit;font-size:16px;background:var(--deep);color:var(--ink);border:2px solid var(--line);min-height:44px;min-width:44px;padding:0 6px;cursor:pointer}
+.react button[aria-pressed=true]{border-color:var(--gold);background:#3a2f10}
+.react button:disabled{opacity:.5;cursor:default}
+.ach{display:grid;gap:4px}
+.achv{background:var(--panel2);border:3px solid var(--line)}
+.achv summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 10px;cursor:pointer}
+.achv summary::-webkit-details-marker{display:none}
+.achv summary:hover{background:#2a5466}
+.achv summary img{width:36px;height:36px;flex:none}
+.achv .nm{flex:1;display:grid;line-height:1.3}
+.achv .cnt{font-family:"Courier Prime",monospace;font-weight:700;color:var(--gold)}
+.who2{display:flex;flex-wrap:wrap;gap:4px;padding:0 10px 10px}
+.who2 button{font:inherit;font-size:15px;color:var(--ink);background:var(--deep);border:2px solid var(--line);min-height:44px;padding:0 10px;cursor:pointer}
+/* comparar e raio-x */
+.cmpbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cmpbar select,.ufsel{font:inherit;font-size:16px;min-height:44px;background:var(--deep);color:var(--ink);border:3px solid var(--line);padding:4px 8px;max-width:100%}
+.cmpchip{display:inline-flex;align-items:center;gap:8px;background:var(--panel2);border:3px solid var(--line);min-height:44px;padding:2px 4px 2px 12px}
+.cmpchip button{font:inherit;background:var(--deep);color:var(--ink);border:2px solid var(--line);min-width:34px;min-height:34px;cursor:pointer}
+#cmpShare{margin-left:auto}
+.tblw{overflow-x:auto;border:3px solid var(--line);background:var(--panel)}
+table.cmp{border-collapse:separate;border-spacing:0;width:100%;min-width:680px}
+table.cmp th,table.cmp td{border-bottom:2px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+table.cmp tbody tr:last-child th,table.cmp tbody tr:last-child td{border-bottom:0}
+table.cmp thead th{background:var(--panel2);font-family:"Pixelify Sans",monospace;vertical-align:bottom}
 table.cmp thead img{width:32px;height:40px;display:block;margin-bottom:4px;border:2px solid var(--line)}
-table.cmp td .v{font-family:"Courier Prime",monospace;font-weight:700;font-size:15px}
+table.cmp td .v{font-family:"Courier Prime",monospace;font-weight:700}
 table.cmp td .v.best{color:var(--gold)}
-table.cmp td small{display:block;color:var(--mute);font-size:12px}
-table.cmp th[scope=row]{font-weight:400;color:var(--ink);background:#0b1a20;width:24%}
-table.cmp th button{font:inherit;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-align:left}
-table.cmp th button[aria-sort]::after{content:" ▾";color:var(--gold)}
-@media(max-width:900px){.game,.cols,.mapw{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:420px){.grid2{grid-template-columns:minmax(0,1fr)}.map{grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-rows:36px}.head{grid-template-columns:72px minmax(0,1fr)}.portrait{width:72px;height:90px}}
+table.cmp td small{display:block;font-size:13px}
+table.cmp th[scope=row]{font-weight:400;color:var(--ink);background:var(--deep);width:26%}
+table.cmp th button{font:inherit;color:var(--ink);background:none;border:0;padding:0;min-height:28px;cursor:pointer;text-align:left}
+table.cmp th button[aria-sort]{color:var(--gold)}
+table.cmp th button[aria-sort]::after{content:" ▾"}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.tiles .tile .big{font-size:22px}
+.tiles .tile small{font-size:15px}
+.tiles .linkbtn{min-height:0;display:inline}
+/* bancada */
+.bhd.split{justify-content:space-between;align-items:center}
+.bhd .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bhd .tools .search{width:260px;box-shadow:none}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px}
+.list button.sel{outline:3px solid var(--gold);outline-offset:-3px}
+.band>.btn{justify-self:start}
+footer{margin-top:44px;color:var(--mute);font-size:15px;border-top:3px solid var(--panel);padding-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px 32px}
+footer h3{color:var(--ink);margin-bottom:6px}
+footer p{margin:0}
+footer .more{grid-column:1/-1}
+footer .more a{min-height:44px;display:inline-flex;align-items:center;font-size:16px}
+/* celular: a ficha vem logo depois do plenário; mesas pequenas ganham o passador */
+@media(max-width:900px){
+  .game{flex-direction:column;flex-wrap:nowrap;gap:16px;align-items:stretch}
+  .left{display:contents}
+  .stagebox{order:1}.stepper{order:2;display:flex}.win{order:3;flex:none}.pfilter{order:4}.follow{order:5}
+  .band{margin-top:36px}
+  table.cmp th[scope=row],table.cmp thead th:first-child{position:sticky;left:0;z-index:1}
+}
+@media(max-width:600px){
+  .led{display:none}.leds{display:grid}
+  .tip{font-size:12px;padding:1px 6px}
+  .win{padding:16px}
+  .actions .btn:first-child{flex-basis:100%}
+  .post{gap:10px;padding:12px}
+  .post .av{width:40px;height:50px}.post .av.bird{height:40px}
+  .bhd .tools .search{width:auto;flex:1}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="top">
-  <div class="brand">
-    <canvas id="logo" class="px" width="60" height="25" aria-hidden="true"></canvas>
-    <div>
-      <h1>Plenário de bolso</h1>
-      <p class="sub">A bancada de São Paulo na Câmara, mesa por mesa. Toque num deputado para abrir a ficha, siga quem você quer acompanhar e veja tudo no bem-te-vi.</p>
-    </div>
+  <div class="bar">
+    <a class="brand" href="/"><canvas id="logo" class="px" width="60" height="25" aria-hidden="true"></canvas><h1>Plenário de bolso</h1></a>
+    <div class="gsearch" role="search"><input class="search" id="gq" type="search" placeholder="Buscar deputado, partido, projeto, gasto ou notícia" aria-label="Busca geral: deputados, projetos, gastos e notícias" autocomplete="off"></div>
+    <nav class="nav" aria-label="Seções"><a href="#bemtevi">bem-te-vi</a><a href="#comparar">Comparar</a><a href="#raiox">Partidos</a><a href="#bancada">Bancada</a><a href="/jornal">Jornal</a><a href="/sobre">Sobre</a></nav>
   </div>
-  <div>
-    <div class="hud" id="hud"></div>
-    <nav class="nav" aria-label="Seções"><a href="#comparar">Comparar</a><a href="#raiox">Raio-X dos partidos</a><a href="#bancada">Toda a bancada</a><a href="/jornal">Jornal do Plenário</a><a href="/sobre">Sobre e glossário</a></nav>
+  <div class="gres" id="gres" aria-live="polite"></div>
+  <div class="intro">
+    <p class="sub">A bancada de São Paulo na Câmara, mesa por mesa. Toque num deputado para abrir a ficha.</p>
+    <p class="status" id="hud"></p>
   </div>
 </header>
-<div class="gsearch" role="search">
-  <input class="search" id="gq" type="search" placeholder="Buscar deputado, partido, projeto, gasto ou notícia" aria-label="Busca geral: deputados, projetos, gastos e notícias" autocomplete="off">
-  <div class="gres" id="gres" aria-live="polite"></div>
-</div>
 
 <div class="game">
-  <div>
-    <div class="stage" id="stage">
-      <canvas id="cv" class="px" width="384" height="256" aria-label="Plenário da Câmara em pixel art com os deputados de São Paulo"></canvas>
-      <div class="led l" id="ledL"></div>
-      <div class="led r" id="ledR"></div>
-      <div class="tip" id="tip"></div>
+  <div class="left">
+    <div class="stagebox">
+      <div class="stage" id="stage">
+        <canvas id="cv" class="px" width="384" height="256" aria-label="Plenário da Câmara em pixel art com os deputados de São Paulo"></canvas>
+        <div class="led l" id="ledL"></div>
+        <div class="led r" id="ledR"></div>
+        <div class="tip" id="tip"></div>
+      </div>
+      <div class="leds" id="ledS"></div>
+      <div class="legend"><span><i class="k1" aria-hidden="true"></i>Mesa ocupada: presente em <b id="sesDate"></b></span><span><i class="k2" aria-hidden="true"></i>Cadeira vazia com luz vermelha: ausente</span><span><i class="k3" aria-hidden="true"></i>Quadradinho dourado: você segue</span></div>
     </div>
-    <div class="legend"><span>Mesa ocupada: presente na sessão de <b id="sesDate"></b></span><span>Cadeira vazia com luz vermelha: ausente</span><span>Quadradinho dourado: você segue</span></div>
+    <div class="stepper">
+      <button class="btn" id="prev" aria-label="Deputado anterior"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 2 4 7l5 5"/></svg></button>
+      <p>Toque numa mesa ou passe de um em um</p>
+      <button class="btn" id="next" aria-label="Próximo deputado"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 2l5 5-5 5"/></svg></button>
+    </div>
+    <div class="pfilter">
+      <p class="lab" id="pflab">Acender um partido no plenário</p>
+      <div class="filters" id="filters" role="group" aria-labelledby="pflab"></div>
+    </div>
+    <section class="follow" id="seguindo">
+      <div class="fhd"><h2>Quem você segue</h2><span class="lab">Seguindo <b id="nf">0</b></span></div>
+      <p class="empty" id="followNote"></p>
+      <div class="alerts" id="alerts"></div>
+    </section>
   </div>
   <aside class="win" id="card" aria-live="polite"><p class="empty">Escolha um deputado no plenário ou na lista.</p></aside>
 </div>
 
-<section class="band" id="seguindo">
-  <h2>Quem você segue</h2>
-  <p class="empty" id="followNote" style="margin:6px 0 0"></p>
-  <div class="alerts" id="alerts"></div>
+<section class="band">
+  <div class="bhd"><h2>Placar da semana</h2><p class="empty" id="weekNote"></p></div>
+  <div class="score" id="score"></div>
+</section>
+
+<section class="band cols" id="bemtevi">
+  <div>
+    <div class="feedhd"><canvas id="bird" class="px" width="12" height="12" aria-hidden="true"></canvas><h2>bem-te-vi</h2><span class="empty">o que saiu sobre a bancada, sempre com fonte e data</span></div>
+    <div class="tabs" id="tabs"></div>
+    <p class="hint" id="rxhint" role="status"></p>
+    <div class="feed" id="feed"></div>
+  </div>
+  <div>
+    <h2>Conquistas</h2>
+    <p class="empty" style="margin:0">Medalhas calculadas só com os números oficiais da Câmara. Cada uma diz a regra.</p>
+    <div class="ach" id="ach"></div>
+    <p class="hint">O número é quantos deputados da bancada têm a medalha. Toque para ver quem.</p>
+  </div>
 </section>
 
 <section class="band" id="comparar">
-  <h2>Comparar</h2>
-  <p class="empty" style="margin:6px 0 0">Até três deputados lado a lado, com a média do partido de cada um e a da bancada. Em dourado, o melhor número da linha.</p>
+  <div class="bhd"><h2>Comparar</h2><p class="empty">Até três deputados lado a lado, com a média do partido de cada um e a da bancada. Em dourado, o melhor número da linha.</p></div>
   <div class="cmpbar" id="cmpbar"></div>
   <div id="cmp"></div>
 </section>
 
-<section class="band cols">
-  <div>
-    <div class="feedhd"><canvas id="bird" class="px" width="12" height="12" aria-hidden="true"></canvas><h2>bem-te-vi</h2><span class="empty">o que saiu sobre a bancada, sempre com fonte e data</span></div>
-    <div class="tabs" id="tabs"></div>
-    <div class="feed" id="feed"></div>
-  </div>
-  <div>
-    <h2>Placar da semana</h2>
-    <p class="empty" id="weekNote" style="margin:6px 0 0"></p>
-    <div class="score" id="score"></div>
-  </div>
-</section>
-
 <section class="band" id="raiox">
-  <h2>Raio-X dos partidos</h2>
-  <p class="empty" style="margin:6px 0 0">Médias de cada partido na bancada de SP. Toque no título de uma coluna para ordenar e num partido para acender só ele no plenário.</p>
-  <div class="tblw" style="margin-top:10px" id="raio"></div>
-  <div id="destaques" class="alerts"></div>
-</section>
-
-<section class="band">
-  <h2>Conquistas</h2>
-  <p class="empty" style="margin:6px 0 0">Medalhas calculadas só com os números oficiais da Câmara. Cada uma diz a regra.</p>
-  <div class="ach" id="ach"></div>
-</section>
-
-<section class="band">
-  <h2>Meu estado</h2>
-  <div class="mapw" style="margin-top:10px">
-    <div class="map" id="map" role="group" aria-label="Mapa dos estados"></div>
-    <div>
-      <p style="margin:0">Por enquanto só a bancada de <b>São Paulo</b> está carregada. Os outros estados acendem quando a coleta deles rodar.</p>
-      <p class="empty">Toque em SP para voltar ao plenário.</p>
-    </div>
-  </div>
+  <div class="bhd"><h2>Raio-X dos partidos</h2><p class="empty">Médias de cada partido na bancada de SP. Toque no título de uma coluna para ordenar e num partido para acender só ele no plenário.</p></div>
+  <div id="destaques" class="tiles"></div>
+  <div class="tblw" id="raio"></div>
+  <button class="btn" id="raioMore" hidden></button>
 </section>
 
 <section class="band" id="bancada">
-  <h2>Toda a bancada</h2>
-  <div class="filters" id="filters"></div>
-  <input class="search" id="q" type="search" placeholder="Buscar pelo nome" aria-label="Buscar deputado pelo nome">
+  <div class="bhd split">
+    <h2>Toda a bancada</h2>
+    <div class="tools">
+      <select class="ufsel" aria-label="Estado"><option>SP</option><option disabled>Outros estados em breve</option></select>
+      <input class="search" id="q" type="search" placeholder="Buscar pelo nome" aria-label="Buscar deputado pelo nome">
+    </div>
+  </div>
+  <p class="empty" style="margin:0">Por enquanto só a bancada de <b style="color:var(--ink)">São Paulo</b> está carregada. Os outros 26 estados acendem quando a coleta deles rodar.</p>
   <div class="list" id="list"></div>
+  <button class="btn" id="listMore" hidden></button>
 </section>
 
 <footer id="foot"></footer>
